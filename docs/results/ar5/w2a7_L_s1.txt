@@ -1,0 +1,8 @@
+== runs8/w2a7_L_s1 (-S 64 -regrow 8 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 1000 -art_glyphs 8 -art_code 1 -art_kmax 2 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 7)
+freeze	2000	0.4712	0.0140	-2.06	5/16
+vs_E	runs8/w2a7_E_s1	0.2626	0.0202	-11.77	0/16
+freeze_solo	2000	-0.1553	0.0110	-14.17	0/16
+vs_E_solo	runs8/w2a7_E_s1	0.1363	0.0166	8.23	16/16
+knowledge	2000	 symbol 0.891 art_tokens/kt 45.1 art_openings/kt 11.38 art_energy/kt 1706.8 tokens_per_opening 4.0 0:67511/14986/43667 100:34563/9036/21040 200:21541/6054/12695 300:14591/4364/8312 400:10354/3272/5716 old_era:14527/3437/9115
+vs_own	1000	0.9458	0.0093	47.75	16/16
+w2a7_L_s1:2000:0
