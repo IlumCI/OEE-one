@@ -799,3 +799,19 @@ ages 300+ (the agents that have had time to learn) of L's champion against E's a
 
 **Then:** if a screen passes, the AR6 runs restart in its world (with the reward if (b) passes), with the protocol
 above carried over. If neither passes, the learner, not the world, is what must change next.
+
+### AR6 learner screens: neither passes (2026-11-29 16:30 UTC; docs/results/ar6/lscreen.txt)
+
+Tokens per opening at ages 300+, L against E at epoch 400:
+
+| Screen | Seed 1: L / E (ratio) | Seed 2: L / E (ratio) |
+|---|---|---|
+| (a) keys of exactly 2 | 9.6 / 12.0 (0.80) | 9.5 / 12.4 (0.77) |
+| (b) keys of 3 with the evolved reward | 46.7 / 28.1 (1.66) | 33.2 / 44.6 (0.74) |
+
+- **(a):** the learner learns within a life (11–12 tokens per opening at ages 0–99, 9.5 at 300+). It ends about
+  20% below E, against the 30% required. A perfect individual memory takes 3.0.
+- **(b):** the evolved reward helps in one seed (47 → 33 with age) and not in the other (worse than E).
+- **Neither passes. By the protocol, the learner, not the world, is what must change next.**
+- The learner (a three-factor rule on a linear plastic layer) learns the sequence keys about an order of magnitude
+  slower than a memory. This is the same bottleneck the agent study named (the learner).
