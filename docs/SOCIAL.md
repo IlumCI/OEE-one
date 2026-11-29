@@ -339,7 +339,7 @@ whether this cost outweighs the gain.
 - Threads (2026-11-29 06:58 UTC): when LT3 s1 finished, s2 and s3 were resumed from their checkpoints (epochs 830
   and 860) with 2 threads. This is bit-identical (1 against 2 threads checked in AR5).
 
-### SL2 verdict (2026-11-29 08:55 UTC; docs/results/sl2/verdict.txt): LT3 fails
+### SL2 verdict (2026-11-29 09:25 UTC; docs/results/sl2/verdict.txt): LT3 fails
 
 | Seed | keephalf solo (t) | Newborn tokens per opening, LT3 / LT | LT3 against LT alone (t) | Against LT, head to head | Against E alone (t) | Against E, head to head |
 |---|---|---|---|---|---|---|
