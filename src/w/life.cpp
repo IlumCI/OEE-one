@@ -12,6 +12,9 @@ void Life::init(int RR,int DD,int nn,int ns,int xx,int oo){R=RR;D=DD;na=nn;nl=na
 void Life::reset(int r){const std::size_t n=(std::size_t)nl*J;std::fill(W.begin()+r*n,W.begin()+(r+1)*n,0);std::fill(e.begin()+r*n,e.begin()+(r+1)*n,0);b[r]=0;}
 void Life::inherit(int rd,int rs,int keep){const std::size_t n=(std::size_t)nl*J;
   for(std::size_t i=0;i<n;++i){const std::int32_t w=W[rs*n+i];W[rd*n+i]=keep<=1?w>>1:w-(w>>keep);e[rd*n+i]=0;}b[rd]=b[rs];}
+void Life::inherit_mean(int rd,const int* rs,int n,int keep){const std::size_t m=(std::size_t)nl*J;std::int64_t bs=0;
+  for(std::size_t i=0;i<m;++i){std::int64_t s=0;for(int q=0;q<n;++q)s+=W[(std::size_t)rs[q]*m+i];const std::int32_t w=(std::int32_t)(s/n);W[(std::size_t)rd*m+i]=keep<=1?w>>1:w-(w>>keep);e[(std::size_t)rd*m+i]=0;}
+  for(int q=0;q<n;++q)bs+=b[rs[q]];b[rd]=(std::int32_t)(bs/n);}
 void Life::copy_row(int rd,const Life& s,int rs){const std::size_t n=(std::size_t)nl*J;
   std::copy(s.W.begin()+rs*n,s.W.begin()+(rs+1)*n,W.begin()+rd*n);std::copy(s.e.begin()+rs*n,s.e.begin()+(rs+1)*n,e.begin()+rd*n);b[rd]=s.b[rs];}
 namespace {

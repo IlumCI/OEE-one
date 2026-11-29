@@ -238,6 +238,15 @@ int main(){
     for(int t=0;t<500;++t){std::vector<std::int8_t> q=l;o.apply(c,m,0,h,q.data());o.learn_obs(c,m,0,h,q.data(),3,8*256);}
     const double p1=pr(3);char msg[160];std::snprintf(msg,sizeof msg,"SL1: teaching halves the parent's synapses; observing a paying action raises it %.3f -> %.3f",p0,p1);
     CHECK(half&&p1>2*p0&&!((m>>7)&1u),msg);}
+  {// SL2: a newborn taught by several kin starts at 1 - 2^-keep of their mean synapses and their mean baseline; one model
+    // is SL1 V's inherit
+    Life lf;lf.init(5,8,7);const std::size_t n=lf.W.size()/5;
+    for(int r=1;r<4;++r)for(std::size_t i=0;i<n;++i)lf.W[r*n+i]=(std::int32_t)((i*977+r*131)%20001)-10000;lf.b[1]=300;lf.b[2]=-90;lf.b[3]=31;
+    for(std::size_t i=0;i<n;++i)lf.e[i]=5;const int rs[3]={1,2,3};lf.inherit_mean(0,rs,3,1);bool ok=lf.b[0]==(300-90+31)/3;
+    for(std::size_t i=0;i<n;++i){const std::int64_t s=(std::int64_t)lf.W[n+i]+lf.W[2*n+i]+lf.W[3*n+i];ok=ok&&lf.W[i]==((std::int32_t)(s/3)>>1)&&lf.e[i]==0;}
+    lf.inherit_mean(0,rs,3,3);for(std::size_t i=0;i<n;++i){const std::int32_t w=(std::int32_t)(((std::int64_t)lf.W[n+i]+lf.W[2*n+i]+lf.W[3*n+i])/3);ok=ok&&lf.W[i]==w-(w>>3);}
+    Life a=lf,b2=lf;a.inherit_mean(4,rs,1,1);b2.inherit(4,1,1);ok=ok&&a.W==b2.W&&a.b==b2.b&&a.e==b2.e;
+    CHECK(ok,"SL2: teaching by several kin starts at their mean (kept 1 - 2^-keep); one model equals inherit");}
   {// IN1: give passes energy to the kin agent in front only, and the need cue shows that agent's energy
     WParams g;g.L=12;g.S=8;g.K=2;g.nact=8;g.give=1;g.give_amt=20;g.regrow=0;g.stoch=0;World w;w.init(g,0);const int L=g.L;
     auto pt=[&](int slot,int x,int y,int dir,int e){Agent& a=w.ag[slot];a=Agent{};a.x=x;a.y=y;a.dir=dir;a.energy=e;a.lineage=slot/g.S;a.alive=true;a.id=slot+1;w.occ[y*L+x]=slot;};
