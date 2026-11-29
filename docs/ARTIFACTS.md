@@ -600,3 +600,45 @@ have produced.
 - So knowledge pays, but too little of it is held by the agents who act most to decide fights in shared arenas.
 
 **Methods lesson:** a future protocol pre-registers the solo comparisons alongside the head-to-head ones.
+
+## AR6: a law larger than a life (calibration protocol fixed 2026-11-29 09:50 UTC, before any run)
+
+Chosen when the owner's decision timer expired with the recommended option applied, after the SL2 verdict
+(docs/SOCIAL.md).
+
+**The diagnosis it targets:** in AR5, and in LL1c and SL1 V before it, one life can learn the law, and the law is
+redrawn every few generations. So transmission can only help the young. Culture's niche is knowledge that:
+- exceeds what one life can learn;
+- lasts for many generations;
+- changes faster than genes can track (ES epochs).
+
+Sources: Boyd and Richerson (social learning pays when change is slow relative to generations and individual
+learning is costly); Le 2026 (arXiv:2611.10986); Cook et al. 2024 (arXiv:2406.00392), where accumulation appears in
+tasks on which single-lifetime learning plateaus.
+
+**Levers** (no new mechanism):
+- **Keys of up to 3 tokens** (`-art_kmax 3`, the AR1 default). A law has 24 (glyph, position) states instead of 16.
+  A perfect individual memory needs about 48 tokens to learn it all, against about 25 tokens spoken per life.
+- **Eras of 10,000–20,000 ticks** (`-art_era`; 50–100 ES epochs), so a law lasts many generations.
+- **Free food** (`-regrow`) and pay (`-art_pay`) for viability.
+- The glyphs stay at 8: the observation holds 8 (entries 104..127). More glyphs would need a new input code, a world
+  change kept for later if keys of 3 are not enough.
+
+**Step 1, parameter screen** (no evolution runs):
+- The AR5 E champion (seed 1, epoch 2,000) plays itself with A modified, 16 seeds × 2: intact, artguess, artmemo,
+  artmemol, artoracle.
+- Sets: kmax 3 with regrow 8, 12 or 16 and pay 150 or 250. The AR5 set (kmax 2, regrow 8, pay 150) is the reference.
+- A set qualifies if all of these hold:
+  - **valuable:** oracle share at least 0.8;
+  - **larger than a life:** lineage memory beats individual memory by at least 0.10 in share (artmemol − artmemo),
+    and individual memory spends clearly more tokens per opening than lineage memory;
+  - **exercised:** at least 20 tokens per life;
+  - **viable (proxy):** the intact population is at least about 1M agent-ticks, as in AR5.
+
+**Step 2, from random founders**, for the chosen set: an E arm, seeds 1–3, 1,000 epochs (20 eras at 10,000 ticks).
+- **Viable:** no more than 10 reseeds in any 200 epochs.
+- **Genes cannot track the law:** E's tokens per opening stays near artguess's level through each era. It is
+  measured at an era's last epoch against its first. If E approaches individual memory, genes track the law and the
+  eras are too long.
+
+**Step 3:** the owner decides on runs (E, L, LT), with pass and kill fixed before them, solo as primary.
