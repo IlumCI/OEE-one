@@ -924,7 +924,7 @@ Chosen when the owner's decision timer expired with the recommended choice appli
   with evolved rates and changing the architecture.
 - **If the kill is met,** the learning signal is closed as a lever for this learner.
 
-### AR7 verdict: killed (2026-11-29 23:10 UTC; docs/results/ar7/screen.txt)
+### AR7 verdict: killed (2026-11-29 22:57 UTC; docs/results/ar7/screen.txt)
 
 Tokens per opening at ages 300+, against E at epoch 400 (ratio). The unchanged learner scored 0.80 in seed 1 and 0.77
 in seed 2:

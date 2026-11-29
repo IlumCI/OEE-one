@@ -1435,7 +1435,7 @@ Interim observation (2026-11-26, W4b seed 1). F seed 1 boomed early, at epochs 8
 - So W4b tests the property of machines, not of land. Privatising land would mean owning cells (territory), a
   larger change that W4b does not make.
 
-### W4h protocol: the fast learner in the homestead farm world (fixed 2026-11-29 23:15 UTC, before the runs)
+### W4h protocol: the fast learner in the homestead farm world (fixed 2026-11-29 23:07 UTC, before the runs started at 23:08)
 
 The owner's choice (2026-11-29 22:50 UTC) was to take the fast lifetime learner to the main line.
 
