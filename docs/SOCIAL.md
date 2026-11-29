@@ -338,3 +338,29 @@ era. The tokens per opening of agents born in an earlier era, and the change in 
 whether this cost outweighs the gain.
 - Threads (2026-11-29 06:58 UTC): when LT3 s1 finished, s2 and s3 were resumed from their checkpoints (epochs 830
   and 860) with 2 threads. This is bit-identical (1 against 2 threads checked in AR5).
+
+### SL2 verdict (2026-11-29 08:55 UTC; docs/results/sl2/verdict.txt): LT3 fails
+
+| Seed | keephalf solo (t) | Newborn tokens per opening, LT3 / LT | LT3 against LT alone (t) | Against LT, head to head | Against E alone (t) | Against E, head to head |
+|---|---|---|---|---|---|---|
+| 1 | −0.070 (−2.95) | 4.06 / 4.19 | −0.137 (−7.99) | 0.38 | −0.01 (−0.33) | 0.64 |
+| 2 | −0.007 (−0.45) | 4.06 / 4.46 | −0.091 (−2.72) | 0.64 | +0.10 (2.46) | 0.65 |
+| 3 | −0.025 (−1.26) | 4.34 / 4.34 | +0.011 (0.39) | 0.43 | +0.13 (4.36) | 0.90 |
+
+- **Pass criteria:**
+  - keephalf solo t < −3: 0 of 3 seeds;
+  - newborns below LT: 2 of 3;
+  - LT3 beats LT alone: 0 of 3.
+  - So LT3 fails.
+- **Kill not met:** keephalf costs a little in seed 1 (t −2.95). That is a grey value, but it does not decide the
+  verdict, so there is no extension.
+- **The screen's gain does not survive evolution.** Switched on in genomes evolved with half fidelity, 7/8 fidelity
+  improved newborns (3.5–3.8 tokens per opening against 4.1–4.3). Lineages that evolve with it end up no better
+  than LT: newborns at 4.06–4.34, and worse alone in seeds 1 and 2.
+- **Teaching is still used:** noteach costs alone in 3 of 3 seeds (t −2.1 to −3.8).
+
+**SL2 conclusion:** neither several models nor higher fidelity makes teaching pay more in AR5. This repeats the SL1 V
+diagnosis, a knowledge ceiling:
+- AR5's law (8 glyphs, keys of 2 tokens) can be learned within one life;
+- it is redrawn every 1,000 ticks, which is every few generations and every 5 ES epochs;
+- so transmission can only help the young, and transmitting more carries the previous era's law forward.
