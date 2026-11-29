@@ -692,3 +692,28 @@ arena (`-seed0` = training seed), one arena and 2 games per cell.
   - Genes exploit lucky laws; they do not track the law.
 - **Check (3) holds in substance:** E stays far from individual memory in every era. The wording "near guess level"
   does not hold for the easy laws.
+
+### AR6 calibration step 2: viable, and genes do not track the law (2026-11-29 11:30 UTC; docs/results/ar6/step2.txt)
+
+E ran from random founders, seeds 1–3, 1,000 epochs (20 eras), with kmax 3, kfix 1, eras of 10,000 ticks and pay 150.
+
+| Regrow | Max reseeds in any 200 epochs, seeds 1/2/3 | Mean canonical population |
+|---|---|---|
+| 12 | 3 / 1 / 2 | 40 / 60 / 40 |
+| 16 | 2 / 1 / 0 | 50 / 79 / 63 |
+
+- **Viable at both regrow 12 and regrow 16.** Regrow 16 has the larger margin.
+- **Genes do not track the law.** Spot checks on the era-0 law, with champions from epochs 50, 500 and 1,000:
+  - r16 s2: 38, 40, 64 tokens per opening;
+  - r12 s2: 45, 37, 66;
+  - r16 s3: 10.7, 16.1, 10.0. This law happens to be easy: the epoch-1,000 champion does as well as the era-0 one.
+  - With the matrix above, E exploits lucky laws but never approaches individual memory (5.7).
+
+**Calibration summary** (regrow 16, pay 150, keys of 3 tokens, eras of 10,000 ticks):
+- Individual memory: 5.8 tokens per opening. Lineage memory: 3.1 (the oracle 3.0). Lineage memory opens 1.7 times
+  as often.
+- About 38 tokens per life.
+- Viable from random founders.
+- Genes exploit lucky laws only.
+- The calibration's share criterion saturates (see screen 2).
+- Next: the owner decides on runs.

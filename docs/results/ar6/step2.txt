@@ -1,0 +1,22 @@
+# AR6 step 2 (2026-11-29 11:30 UTC): E from random founders, 1000 epochs, kmax 3 kfix 1 era 10000 pay 150; viability (max reseeds in any 200 epochs) and canonical populations; tracking spot checks on the era-0 law
+w2a9_E_r12_s1:1000:3
+w2a9_E_r12_s2:1000:1
+w2a9_E_r12_s3:1000:2
+w2a9_E_r16_s1:1000:2
+w2a9_E_r16_s2:1000:1
+w2a9_E_r16_s3:1000:0
+w2a9_E_r12_s1 e1000 pop_last 30 mean_pop 40 reseeds 4
+w2a9_E_r12_s2 e1000 pop_last 64 mean_pop 60 reseeds 2
+w2a9_E_r12_s3 e1000 pop_last 23 mean_pop 40 reseeds 3
+w2a9_E_r16_s1 e1000 pop_last 44 mean_pop 50 reseeds 2
+w2a9_E_r16_s2 e1000 pop_last 67 mean_pop 79 reseeds 1
+w2a9_E_r16_s3 e1000 pop_last 68 mean_pop 63 reseeds 0
+w2a9_E_r16_s2 e50 on era 0 law: tokens/opening 38.0 openings/kt 0.94 agent_ticks 163779
+w2a9_E_r16_s2 e500 on era 0 law: tokens/opening 39.8 openings/kt 0.83 agent_ticks 160411
+w2a9_E_r16_s2 e1000 on era 0 law: tokens/opening 63.9 openings/kt 0.45 agent_ticks 141340
+w2a9_E_r16_s3 e50 on era 0 law: tokens/opening 10.7 openings/kt 3.82 agent_ticks 220070
+w2a9_E_r16_s3 e500 on era 0 law: tokens/opening 16.1 openings/kt 2.11 agent_ticks 161675
+w2a9_E_r16_s3 e1000 on era 0 law: tokens/opening 10.0 openings/kt 3.50 agent_ticks 165216
+w2a9_E_r12_s2 e50 on era 0 law: tokens/opening 45.1 openings/kt 0.70 agent_ticks 122457
+w2a9_E_r12_s2 e500 on era 0 law: tokens/opening 37.0 openings/kt 0.71 agent_ticks 112161
+w2a9_E_r12_s2 e1000 on era 0 law: tokens/opening 66.4 openings/kt 0.55 agent_ticks 115430
