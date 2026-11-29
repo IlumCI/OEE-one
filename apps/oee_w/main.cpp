@@ -66,6 +66,7 @@
 //          -life_td G [-life_ceta 3 -life_vlog -1 -life_vsh 6] (AR7): the learner's third factor is the TD error with gamma
 //          1 - 2^-G (critic on the bias and raw inputs; -life_vlog 13: plus an innate value the network outputs);
 //          -ablate notd: A learns from reward - baseline; -ablate noval: A without the innate value; -td_b 0: B learns without TD.
+//          -life_feed 1 (W4h, matter worlds): feed is plastic too.
 //          -probe FILE (analysis): one record per living agent of A per tick in the first -probe_games games (default 2;
 //          solo: lineage 0, i.e. B in odd games): what it saw, its logits, its recurrent state after the step, the action
 //          drawn, its effect and how the agent died (layout in tools/w/probe.py).
@@ -236,7 +237,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-life_eta"))lcfg.eta=std::atoi(v);else if(!std::strcmp(s,"-life_lam"))lcfg.lam=std::atoi(v);else if(!std::strcmp(s,"-life_beta"))lcfg.beta=std::atoi(v);else if(!std::strcmp(s,"-life_b"))life_b=std::atoi(v);else if(!std::strcmp(s,"-rew_b"))rew_b=std::atoi(v);else if(!std::strcmp(s,"-teach_b"))teach_b=std::atoi(v);
     else if(!std::strcmp(s,"-life_sym"))lcfg.sym=std::atoi(v);else if(!std::strcmp(s,"-life_seta"))lcfg.seta=std::atoi(v);else if(!std::strcmp(s,"-life_symh"))lcfg.symh=std::atoi(v);else if(!std::strcmp(s,"-life_xeta"))lcfg.xeta=std::atoi(v);else if(!std::strcmp(s,"-life_in")){if(std::sscanf(v,"%d,%d",&lcfg.in0,&lcfg.in1)!=2){std::fprintf(stderr,"-life_in A,B\n");return 2;}}
     else if(!std::strcmp(s,"-art_code"))wp.art_code=std::atoi(v);else if(!std::strcmp(s,"-kinds"))wp.kinds=std::atoi(v);else if(!std::strcmp(s,"-kind_era"))wp.kind_era=std::atoi(v);else if(!std::strcmp(s,"-kind_tox"))wp.kind_tox=std::atoi(v);else if(!std::strcmp(s,"-kind_bad"))wp.kind_bad=std::atoi(v);else if(!std::strcmp(s,"-art_kmax"))wp.art_kmax=std::atoi(v);else if(!std::strcmp(s,"-art_kfix"))wp.art_kfix=std::atoi(v);else if(!std::strcmp(s,"-art_e0"))wp.art_e0=std::atoi(v);
-    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-tkeep_b"))tkeep_b=std::atoi(v);else if(!std::strcmp(s,"-life_td"))lcfg.td=std::atoi(v);else if(!std::strcmp(s,"-life_ceta"))lcfg.ceta=std::atoi(v);else if(!std::strcmp(s,"-life_vlog"))lcfg.vlog=std::atoi(v);else if(!std::strcmp(s,"-life_vsh"))lcfg.vsh=std::atoi(v);else if(!std::strcmp(s,"-td_b"))td_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
+    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-tkeep_b"))tkeep_b=std::atoi(v);else if(!std::strcmp(s,"-life_td"))lcfg.td=std::atoi(v);else if(!std::strcmp(s,"-life_ceta"))lcfg.ceta=std::atoi(v);else if(!std::strcmp(s,"-life_vlog"))lcfg.vlog=std::atoi(v);else if(!std::strcmp(s,"-life_vsh"))lcfg.vsh=std::atoi(v);else if(!std::strcmp(s,"-life_feed"))lcfg.feed=std::atoi(v);else if(!std::strcmp(s,"-td_b"))td_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
     else if(!std::strcmp(s,"-give"))wp.give=std::atoi(v);else if(!std::strcmp(s,"-give_amt"))wp.give_amt=std::atoi(v);
     else if(!std::strcmp(s,"-art"))wp.art=std::atoi(v);else if(!std::strcmp(s,"-art_glyphs"))wp.art_glyphs=std::atoi(v);else if(!std::strcmp(s,"-art_pay"))wp.art_pay=std::atoi(v);
     else if(!std::strcmp(s,"-art_rest"))wp.art_rest=std::atoi(v);else if(!std::strcmp(s,"-art_era"))wp.art_era=std::atoi(v);else if(!std::strcmp(s,"-art_family"))wp.art_family=std::atoi(v);else if(!std::strcmp(s,"-art_lock"))wp.art_lock=std::atoi(v);
@@ -272,8 +273,8 @@ int main(int argc,char** argv){
   if(lcfg.rew&&wp.matter){std::fprintf(stderr,"-life_rew needs a world without matter (no free output for the reward)\n");return 2;}
   if(lcfg.on<0||lcfg.on>1||lcfg.eta<0||lcfg.eta>40||lcfg.lam<0||lcfg.lam>255||lcfg.beta<0||lcfg.beta>16){std::fprintf(stderr,"-life 0|1, -life_eta 0..40, -life_lam 0..255, -life_beta 0..16\n");return 2;}
   if(lcfg.tk<0||lcfg.tk>24||(lcfg.tk>0&&!lcfg.teach)||lcfg.tksel<0||lcfg.tksel>1){std::fprintf(stderr,"-life_tk: 0..24, and it needs -life_teach 1; -life_tksel 0 (oldest) or 1 (most energy)\n");return 2;}
-  if(lcfg.td<0||lcfg.td>12||(lcfg.td&&(!lcfg.on||lcfg.mod))||lcfg.ceta<0||lcfg.ceta>12||lcfg.vsh<0||lcfg.vsh>10||(lcfg.vlog>=0&&(!lcfg.td||wp.matter||lcfg.vlog<12||lcfg.vlog>15||(lcfg.rew&&lcfg.vlog==lcfg.rlog)))||lcfg.vlog<-1){
-    std::fprintf(stderr,"-life_td: 0..12, needs -life 1, not with -life_mod; -life_ceta 0..12; -life_vsh 0..10; -life_vlog -1 or a free output 12..15 (no matter, not the reward's)\n");return 2;}
+  if(lcfg.td<0||lcfg.td>12||(lcfg.td&&(!lcfg.on||lcfg.mod))||lcfg.ceta<0||lcfg.ceta>12||lcfg.vsh<0||lcfg.vsh>10||(lcfg.vlog>=0&&(!lcfg.td||(wp.matter?(lcfg.vlog!=11&&!(lcfg.vlog==10&&wp.nact<=10)):(lcfg.vlog<12||lcfg.vlog>15||(lcfg.rew&&lcfg.vlog==lcfg.rlog)))))||lcfg.vlog<-1||lcfg.feed<0||lcfg.feed>1||(lcfg.feed&&(!lcfg.on||!wp.matter))){
+    std::fprintf(stderr,"-life_td: 0..12, needs -life 1, not with -life_mod; -life_ceta 0..12; -life_vsh 0..10; -life_vlog -1 or a free output (12..15 without matter, not the reward's; 11, or 10 without give, with matter); -life_feed 1 needs -life 1 and -matter 1\n");return 2;}
   if((lcfg.repro||lcfg.mod||lcfg.teach||lcfg.obs||lcfg.rew)&&!lcfg.on){std::fprintf(stderr,"-life_repro, -life_mod, -life_teach and -life_obs need -life 1\n");return 2;}
   if(wp.give&&wp.nact!=(wp.matter?11:8)){std::fprintf(stderr,"-give 1 needs -nact %d (give is action %d)\n",wp.matter?11:8,wp.matter?10:7);return 2;}
   if(wp.art>0&&(!wp.signals||wp.matter||wp.art_glyphs<1||wp.art_glyphs>8||wp.art_era<0||wp.art_rest<0)){std::fprintf(stderr,"-art needs -signals 1 and no matter; 1..8 glyphs\n");return 2;}
@@ -449,6 +450,7 @@ int main(int argc,char** argv){
   if(wp.art_code)fp2.push_back(9992100+wp.art_code);
   if(wp.art_kmax!=3)fp2.push_back(9992600+wp.art_kmax);
   if(wp.art_kfix)fp2.push_back(9993000+wp.art_kfix);
+  if(lcfg.feed)fp2.push_back(9993500+lcfg.feed);
   if(lcfg.td){fp2.push_back(9993100+lcfg.td);fp2.push_back(9993200+lcfg.ceta);fp2.push_back(9993300+lcfg.vlog+1);fp2.push_back(9993400+lcfg.vsh);}
   if(wp.kinds){fp2.push_back(9992200+wp.kinds);fp2.push_back(9992300000LL+wp.kind_era);fp2.push_back(9992400+wp.kind_tox);if(wp.kind_bad)fp2.push_back(9992500+wp.kind_bad);}
   if(wp.give){fp2.push_back(9991100+wp.give);fp2.push_back(9991200+wp.give_amt);}
@@ -519,6 +521,7 @@ int main(int argc,char** argv){
     if(wp.art_code)std::fprintf(lg,"# art_code %d (the lock state in front as one line of 3 x glyphs at 104..)\n",wp.art_code);
     if(wp.art_kmax!=3)std::fprintf(lg,"# AR5 art_kmax %d (keys of at most %d tokens)\n",wp.art_kmax,wp.art_kmax);
     if(wp.art_kfix)std::fprintf(lg,"# AR6 art_kfix %d (every key has exactly %d tokens; docs/ARTIFACTS.md)\n",wp.art_kfix,wp.art_kmax);
+    if(lcfg.feed)std::fprintf(lg,"# W4h life_feed %d (feed is plastic; docs/WORLD.md)\n",lcfg.feed);
     if(lcfg.td)std::fprintf(lg,"# AR7 life_td %d ceta %d vlog %d vsh %d (TD learning signal, gamma 1 - 2^-%d; docs/ARTIFACTS.md)\n",lcfg.td,lcfg.ceta,lcfg.vlog,lcfg.vsh,lcfg.td);
     if(wp.art)std::fprintf(lg,"# AR1 artifacts %d per 1024 cells, glyphs %d, pay %d, rest %d, era %d, family %d, lock %d (docs/ARTIFACTS.md)\n",wp.art,wp.art_glyphs,wp.art_pay,wp.art_rest,wp.art_era,wp.art_family,wp.art_lock);
     if(ef)std::fprintf(lg,"# ef %d (update with error feedback: residual decay 2^-%d, the top alpha of |residual| move)\n",ef,ef);

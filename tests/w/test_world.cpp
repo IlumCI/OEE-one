@@ -311,6 +311,9 @@ int main(){
     char msg[220];std::snprintf(msg,sizeof msg,"AR7 TD: P(token 2 | A) %.2f -> %.2f, P(token 3 | B) %.2f -> %.2f; V(B) %lld > V(A) %lld > V(none) %lld; innate value; save/load; td 0 as before",
       a0,a1,b0,b1,(long long)vB,(long long)vA,(long long)v0);
     CHECK(a1>0.6&&b1>0.6&&vB>vA&&vA>v0&&innate&&kept&&off,msg);}
+  {// W4h: with matter, feed (action 9) is plastic only with feed 1; write, make and give never are
+    LifeCfg c;c.on=1;const std::uint32_t m0=c.mask(11,true);c.feed=1;const std::uint32_t m1=c.mask(11,true);
+    CHECK(!((m0>>9)&1u)&&((m1>>9)&1u)&&!((m1>>7)&1u)&&!((m1>>8)&1u)&&!((m1>>10)&1u)&&(m1&~(1u<<9))==m0,"W4h life_feed: feed plastic with matter only when asked; write, make, give stay innate");}
   {// LL1c: food kinds; every era each kind is nutritious or toxic (at least one nutritious); eating toxic food costs
     // energy; the kinds underfoot and in front are seen as one-hot lines
     WParams g;g.L=12;g.S=4;g.K=1;g.nact=7;g.regrow=0;g.stoch=0;g.kinds=4;g.kind_era=100;g.kind_tox=2;World w;w.init(g,0);const int L=g.L;

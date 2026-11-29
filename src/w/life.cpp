@@ -7,7 +7,7 @@
 namespace oee::w {
 
 std::uint32_t LifeCfg::mask(int na,bool matter) const{std::uint32_t m=0;
-  for(int a=0;a<na&&a<32;++a){if(a==5&&!repro)continue;if(matter&&a>=7&&a<=10)continue;if(!matter&&a==7)continue;m|=1u<<a;}return m;}
+  for(int a=0;a<na&&a<32;++a){if(a==5&&!repro)continue;if(matter&&a>=7&&a<=10&&!(a==9&&feed))continue;if(!matter&&a==7)continue;m|=1u<<a;}return m;}
 void Life::init(int RR,int DD,int nn,int ns,int xx,int oo,int td){R=RR;D=DD;na=nn;nl=na+ns;nx=xx;so=oo;J=D+1+nx;W.assign((std::size_t)R*nl*J,0);e.assign((std::size_t)R*nl*J,0);b.assign(R,0);
   nc=td?1+nx:0;const std::size_t q=td?(std::size_t)R:0;C.assign(q*nc,0);xp.assign(q*nx,0);vp.assign(q,0);rp.assign(q,0);hp.assign(q,0);}
 void Life::reset(int r){const std::size_t n=(std::size_t)nl*J;std::fill(W.begin()+r*n,W.begin()+(r+1)*n,0);std::fill(e.begin()+r*n,e.begin()+(r+1)*n,0);b[r]=0;

@@ -37,8 +37,9 @@ struct LifeCfg{
   // active line) + innate value (logit vlog * 2^vsh in Q8 energy; the network computes it, so evolution shapes it; -1:
   // none). Without mod (the modulator would belong to the tick before)
   int td=0,ceta=3,vlog=-1,vsh=6;
+  int feed=0;    // W4h (docs/WORLD.md): 1 makes feed (matter worlds, action 9) plastic too, so a farm can be learned within life
   // plastic actions (bit a): all of the first na except reproduction (unless repro), give (IN1; index 7 without matter,
-  // 10 with) and, with matter, write, make, feed
+  // 10 with) and, with matter, write, make, feed (feed is plastic with feed 1)
   std::uint32_t mask(int na,bool matter) const;
 };
 
