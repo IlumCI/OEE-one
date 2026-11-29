@@ -1484,7 +1484,7 @@ The learning arms also get freeze (solo) and the comparison against E of the sam
 - **Otherwise:** no verdict; it is reported.
 - **Viability guard:** as in W4d.
 
-**W4h amendment 1 (2026-11-29 23:28 UTC, before any result; the learner's inputs):**
+**W4h amendment 1 (2026-11-29 23:25 UTC, before any result; the learner's inputs; runs restarted 23:26):**
 - **The first launch was not viable** (runs8/w4l0_*). The learning arms had 33–37 reseeds by epoch 50. E with the
   farm code had 1 reseed in 25 epochs and mean populations of 40–95.
 - **The cause was measured.** With learning on, the epoch-50 champion of L seed 1 ate on 56% of actions (31% frozen)
