@@ -850,7 +850,7 @@ Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of
 | seta8 | 11.6 / 12.0 (0.97) | 9.7 / 12.4 (0.79) |
 | xeta6 | 12.0 / 12.0 (1.00) | 10.4 / 12.4 (0.84) |
 | xeta5 | 6.4 / 12.0 (0.53) | 10.2 / 12.4 (0.83) |
-| lam245 | 12.0 / 12.0 (1.00) | running; it cannot change the verdict |
+| lam245 | 12.0 / 12.0 (1.00) | 11.4 / 12.4 (0.92) |
 
 - **No variant passes in both seeds.** By the protocol, the rates are not the limit, and the learning rule itself is
   the next target.
@@ -860,7 +860,7 @@ Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of
 - **seta10 is close in both seeds** (0.76 and 0.71), but it fails as written.
 - **There is no trend with the rate:**
   - on the raw inputs, 2^-6 is worse than 2^-7 in both seeds, and 2^-5 is better in one;
-  - a longer trace (lam245) is worse in seed 1.
+  - a longer trace (lam245) is worse in both seeds (1.00 and 0.92).
 - **Newborns know only what evolution gave them.** At ages 0–99 every variant opens at 10.4–13.5 tokens, around E's
   12.1–13.0.
 - **Scoring binary:** from lam245 on, the scorer runs a build that holds the AR7 code behind its flag. That build
