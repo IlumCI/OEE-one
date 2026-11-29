@@ -839,7 +839,7 @@ if L's tokens per opening at ages 300+ is at most 0.7 of E's, in both seeds.
   fix them by hand.
 - If none passes, the rates are not the limit, and the learning rule itself is the next target.
 
-### AR6 rate screen: no variant passes (2026-11-29 20:40 UTC; docs/results/ar6/rscreen.txt)
+### AR6 rate screen: no variant passes (2026-11-29 20:37 UTC; docs/results/ar6/rscreen.txt)
 
 Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of 0.7 or less in both seeds):
 
