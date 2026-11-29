@@ -226,3 +226,52 @@ Reading:
 - So the limit is the world's knowledge ceiling: how much there is to learn that nothing else can replace. It is
   not the learner (learning and teaching both work) and not transmission.
 
+
+## SL2: teaching from several adults in AR5 (protocol fixed 2026-11-29 03:15 UTC, before building)
+
+Chosen when the owner's decision timer expired (03:11 UTC) with the recommended option applied, after the AR5
+verdict (docs/ARTIFACTS.md).
+
+**The diagnosis it targets:**
+- Young agents speak most tokens: about 40% at ages 0–99, at 4.0–4.4 tokens per opening. They have not learned the
+  law yet.
+- Teaching by the parent alone starts newborns only slightly better: 4.0–4.3 against 4.4–4.7. In the culture-world
+  calibration, single-parent teaching did not accumulate the law (fidelity 1/2 and 7/8).
+- Precedent: Le 2026 (arXiv:2611.10986), appendix. With one parent as the model, 0 of 12 runs solved the task. With
+  five models drawn from the fittest tenth, 10 of 12 did.
+
+**Mechanism** (`-life_tk K`; default 0 is the parent only, as in SL1 V):
+- At birth, the newborn's plastic synapses start at the mean of the synapses of the K oldest kin within two cells
+  (the 5 × 5 neighbourhood; among equal ages, nearest first). The result is scaled by 1 − 2^−tkeep as now
+  (tkeep 1).
+- Traces are zero, and the baseline is the models' mean.
+- If no kin is in range, the parent is the model.
+- Integer arithmetic throughout (bit-exact). Nothing else changes.
+
+**Runs:**
+- **LT2:** the AR5 LT arm plus `-life_tk 4`, seeds 1–3, 2,000 epochs (runs8/w2a8_LT2_s{1,2,3}), binary
+  runs8/oee_w_v32.
+- v32 must be identical to v31 with `-life_tk 0`. This is checked before the runs, as for v31.
+- **Controls:** the AR5 runs of the same seeds: E, L and LT.
+
+**Measures** (final champions, fresh held-out arenas, 16 seeds × 2; tools/w/sl2_eval.sh):
+1. **Several models are used:** `-ablate tkpar` (A's newborns are taught by their parent only) against an intact
+   copy, solo and head to head.
+2. **Newborns know more:** tokens per opening at ages 0–99, against LT's of the same seed.
+3. **Better than parent-only teaching:** against the LT champion of the same seed (B teaches from its parent,
+   `-tk_b 0`), solo and head to head.
+4. Reported: noteach, freeze, against E and against L (solo and head to head), tokens per opening by age, and
+   progress against epoch 1,000.
+
+**Pass**, each in at least 2 of 3 seeds:
+- tkpar costs alone: solo t < −3;
+- newborn tokens per opening are below LT's;
+- LT2 beats LT alone: solo t > 2.
+
+Head-to-head results are reported, not criteria: in AR5, fights between separately evolved populations decided them.
+
+**Kill:** tkpar costs nothing alone (|t| < 2) in every seed. Then teaching from several adults is not used.
+
+**Extension:** if a deciding t lies between 2 and 3 in magnitude, the arm goes to 6 seeds before a verdict.
+
+**Viability:** reported, not an exclusion.
