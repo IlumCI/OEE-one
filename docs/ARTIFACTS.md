@@ -866,7 +866,9 @@ Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of
 - **Scoring binary:** from lam245 on, the scorer runs a build that holds the AR7 code behind its flag. That build
   reproduces the xeta5 seed-1 line byte for byte.
 
-### Proposal AR7: a TD learning signal (built behind a flag; not run; for the owner's decision)
+## AR7: a TD learning signal (protocol fixed 2026-11-29 21:00 UTC, before the runs)
+
+Chosen when the owner's decision timer expired with the recommended choice applied.
 
 **The diagnosis it targets** (AR6 interim, learner screens, rate screen):
 - The learner's third factor is the tick's energy change minus a running mean.
@@ -900,11 +902,24 @@ Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of
   - 12-epoch smoke runs in the keys-of-2 world, with and without the innate value: populations and epoch times are
     as in the unchanged learner.
 
-**Proposed screen:**
-- **World and runs:** the keys-of-2 world of learner screen (a), 400 epochs, seeds 1–2.
+**Screen:**
+- **World and runs:** the keys-of-2 world of learner screen (a), 400 epochs, seeds 1–2, binary runs8/oee_w_v36 (the
+  build of commit 4fd857b; later commits change only docs and scripts). Run directories runs8/w2b3_L_{td,tdv}_s{1,2}.
 - **Arms:**
   - `td`: `-life_td 5` (g = 31/32), the critic only;
   - `tdv`: `-life_td 5 -life_vlog 13`, the critic plus the innate value.
-- **Controls:** the E keys-of-2 runs at epoch 400.
-- **Measure and bar:** as in the rate screen.
-- **Kill:** neither arm is below the unchanged learner (0.80 and 0.77) in both seeds.
+- **Controls:** the E keys-of-2 runs (runs8/w2b1_E_k2_s{1,2}) at epoch 400. The unchanged learner gave ratios of 0.80
+  and 0.77.
+- **Measure:** tools/w/ar6_lscreen.sh, run by runs8/ar7_score.sh into docs/results/ar7/screen.txt.
+- **Bar:** an arm passes if L's tokens per opening at ages 300+ is at most 0.7 of E's, in both seeds.
+- **Reported, not a criterion:** the same measure with `-ablate notd`, the champion learning from reward minus
+  baseline. It shows whether the TD signal does the work within a life.
+- **Kill:** neither arm is below the unchanged learner's ratio in both seeds (0.80 in seed 1, 0.77 in seed 2). Then
+  the learning signal is not the limit.
+
+**Then:**
+- **If an arm passes,** the AR6 runs (keys of 3) restart with it. The AR6 protocol is carried over, and "TD is used"
+  is added for the learning arm: notd solo t < −3.
+- **If neither passes and the kill is not met,** the result is reported. The owner then chooses between combining TD
+  with evolved rates and changing the architecture.
+- **If the kill is met,** the learning signal is closed as a lever for this learner.
