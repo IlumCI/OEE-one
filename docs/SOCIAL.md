@@ -336,3 +336,5 @@ Head-to-head results are reported, not criteria.
 **The risk under test:** higher fidelity also carries the previous era's law into newborns after each change of
 era. The tokens per opening of agents born in an earlier era, and the change in performance across eras, show
 whether this cost outweighs the gain.
+- Threads (2026-11-29 06:58 UTC): when LT3 s1 finished, s2 and s3 were resumed from their checkpoints (epochs 830
+  and 860) with 2 threads. This is bit-identical (1 against 2 threads checked in AR5).
