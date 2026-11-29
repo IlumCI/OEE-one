@@ -251,7 +251,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-wr_cost"))wp.wr_cost=std::atoi(v);else if(!std::strcmp(s,"-feed_amt"))wp.feed_amt=std::atoi(v);
     else if(!std::strcmp(s,"-rep_cost"))wp.rep_cost=std::atoi(v);else if(!std::strcmp(s,"-wall_cost"))wp.wall_cost=std::atoi(v);
     else if(!std::strcmp(s,"-spawn"))wp.spawn=std::atoi(v);else if(!std::strcmp(s,"-mut"))wp.mut=std::atoi(v);else if(!std::strcmp(s,"-own"))wp.own=std::atoi(v);
-    else if(!std::strcmp(s,"-wall_decay"))wp.wall_decay=std::atoi(v);else if(!std::strcmp(s,"-m_cost"))wp.m_cost=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-m_give"))wp.m_give=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-graze"))wp.graze=std::atoi(v);else if(!std::strcmp(s,"-pass"))wp.pass=std::atoi(v);else if(!std::strcmp(s,"-irr"))wp.irr=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-irr_decay"))wp.irr_decay=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-claim"))wp.claim=std::atoi(v);else if(!std::strcmp(s,"-land"))wp.land=std::atoi(v);else if(!std::strcmp(s,"-farms"))wp.farms=std::max(0,std::min(9,std::atoi(v)));else if(!std::strcmp(s,"-farm_store"))wp.farm_store=std::max(0,std::min(1000,std::atoi(v)));else if(!std::strcmp(s,"-farm_every"))wp.farm_every=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-farm_free"))wp.farm_free=std::atoi(v);else if(!std::strcmp(s,"-irr_full"))wp.irr_full=std::atoi(v);else if(!std::strcmp(s,"-farm_reset"))wp.farm_reset=std::atoi(v);else if(!std::strcmp(s,"-home_cue"))wp.home_cue=std::atoi(v);else if(!std::strcmp(s,"-kin_sig"))wp.kin_sig=std::atoi(v);else if(!std::strcmp(s,"-lamarck"))wp.lamarck=std::atoi(v);
+    else if(!std::strcmp(s,"-wall_decay"))wp.wall_decay=std::atoi(v);else if(!std::strcmp(s,"-m_cost"))wp.m_cost=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-m_give"))wp.m_give=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-graze"))wp.graze=std::atoi(v);else if(!std::strcmp(s,"-pass"))wp.pass=std::atoi(v);else if(!std::strcmp(s,"-irr"))wp.irr=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-irr_decay"))wp.irr_decay=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-claim"))wp.claim=std::atoi(v);else if(!std::strcmp(s,"-land"))wp.land=std::atoi(v);else if(!std::strcmp(s,"-farms"))wp.farms=std::max(0,std::min(9,std::atoi(v)));else if(!std::strcmp(s,"-farm_store"))wp.farm_store=std::max(0,std::min(1000,std::atoi(v)));else if(!std::strcmp(s,"-farm_every"))wp.farm_every=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-farm_free"))wp.farm_free=std::atoi(v);else if(!std::strcmp(s,"-irr_full"))wp.irr_full=std::atoi(v);else if(!std::strcmp(s,"-farm_reset"))wp.farm_reset=std::atoi(v);else if(!std::strcmp(s,"-home_cue"))wp.home_cue=std::atoi(v);else if(!std::strcmp(s,"-farm_code"))wp.farm_code=std::atoi(v);else if(!std::strcmp(s,"-kin_sig"))wp.kin_sig=std::atoi(v);else if(!std::strcmp(s,"-lamarck"))wp.lamarck=std::atoi(v);
     else if(!std::strcmp(s,"-cat_every"))cat_every=std::atoi(v);else if(!std::strcmp(s,"-cat_keep"))cat_keep=std::atof(v);else if(!std::strcmp(s,"-stress"))stress=std::atof(v);
     else if(!std::strcmp(s,"-nodes"))wp.nodes=std::atoi(v);else if(!std::strcmp(s,"-node_pay"))wp.node_pay=std::atoi(v);
     else if(!std::strcmp(s,"-node_per"))wp.node_per=std::atoi(v);else if(!std::strcmp(s,"-node_ripe"))wp.node_ripe=std::atoi(v);else if(!std::strcmp(s,"-stats"))stats=std::atoi(v);else if(!std::strcmp(s,"-curve"))curve=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-skip"))skip=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-split_age"))split_age=std::atoi(v);else if(!std::strcmp(s,"-null_es"))null_es=std::atoi(v);else if(!std::strcmp(s,"-hist_pair"))hist_pair=std::atoi(v);
@@ -266,8 +266,9 @@ int main(int argc,char** argv){
   if(wp.land&&(!wp.matter||wp.irr<=0)){std::fprintf(stderr,"-land 1 needs -matter 1 and -irr > 0\n");return 2;}
   if(wp.farms&&!wp.land){std::fprintf(stderr,"-farms needs -land 1\n");return 2;}
   if(wp.home_cue&&!wp.farms){std::fprintf(stderr,"-home_cue needs -farms\n");return 2;}
+  if(wp.farm_code&&(!wp.farms||!wp.matter||wp.farm_code!=1)){std::fprintf(stderr,"-farm_code 1 needs -matter 1 and -farms\n");return 2;}
   if(wp.irr_full&&!wp.farms){std::fprintf(stderr,"-irr_full is saved with the homestead block: use it with -farms\n");return 2;}
-  const evo::EggCfg bc=brain_cfg(layers,D,sig,(wp.signals||wp.matter)?128:w::World::kDin,wp.matter?32:w::World::kV);
+  const evo::EggCfg bc=brain_cfg(layers,D,sig,(wp.signals||wp.matter)?(wp.farm_code?256:128):w::World::kDin,wp.matter?32:w::World::kV);
   lcfg.mlog=wp.matter?11:15;  // an output no action, symbol or write code uses
   lcfg.rlog=14;  // LL2 (non-matter worlds: logits 12-15 are free; 15 is the modulator)
   if(lcfg.rew&&wp.matter){std::fprintf(stderr,"-life_rew needs a world without matter (no free output for the reward)\n");return 2;}
@@ -286,7 +287,7 @@ int main(int argc,char** argv){
   if(lcfg.sym&&(!lcfg.on||!wp.signals||wp.matter||lcfg.sym!=1)){std::fprintf(stderr,"-life_sym 1 needs -life 1, -signals 1 and no matter\n");return 2;}
   if(lcfg.xeta>=0&&(lcfg.in1==lcfg.in0||lcfg.xeta>40)){std::fprintf(stderr,"-life_xeta 0..40 needs -life_in\n");return 2;}
   if((lcfg.seta>=0||lcfg.symh!=1)&&(!lcfg.sym||lcfg.seta>40||lcfg.symh<0||lcfg.symh>1)){std::fprintf(stderr,"-life_seta 0..40 and -life_symh 0|1 need -life_sym 1\n");return 2;}
-  {const int din=(wp.signals||wp.matter)?128:w::World::kDin;if(lcfg.in1!=lcfg.in0&&(!lcfg.on||lcfg.in0<0||lcfg.in1<=lcfg.in0||lcfg.in1>din)){std::fprintf(stderr,"-life_in A,B needs -life 1 and 0 <= A < B <= %d\n",din);return 2;}}
+  {const int din=(wp.signals||wp.matter)?(wp.farm_code?256:128):w::World::kDin;if(lcfg.in1!=lcfg.in0&&(!lcfg.on||lcfg.in0<0||lcfg.in1<=lcfg.in0||lcfg.in1>din)){std::fprintf(stderr,"-life_in A,B needs -life 1 and 0 <= A < B <= %d\n",din);return 2;}}
   if(!wp.give&&wp.nact>(wp.matter?10:7)){std::fprintf(stderr,"-nact above %d needs -give 1\n",wp.matter?10:7);return 2;}
   const bool w2=wp.season>0||wp.signals>0||wp.view!=2||wp.matter>0;
 
@@ -436,6 +437,7 @@ int main(int argc,char** argv){
   if(wp.irr_full)fp2.push_back(9980000+wp.irr_full);
   if(wp.farms&&!wp.farm_reset)fp2.push_back(9990000);
   if(wp.home_cue)fp2.push_back(9990100+wp.home_cue);
+  if(wp.farm_code)fp2.push_back(9993600+wp.farm_code);
   if(obs_norm)fp2.push_back(9990200+obs_norm);
   if(ef<0||ef>16){std::fprintf(stderr,"-ef: 0 (off) or the residual decay shift 1..16\n");return 2;}
   if(ef)fp2.push_back(9990300+ef);
@@ -505,6 +507,7 @@ int main(int argc,char** argv){
     if(wp.matter&&wp.irr)std::fprintf(lg,"# W4a irr %d (\x27,\x27 is I: +irr irrigation on the own cell for 1 store; capacity + irrigation; decay 1 per %d ticks)\n",wp.irr,wp.irr_decay);
     if(wp.matter&&wp.claim)std::fprintf(lg,"# W4b claim %d (feeding a wild machine claims it for the feeder\x27s lineage)\n",wp.claim);
     if(wp.matter&&wp.farms)std::fprintf(lg,"# W4e homesteads: %d farms per lineage, store %d, every %d ticks, free running %d, reset %d; irr_full %d; home cue %d\n",wp.farms,wp.farm_store,wp.farm_every,wp.farm_free,wp.farm_reset,wp.irr_full,wp.home_cue);
+    if(wp.farm_code)std::fprintf(lg,"# W4h farm_code %d (categorical farm state at observation entries 128-146; docs/WORLD.md)\n",wp.farm_code);
     if(wp.matter&&wp.land)std::fprintf(lg,"# W4d land %d (a cell a machine irrigates is land of the lineage that last fed it; only that lineage eats there)\n",wp.land);
     if(wp.own)std::fprintf(lg,"# W3.2 own %d (machines owned by the maker's lineage; owners eat from their stores)\n",wp.own);
     if(wp.nodes)std::fprintf(lg,"# W3.3 nodes %d node_pay %d node_per %d node_ripe %d (joint harvest; ripeness visible only within view)\n",wp.nodes,wp.node_pay,wp.node_per,wp.node_ripe);

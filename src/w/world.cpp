@@ -130,10 +130,16 @@ void World::observe(int slot,std::int8_t* o) const{
       o[120]=(std::int8_t)std::min(127,mst[fc]/4);}
     o[121]=(std::int8_t)(8*a.wpos);
     if(p.land&&!lown.empty()){const int c0=a.y*L+a.x;if(irl[c0]>0&&lown[c0]>=0)o[122]=(std::int8_t)(lown[c0]==lin?64:-64);}
-    if(p.home_cue&&p.farms>0&&!((nocue>>lin)&1u)){int bd=1<<30,bc=-1,bf=0,br=0;  // W4g: nearest own homestead farm
+    if((p.home_cue||p.farm_code)&&p.farms>0&&!((nocue>>lin)&1u)){int bd=1<<30,bc=-1,bf=0,br=0;  // W4g: nearest own homestead farm
       for(int i=0;i<p.farms;++i){const int c=home_cell(lin,i);int dx=c%L-a.x,dy=c/L-a.y;if(dx>L/2)dx-=L;if(dx<-L/2)dx+=L;if(dy>L/2)dy-=L;if(dy<-L/2)dy+=L;
         const int d=std::abs(dx)+std::abs(dy);if(d<bd){bd=d;bc=c;bf=dx*fx+dy*fy;br=dx*rx+dy*ry;}}
-      if(bc>=0){o[123]=(std::int8_t)std::clamp(8*bf,-127,127);o[124]=(std::int8_t)std::clamp(8*br,-127,127);
+      if(p.farm_code&&bc>=0){std::int8_t* q=o+128;auto sb=[](int s){return s<=0?0:s<40?1:s<200?2:3;};bool own=false;  // W4h: categorical farm code
+        for(int i=0;i<p.farms&&!own;++i)own=home_cell(lin,i)==fc;
+        if(own&&mat[fc]==1&&!hfm.empty()&&hfm[fc])q[sb(mst[fc])]=64;
+        const int c0=a.y*L+a.x;if(!irl.empty()&&irl[c0]>0&&!lown.empty()&&lown[c0]>=0)q[lown[c0]==lin?4:5]=64;
+        if(bd<=1)q[14]=64;else{const int af=std::abs(bf),ar=std::abs(br);const int sct=5*ar<=2*af?(bf>0?0:4):5*af<=2*ar?(br>0?2:6):bf>0?(br>0?1:7):(br>0?3:5);q[6+sct]=64;}
+        if(mat[bc]==1&&!hfm.empty()&&hfm[bc])q[15+sb(mst[bc])]=64;}
+      if(p.home_cue&&bc>=0){o[123]=(std::int8_t)std::clamp(8*bf,-127,127);o[124]=(std::int8_t)std::clamp(8*br,-127,127);
         o[125]=(std::int8_t)((mat[bc]==1&&!hfm.empty()&&hfm[bc])?std::min(127,mst[bc]/2):0);o[126]=(std::int8_t)(irl.empty()?0:irl[bc]/2);}}}
 }
 
@@ -360,6 +366,7 @@ constexpr std::int64_t kExt15=0x4645564157LL;  // AR1 artifacts (params, glyphs,
 constexpr std::int64_t kExt16=0x4745564157LL;  // art_code; LL1c food kinds (params, kind map)
 constexpr std::int64_t kExt17=0x4845564157LL;  // AR5 art_kmax
 constexpr std::int64_t kExt18=0x4945564157LL;  // AR6 art_kfix
+constexpr std::int64_t kExt19=0x4a45564157LL;  // W4h farm_code
 template<class T> void wv(std::FILE* f,const std::vector<T>& v){wr(f,(std::int64_t)v.size());if(!v.empty())std::fwrite(v.data(),sizeof(T),v.size(),f);}
 template<class T> bool rv(std::FILE* f,std::vector<T>& v){std::int64_t n=0;if(!rd(f,n)||n<0||n>(1<<26))return false;v.resize((std::size_t)n);
   return n==0||std::fread(v.data(),sizeof(T),(std::size_t)n,f)==(std::size_t)n;}
@@ -385,6 +392,7 @@ void World::save(std::FILE* f) const{
   if(p.art_code||p.kinds>0){wr(f,kExt16);for(std::int64_t x:{p.art_code,p.kinds,p.kind_era,p.kind_tox,p.kind_bad})wr(f,x);wv(f,fkind);}
   if(p.art_kmax!=3){wr(f,kExt17);wr(f,(std::int64_t)p.art_kmax);}
   if(p.art_kfix){wr(f,kExt18);wr(f,(std::int64_t)p.art_kfix);}
+  if(p.farm_code){wr(f,kExt19);wr(f,(std::int64_t)p.farm_code);}
   wv(f,res);wv(f,fert);wv(f,racc);wv(f,occ);wr(f,(std::int64_t)ag.size());
   for(auto& a:ag){const std::int64_t r[]={a.x,a.y,a.dir,a.energy,a.age,a.lineage,a.alive,(std::int64_t)a.id};for(auto x:r)wr(f,x);}
   if(ext())for(auto& a:ag){wr(f,a.sig);}
@@ -455,6 +463,10 @@ bool World::load(std::FILE* f){
   {std::int64_t m=0;const long pos=std::ftell(f);if(!rd(f,m))return false;
     if(m==kExt18){std::int64_t x=0;if(!rd(f,x))return false;p.art_kfix=(int)x;}
     else if(std::fseek(f,pos,SEEK_SET)!=0)return false;}  // no AR6 block
+  p.farm_code=0;
+  {std::int64_t m=0;const long pos=std::ftell(f);if(!rd(f,m))return false;
+    if(m==kExt19){std::int64_t x=0;if(!rd(f,x))return false;p.farm_code=(int)x;}
+    else if(std::fseek(f,pos,SEEK_SET)!=0)return false;}  // no W4h block
   if(!rv(f,res)||!rv(f,fert)||!rv(f,racc)||!rv(f,occ)){return false;}std::int64_t n=0;if(!rd(f,n)||n<0||n>(1<<24)){return false;}ag.assign((std::size_t)n,Agent{});
   for(auto& a:ag){std::int64_t r[8];for(auto& x:r)if(!rd(f,x))return false;
     a.x=(int)r[0];a.y=(int)r[1];a.dir=(int)r[2];a.energy=(int)r[3];a.age=(int)r[4];a.lineage=(int)r[5];a.alive=r[6]!=0;a.id=(std::uint64_t)r[7];a.sig=0;}

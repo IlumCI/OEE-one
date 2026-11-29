@@ -175,6 +175,18 @@ int main(){
       std::FILE* fl=std::tmpfile();w.save(fl);std::rewind(fl);World v;const bool ok=v.load(fl);std::fclose(fl);const bool kept=ok&&v.p.home_cue==1&&v.p.farm_reset==0;
       if(!(cue&&off&&kept))std::printf("  cue %d (%d %d %d %d vs %d %d) off %d kept %d\n",cue,ob[123],ob[124],ob[125],ob[126],8*ef,8*er,off,kept);
       CHECK(cue&&off&&kept,"W4g cue: egocentric offset to the nearest own farm, its store and irrigation; zeros under the nocue ablation; saved");}
+    {WParams q18=q;q18.irr=8;q18.irr_decay=1;q18.K=2;q18.pass=1;q18.graze=1;q18.land=1;q18.farms=6;q18.farm_store=0;q18.farm_every=50;q18.farm_reset=0;q18.farm_free=1;q18.irr_full=1;q18.farm_code=1;
+      World w;w.init(q18,0);for(auto& r:w.res)r=0;const int bc=w.home_cell(1,0),fx=bc%L,fy=(bc/L+1)%L;  // stand south of the first own farm, facing north
+      Agent& a=w.ag[q18.S];a=Agent{};a.x=fx;a.y=fy;a.dir=0;a.energy=5000;a.lineage=1;a.alive=true;a.id=1;w.occ[fy*L+fx]=q18.S;
+      std::vector<std::int8_t> la((std::size_t)q18.S*32,(std::int8_t)-100),lb((std::size_t)q18.S*32,(std::int8_t)-100);la[0]=100;lb[0]=100;const std::int8_t* l18[2]={la.data(),lb.data()};
+      std::vector<int> bn;w.tick(l18,bn);  // the first tick places the homestead farms
+      for(int i=0;i<6;++i)w.mst[w.home_cell(1,i)]=60;std::vector<std::int8_t> ob(w.din());w.observe(q18.S,ob.data());int on=0;for(int j=128;j<147;++j)on+=ob[j]!=0;
+      const bool near=w.din()==256&&w.mat[bc]==1&&ob[128+2]==64&&ob[128+14]==64&&ob[128+15+2]==64;  // own farm in front, store 40-199; here; that farm's store bin
+      const int ox=(fx+L/2)%L,oy=(fy+L/2)%L;w.occ[fy*L+fx]=-1;a.x=ox;a.y=oy;w.occ[oy*L+ox]=q18.S;w.observe(q18.S,ob.data());int sec=0,on2=0;for(int j=128+6;j<128+14;++j)sec+=ob[j]==64;for(int j=128;j<147;++j)on2+=ob[j]!=0;
+      w.nocue=1u<<1;w.observe(q18.S,ob.data());int z=0;for(int j=128;j<147;++j)z+=ob[j]!=0;w.nocue=0;
+      std::FILE* fl=std::tmpfile();w.save(fl);std::rewind(fl);World v;const bool ok=v.load(fl);std::fclose(fl);const bool kept=ok&&v.p.farm_code==1&&v.din()==256;
+      if(!(near&&on>=3&&sec==1&&z==0&&kept)){std::printf("  near %d on %d sec %d on2 %d z %d kept %d:",near,on,sec,on2,z,kept);w.observe(q18.S,ob.data());for(int j=128;j<147;++j)if(ob[j])std::printf(" %d",j-128);std::printf("\n");}
+      CHECK(near&&sec==1&&z==0&&kept,"W4h farm_code: own farm in front by store bin, at home, that farm's store; one direction sector when far; zeros under nocue; din 256; saved");}
     {WParams q3=q;q3.nodes=1;q3.node_per=50;q3.node_ripe=10;q3.view=1;World w;w.init(q3,0);for(auto& r:w.res)r=0;
       int nc=-1;for(int c=0;c<L*L;++c)if(w.mat[c]==3){nc=c;break;}w.mat[nc]=0;const int c=5*L+5;w.mat[c]=3;w.nph[c]=0;w.ncyc[c]=-1;  // one node at (5,5), ripe at t 0-9
       auto put2=[&](int slot,int x,int y,int dir){Agent& g=w.ag[slot];g=Agent{};g.x=x;g.y=y;g.dir=dir;g.energy=100;g.alive=true;g.id=slot+1;w.occ[y*L+x]=slot;};

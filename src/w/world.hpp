@@ -67,6 +67,10 @@ struct WParams{
   int irr_full=0;   // 1 = an irrigation step spends store only when the whole +irr fits under the cap of 255
   int home_cue=0;   // W4g: observation entries 123-126 give the egocentric offset (forward, right; 8 per cell) to the
                     // agent's nearest own homestead farm cell, that farm's store/2 and its land's irrigation/2
+  int farm_code=0;  // W4h: 1 adds a categorical code of the farm state at observation entries 128-146 (din 256; 147-255 zero), each line 64 when
+                    // on: 0-3 own homestead farm in front, store 0 / 1-39 / 40-199 / 200+; 4 own, 5 another lineage's
+                    // irrigated land underfoot; 6-13 direction of the nearest own homestead farm in 8 egocentric sectors
+                    // (front, front-right, right, ... front-left), 14 within one cell; 15-18 that farm's store in the same bins
   int farm_reset=1; // W4e 1: every placement tops farms up and re-irrigates their land; W4f 0: only the first placement
                     // (t 0) does; later ones rebuild destroyed farms empty, and homestead farms never decay
   // IN1 (docs/SOCIAL.md): give 1 = action "give" (index 7 without matter, needing nact 8; index 10 with matter, nact 11):
@@ -179,7 +183,7 @@ struct World{
   int home_cell(int k,int i) const;  // W4e: cell of lineage k's i-th homestead farm
   void homestead();                  // W4e: place or top up every living lineage's homestead farms
   bool ripe(int c) const;
-  int din() const{return (p.signals||p.matter)?128:64;}
+  int din() const{return (p.signals||p.matter)?(p.farm_code?256:128):64;}  // the brain needs a power of two
   int nv() const{return p.matter?32:16;}
   int sig_off() const{return p.matter?12:8;}
   bool ext() const{return p.season>0||p.signals>0||p.view!=2||p.matter>0;}  // W2a/W3 state present
