@@ -1,1 +1,5 @@
 # AR7 TD screen (docs/ARTIFACTS.md): TD learners (keys of exactly 2) against E at epoch 400, self-play in the training world, 16 seeds x 2; pass: ratio of tokens per opening at ages 300+ <= 0.7 in both seeds; notd lines (the champion learning without TD) are reported, not criteria
+w2b3_L_td_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 11.8 / 12.7, ages 0-99 12.11 / 13.00, ages 300+ 11.50 / 12.04, ratio 300+ 0.96 fail
+w2b3_L_tdv_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 10.8 / 12.7, ages 0-99 11.66 / 13.00, ages 300+ 9.45 / 12.04, ratio 300+ 0.78 fail
+w2b3_L_td_s1 (-ablate notd) vs w2b1_E_k2_s1 e400: tokens/opening all 11.7 / 12.7, ages 0-99 12.10 / 13.00, ages 300+ 11.69 / 12.04, ratio 300+ 0.97 fail
+w2b3_L_tdv_s1 (-ablate notd) vs w2b1_E_k2_s1 e400: tokens/opening all 10.8 / 12.7, ages 0-99 11.77 / 13.00, ages 300+ 9.35 / 12.04, ratio 300+ 0.78 fail
