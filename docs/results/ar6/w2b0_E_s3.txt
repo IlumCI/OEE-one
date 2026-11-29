@@ -1,0 +1,4 @@
+== runs8/w2b0_E_s3 (-S 64 -regrow 16 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1)
+knowledge	2000	 symbol 0.943 art_tokens/kt 39.8 art_openings/kt 0.54 art_energy/kt 80.4 tokens_per_opening 74.2 0:34088/429/25080 100:20066/266/14724 200:13557/170/10014 300:10016/162/7273 400:7725/124/5602 old_era:0/0/0
+vs_own	1000	0.8890	0.0457	8.51	14/16
+w2b0_E_s3:2000:1
