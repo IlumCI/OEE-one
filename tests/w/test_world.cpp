@@ -289,6 +289,28 @@ int main(){
     Life z;z.init(1,8,7);std::vector<std::int8_t> l0(16,0);z.apply(c,m,0,h,l0.data());bool same=true;for(int k=8;k<12;++k)same=same&&l0[k]==0;
     char msg[200];std::snprintf(msg,sizeof msg,"AR1 learner: P(token 2 | state 1) %.2f -> %.2f, P(token 3 | state 2) %.2f -> %.2f, cross %.2f %.2f; without the symbol head symbols stay innate",a0,a1,b0,b1,c1,d1);
     CHECK(a1>0.6&&b1>0.6&&c1<0.25&&d1<0.25&&same,msg);}
+  {// AR7 TD learner: a two-step chain (state A: token 2 leads to B, any other token to nothing; B: token 3 pays 20; then
+    // nothing, then A). The TD error teaches both tokens and the critic values B above A above nothing; the innate value
+    // adds logit vlog * 2^vsh; with td 0 a TD-sized Life learns exactly as before; save and load keep the critic
+    LifeCfg c;c.on=1;c.eta=10;c.sym=1;c.symh=0;c.td=4;c.ceta=3;Life lf;lf.init(1,8,7,4,6,8,1);const std::int8_t h[8]={0,0,0,0,0,0,0,0};const std::uint32_t m=c.mask(7,false);
+    const std::int8_t xA[6]={64,0,0,0,0,0},xB[6]={0,0,0,64,0,0},x0[6]={0,0,0,0,0,0};const std::int64_t* E=act_weights();
+    auto ps=[&](const std::int8_t* x,int s){std::vector<std::int8_t> l(16,0);lf.apply(c,m,0,h,x,l.data());std::int64_t S=0;for(int k=0;k<4;++k)S+=E[(int)l[8+k]+128];return (double)E[(int)l[8+s]+128]/S;};
+    auto mx=[](std::uint64_t z){z+=0x9E3779B97F4A7C15ULL;z=(z^(z>>30))*0xBF58476D1CE4E5B9ULL;z=(z^(z>>27))*0x94D049BB133111EBULL;return z^(z>>31);};  // splitmix64
+    const double a0=ps(xA,2),b0=ps(xB,3);const std::int8_t* x=xA;
+    for(int t=0;t<6000;++t){std::vector<std::int8_t> l(16,0);lf.apply(c,m,0,h,x,l.data());
+      const int a=act_sample(l.data(),mx(2*(std::uint64_t)t),7),sg=act_sample(l.data()+8,mx(2*(std::uint64_t)t+1),4);
+      const std::int8_t* nx=x==xA&&sg==2?xB:x==x0?xA:x0;const int dE=x==xB&&sg==3?20:0;lf.learn8(c,m,0,h,x,l.data(),a,sg,(std::int64_t)dE*256);x=nx;}
+    const double a1=ps(xA,2),b1=ps(xB,3);std::vector<std::int8_t> l0(16,0);const std::int64_t vA=lf.value(c,0,xA,l0.data()),vB=lf.value(c,0,xB,l0.data()),v0=lf.value(c,0,x0,l0.data());
+    LifeCfg cv=c;cv.vlog=13;cv.vsh=6;std::vector<std::int8_t> l1(16,0);l1[13]=10;const bool innate=lf.value(cv,0,xA,l1.data())==vA+640;
+    std::FILE* f=std::tmpfile();lf.save(f);std::rewind(f);Life lg;lg.init(1,8,7,4,6,8,1);const bool kept=lg.load(f)&&lg.C==lf.C&&lg.xp==lf.xp&&lg.vp==lf.vp&&lg.rp==lf.rp&&lg.hp==lf.hp&&lg.W==lf.W;std::fclose(f);
+    LifeCfg c0=c;c0.td=0;Life p,q2;p.init(1,8,7,4,6,8);q2.init(1,8,7,4,6,8,1);x=xA;
+    for(int t=0;t<500;++t){std::vector<std::int8_t> l(16,0);p.apply(c0,m,0,h,x,l.data());const int a=act_sample(l.data(),mx(2*(std::uint64_t)t+7),7),sg=act_sample(l.data()+8,mx(2*(std::uint64_t)t+8),4);
+      std::vector<std::int8_t> l2(16,0);q2.apply(c0,m,0,h,x,l2.data());const std::int8_t* nx=x==xA&&sg==2?xB:x==x0?xA:x0;const int dE=x==xB&&sg==3?20:-1;
+      p.learn8(c0,m,0,h,x,l.data(),a,sg,(std::int64_t)dE*256);q2.learn8(c0,m,0,h,x,l2.data(),a,sg,(std::int64_t)dE*256);x=nx;}
+    const bool off=p.W==q2.W&&p.e==q2.e&&p.b==q2.b&&p.C.empty();
+    char msg[220];std::snprintf(msg,sizeof msg,"AR7 TD: P(token 2 | A) %.2f -> %.2f, P(token 3 | B) %.2f -> %.2f; V(B) %lld > V(A) %lld > V(none) %lld; innate value; save/load; td 0 as before",
+      a0,a1,b0,b1,(long long)vB,(long long)vA,(long long)v0);
+    CHECK(a1>0.6&&b1>0.6&&vB>vA&&vA>v0&&innate&&kept&&off,msg);}
   {// LL1c: food kinds; every era each kind is nutritious or toxic (at least one nutritious); eating toxic food costs
     // energy; the kinds underfoot and in front are seen as one-hot lines
     WParams g;g.L=12;g.S=4;g.K=1;g.nact=7;g.regrow=0;g.stoch=0;g.kinds=4;g.kind_era=100;g.kind_tox=2;World w;w.init(g,0);const int L=g.L;

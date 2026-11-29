@@ -63,6 +63,9 @@
 //          -life_tksel 1: the ones with the most energy);
 //          -ablate tkpar: A's newborns are taught by their parent only; -tk_b 0: B's too (a genome evolved without -life_tk).
 //          -ablate keephalf: A's newborns keep half of their models' synapses (with -life_tkeep > 1); -tkeep_b F: B's keep 1 - 2^-F.
+//          -life_td G [-life_ceta 3 -life_vlog -1 -life_vsh 6] (AR7): the learner's third factor is the TD error with gamma
+//          1 - 2^-G (critic on the bias and raw inputs; -life_vlog 13: plus an innate value the network outputs);
+//          -ablate notd: A learns from reward - baseline; -ablate noval: A without the innate value; -td_b 0: B learns without TD.
 //          -probe FILE (analysis): one record per living agent of A per tick in the first -probe_games games (default 2;
 //          solo: lineage 0, i.e. B in odd games): what it saw, its logits, its recurrent state after the step, the action
 //          drawn, its effect and how the agent died (layout in tools/w/probe.py).
@@ -216,7 +219,7 @@ constexpr std::int64_t kCkMagic=0x3130574b43454f4fLL;  // "OEECKW01"
 int main(int argc,char** argv){
   int epochs=100,P=128,H=200,threads=4,layers=2,D=64,sig=4,archive_every=50,seeds=5,ticks=2000,Kmax=1,split_at=-1,hist_frac=0,hist_founders=8,ck_every=10,climate_every=5,climate_ticks=1000,stats=0,curve=0,skip=-1,split_age=0,null_es=0,hist_pair=0,gen=0,arena_progs=0,solo=0,swap_at=0,swap_win=500,cat_every=0;
   double prog_cont=0.7,cat_keep=0.1,stress=0;
-  double alpha_floor=0;std::uint64_t seed=1,seed0=1000;std::string logf,archive,ta,tb,ckf,ablate,arena_ck,probef,maskf,mask_mode="zero";int probe_games=2,obs_norm=0,ef=0,life_b=-1,rew_b=-1,teach_b=-1,tk_b=-1,tkeep_b=-1;w::LifeCfg lcfg;w::WParams wp;int founders=16;
+  double alpha_floor=0;std::uint64_t seed=1,seed0=1000;std::string logf,archive,ta,tb,ckf,ablate,arena_ck,probef,maskf,mask_mode="zero";int probe_games=2,obs_norm=0,ef=0,life_b=-1,rew_b=-1,teach_b=-1,tk_b=-1,tkeep_b=-1,td_b=-1;w::LifeCfg lcfg;w::WParams wp;int founders=16;
   for(int a=1;a<argc;a+=2){const char* s=argv[a];const char* v=a+1<argc?argv[a+1]:"";
     if(!std::strcmp(s,"-epochs"))epochs=std::atoi(v);else if(!std::strcmp(s,"-pairs"))P=std::atoi(v);else if(!std::strcmp(s,"-H"))H=std::atoi(v);
     else if(!std::strcmp(s,"-L"))wp.L=std::atoi(v);else if(!std::strcmp(s,"-S"))wp.S=std::atoi(v);else if(!std::strcmp(s,"-founders"))founders=std::atoi(v);
@@ -233,7 +236,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-life_eta"))lcfg.eta=std::atoi(v);else if(!std::strcmp(s,"-life_lam"))lcfg.lam=std::atoi(v);else if(!std::strcmp(s,"-life_beta"))lcfg.beta=std::atoi(v);else if(!std::strcmp(s,"-life_b"))life_b=std::atoi(v);else if(!std::strcmp(s,"-rew_b"))rew_b=std::atoi(v);else if(!std::strcmp(s,"-teach_b"))teach_b=std::atoi(v);
     else if(!std::strcmp(s,"-life_sym"))lcfg.sym=std::atoi(v);else if(!std::strcmp(s,"-life_seta"))lcfg.seta=std::atoi(v);else if(!std::strcmp(s,"-life_symh"))lcfg.symh=std::atoi(v);else if(!std::strcmp(s,"-life_xeta"))lcfg.xeta=std::atoi(v);else if(!std::strcmp(s,"-life_in")){if(std::sscanf(v,"%d,%d",&lcfg.in0,&lcfg.in1)!=2){std::fprintf(stderr,"-life_in A,B\n");return 2;}}
     else if(!std::strcmp(s,"-art_code"))wp.art_code=std::atoi(v);else if(!std::strcmp(s,"-kinds"))wp.kinds=std::atoi(v);else if(!std::strcmp(s,"-kind_era"))wp.kind_era=std::atoi(v);else if(!std::strcmp(s,"-kind_tox"))wp.kind_tox=std::atoi(v);else if(!std::strcmp(s,"-kind_bad"))wp.kind_bad=std::atoi(v);else if(!std::strcmp(s,"-art_kmax"))wp.art_kmax=std::atoi(v);else if(!std::strcmp(s,"-art_kfix"))wp.art_kfix=std::atoi(v);else if(!std::strcmp(s,"-art_e0"))wp.art_e0=std::atoi(v);
-    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-tkeep_b"))tkeep_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
+    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-tkeep_b"))tkeep_b=std::atoi(v);else if(!std::strcmp(s,"-life_td"))lcfg.td=std::atoi(v);else if(!std::strcmp(s,"-life_ceta"))lcfg.ceta=std::atoi(v);else if(!std::strcmp(s,"-life_vlog"))lcfg.vlog=std::atoi(v);else if(!std::strcmp(s,"-life_vsh"))lcfg.vsh=std::atoi(v);else if(!std::strcmp(s,"-td_b"))td_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
     else if(!std::strcmp(s,"-give"))wp.give=std::atoi(v);else if(!std::strcmp(s,"-give_amt"))wp.give_amt=std::atoi(v);
     else if(!std::strcmp(s,"-art"))wp.art=std::atoi(v);else if(!std::strcmp(s,"-art_glyphs"))wp.art_glyphs=std::atoi(v);else if(!std::strcmp(s,"-art_pay"))wp.art_pay=std::atoi(v);
     else if(!std::strcmp(s,"-art_rest"))wp.art_rest=std::atoi(v);else if(!std::strcmp(s,"-art_era"))wp.art_era=std::atoi(v);else if(!std::strcmp(s,"-art_family"))wp.art_family=std::atoi(v);else if(!std::strcmp(s,"-art_lock"))wp.art_lock=std::atoi(v);
@@ -269,6 +272,8 @@ int main(int argc,char** argv){
   if(lcfg.rew&&wp.matter){std::fprintf(stderr,"-life_rew needs a world without matter (no free output for the reward)\n");return 2;}
   if(lcfg.on<0||lcfg.on>1||lcfg.eta<0||lcfg.eta>40||lcfg.lam<0||lcfg.lam>255||lcfg.beta<0||lcfg.beta>16){std::fprintf(stderr,"-life 0|1, -life_eta 0..40, -life_lam 0..255, -life_beta 0..16\n");return 2;}
   if(lcfg.tk<0||lcfg.tk>24||(lcfg.tk>0&&!lcfg.teach)||lcfg.tksel<0||lcfg.tksel>1){std::fprintf(stderr,"-life_tk: 0..24, and it needs -life_teach 1; -life_tksel 0 (oldest) or 1 (most energy)\n");return 2;}
+  if(lcfg.td<0||lcfg.td>12||(lcfg.td&&(!lcfg.on||lcfg.mod))||lcfg.ceta<0||lcfg.ceta>12||lcfg.vsh<0||lcfg.vsh>10||(lcfg.vlog>=0&&(!lcfg.td||wp.matter||lcfg.vlog<12||lcfg.vlog>15||(lcfg.rew&&lcfg.vlog==lcfg.rlog)))||lcfg.vlog<-1){
+    std::fprintf(stderr,"-life_td: 0..12, needs -life 1, not with -life_mod; -life_ceta 0..12; -life_vsh 0..10; -life_vlog -1 or a free output 12..15 (no matter, not the reward's)\n");return 2;}
   if((lcfg.repro||lcfg.mod||lcfg.teach||lcfg.obs||lcfg.rew)&&!lcfg.on){std::fprintf(stderr,"-life_repro, -life_mod, -life_teach and -life_obs need -life 1\n");return 2;}
   if(wp.give&&wp.nact!=(wp.matter?11:8)){std::fprintf(stderr,"-give 1 needs -nact %d (give is action %d)\n",wp.matter?11:8,wp.matter?10:7);return 2;}
   if(wp.art>0&&(!wp.signals||wp.matter||wp.art_glyphs<1||wp.art_glyphs>8||wp.art_era<0||wp.art_rest<0)){std::fprintf(stderr,"-art needs -signals 1 and no matter; 1..8 glyphs\n");return 2;}
@@ -285,9 +290,10 @@ int main(int argc,char** argv){
   const bool w2=wp.season>0||wp.signals>0||wp.view!=2||wp.matter>0;
 
   if(!ta.empty()){  // tournament, mirrored: game 2k has A in slot 0, game 2k+1 has A in slot 1 (same arena seed)
-    if(!ablate.empty()&&ablate!="amnesia"&&ablate!="shuffle"&&ablate!="deaf"&&ablate!="deafkin"&&ablate!="deafother"&&ablate!="wipe"&&ablate!="nofeed"&&ablate!="nocue"&&ablate!="gate_eat"&&ablate!="gate_all"&&ablate!="sharp"&&ablate!="greedy"&&ablate!="freeze"&&ablate!="noteach"&&ablate!="noobs"&&ablate!="nogive"&&ablate!="artmute"&&ablate!="artoracle"&&ablate!="artguess"&&ablate!="artmemo"&&ablate!="artmemol"&&ablate!="kindoracle"&&ablate!="kindmemo"&&ablate!="kindmemol"&&ablate!="norew"&&ablate!="tkpar"&&ablate!="keephalf"){std::fprintf(stderr,"unknown ablation %s\n",ablate.c_str());return 2;}
+    if(!ablate.empty()&&ablate!="amnesia"&&ablate!="shuffle"&&ablate!="deaf"&&ablate!="deafkin"&&ablate!="deafother"&&ablate!="wipe"&&ablate!="nofeed"&&ablate!="nocue"&&ablate!="gate_eat"&&ablate!="gate_all"&&ablate!="sharp"&&ablate!="greedy"&&ablate!="freeze"&&ablate!="noteach"&&ablate!="noobs"&&ablate!="nogive"&&ablate!="artmute"&&ablate!="artoracle"&&ablate!="artguess"&&ablate!="artmemo"&&ablate!="artmemol"&&ablate!="kindoracle"&&ablate!="kindmemo"&&ablate!="kindmemol"&&ablate!="norew"&&ablate!="tkpar"&&ablate!="keephalf"&&ablate!="notd"&&ablate!="noval"){std::fprintf(stderr,"unknown ablation %s\n",ablate.c_str());return 2;}
     if(ablate=="tkpar"&&!lcfg.tk){std::fprintf(stderr,"-ablate tkpar needs -life_tk K\n");return 2;}
     if(ablate=="keephalf"&&(!lcfg.teach||lcfg.tkeep<=1)){std::fprintf(stderr,"-ablate keephalf needs -life_teach 1 and -life_tkeep > 1\n");return 2;}
+    if((ablate=="notd"&&!lcfg.td)||(ablate=="noval"&&lcfg.vlog<0)){std::fprintf(stderr,"-ablate notd needs -life_td, noval -life_vlog\n");return 2;}
     if(tkeep_b==0||tkeep_b>16){std::fprintf(stderr,"-tkeep_b: 1..16\n");return 2;}
     if(ablate=="freeze"&&!lcfg.on){std::fprintf(stderr,"-ablate freeze needs -life 1\n");return 2;}
     if((ablate=="noteach"&&!lcfg.teach)||(ablate=="noobs"&&!lcfg.obs)||(ablate=="nogive"&&!wp.give)||((ablate=="artmute"||ablate=="artoracle"||ablate=="artguess"||ablate=="artmemo"||ablate=="artmemol")&&!wp.art)||((ablate=="kindoracle"||ablate=="kindmemo"||ablate=="kindmemol")&&!wp.kinds)||(ablate=="norew"&&!lcfg.rew)){std::fprintf(stderr,"-ablate %s needs the mechanism on\n",ablate.c_str());return 2;}
@@ -325,12 +331,13 @@ int main(int argc,char** argv){
       const int sa=solo?0:sw;  // A's lineage slot (solo: the only slot, A in even games)
       std::vector<char> amn(q.K,0);if(!solo||sw==0){amn[sa]=ablate=="amnesia"?1:ablate=="shuffle"?2:0;if(ablate=="deaf")one[0].deaf=1u<<sa;if(ablate=="deafkin")one[0].deaf_kin=1u<<sa;if(ablate=="deafother")one[0].deaf_other=1u<<sa;if(ablate=="nofeed")one[0].nofeed=1u<<sa;if(ablate=="nocue")one[0].nocue=1u<<sa;if(ablate=="gate_eat")one[0].gate_eat=1u<<sa;if(ablate=="gate_all")one[0].gate_all=1u<<sa;if(ablate=="sharp")one[0].sharp=1u<<sa;if(ablate=="greedy")one[0].greedy=1u<<sa;if(ablate=="nogive")one[0].nogive=1u<<sa;if(ablate=="artmute")one[0].artmute=1u<<sa;if(ablate=="artoracle")one[0].artoracle=1u<<sa;if(ablate=="artguess")one[0].artguess=1u<<sa;if(ablate=="artmemo")one[0].artmemo=1u<<sa;if(ablate=="artmemol")one[0].artmemol=1u<<sa;if(ablate=="kindoracle")one[0].kindoracle=1u<<sa;if(ablate=="kindmemo")one[0].kindmemo=1u<<sa;if(ablate=="kindmemol")one[0].kindmemol=1u<<sa;}one[0].track=stats>0;
       std::vector<const Norm*> nmv(q.K,nullptr);nmv[0]=sw?(hB?&nB:nullptr):(hA?&nA:nullptr);if(!solo)nmv[1]=sw?(hA?&nA:nullptr):(hB?&nB:nullptr);
-      w::Life lfg;std::vector<w::LifeCfg> lcv(q.K,lcfg);if(lcfg.on){lfg.init(q.K*q.S,bc.D,q.nact,lcfg.sym?4:0,lcfg.in1-lcfg.in0,W.sig_off());if(!solo||sw==0){if(ablate=="freeze")lcv[sa].on=0;if(ablate=="noteach")lcv[sa].teach=0;if(ablate=="noobs")lcv[sa].obs=0;if(ablate=="norew")lcv[sa].rew=0;if(ablate=="tkpar")lcv[sa].tk=0;if(ablate=="keephalf")lcv[sa].tkeep=1;}  // A without learning / teaching / observing
+      w::Life lfg;std::vector<w::LifeCfg> lcv(q.K,lcfg);if(lcfg.on){lfg.init(q.K*q.S,bc.D,q.nact,lcfg.sym?4:0,lcfg.in1-lcfg.in0,W.sig_off(),lcfg.td>0);if(!solo||sw==0){if(ablate=="freeze")lcv[sa].on=0;if(ablate=="noteach")lcv[sa].teach=0;if(ablate=="noobs")lcv[sa].obs=0;if(ablate=="norew")lcv[sa].rew=0;if(ablate=="tkpar")lcv[sa].tk=0;if(ablate=="keephalf")lcv[sa].tkeep=1;if(ablate=="notd"){lcv[sa].td=0;lcv[sa].vlog=-1;}if(ablate=="noval")lcv[sa].vlog=-1;}  // A without learning / teaching / observing / TD
         if(life_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].on=0;  // -life_b 0: B learns nothing (a genome evolved without learning)
         if(rew_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].rew=0;  // -rew_b 0: B learns from energy only (a genome evolved without -life_rew)
         if(teach_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].teach=0;  // -teach_b 0: B does not teach (a genome evolved without -life_teach)
         if(tk_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tk=0;  // -tk_b 0: B's newborns are taught by their parent (a genome evolved without -life_tk)
-        if(tkeep_b>0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tkeep=tkeep_b;}  // -tkeep_b F: B's newborns keep 1 - 2^-F (a genome evolved with -life_tkeep F)
+        if(tkeep_b>0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tkeep=tkeep_b;
+        if(td_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa){lcv[k].td=0;lcv[k].vlog=-1;}}  // -td_b 0: B learns from reward - baseline (a genome evolved without -life_td)  // -tkeep_b F: B's newborns keep 1 - 2^-F (a genome evolved with -life_tkeep F)
       Probe pr;pr.k=sa;pr.game=gi;if(!solo||sw==0)pr.mask=msk;pr.shuf=mask_mode=="shuffle";pr.rec=!probef.empty()&&gi<probe_games;one[0].probe=pr.rec;
       int step=curve>0?std::min(curve,climate_ticks):climate_ticks;long la=-1,lb=-1;if(ablate=="wipe")step=std::min(step,100);  // wipe A's machines every 100 ticks
       long sp0=-1,sp1=-1,sp2=-1;  // swap test: integrated biomass at swap_at - swap_win, swap_at, swap_at + swap_win
@@ -442,6 +449,7 @@ int main(int argc,char** argv){
   if(wp.art_code)fp2.push_back(9992100+wp.art_code);
   if(wp.art_kmax!=3)fp2.push_back(9992600+wp.art_kmax);
   if(wp.art_kfix)fp2.push_back(9993000+wp.art_kfix);
+  if(lcfg.td){fp2.push_back(9993100+lcfg.td);fp2.push_back(9993200+lcfg.ceta);fp2.push_back(9993300+lcfg.vlog+1);fp2.push_back(9993400+lcfg.vsh);}
   if(wp.kinds){fp2.push_back(9992200+wp.kinds);fp2.push_back(9992300000LL+wp.kind_era);fp2.push_back(9992400+wp.kind_tox);if(wp.kind_bad)fp2.push_back(9992500+wp.kind_bad);}
   if(wp.give){fp2.push_back(9991100+wp.give);fp2.push_back(9991200+wp.give_amt);}
   if(wp.art){for(std::int64_t x:{wp.art,wp.art_glyphs,wp.art_pay,wp.art_rest,wp.art_era,wp.art_family,wp.art_lock})fp2.push_back(9992000000LL+x);}
@@ -449,7 +457,7 @@ int main(int argc,char** argv){
   const int Din=bc.Din;std::vector<std::int64_t> nacc((std::size_t)2*Din+1,0);Norm cur;cur.from(nacc,Din);  // -obs_norm: raw sums since the start, current normaliser
   const std::vector<const Norm*> nmv(K,&cur);
   const int lns=lcfg.sym?4:0,lnx=lcfg.in1-lcfg.in0,lso=wp.matter?12:8;  // plastic symbol head, raw inputs, symbol logits
-  w::Life lfC;if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso);const std::vector<w::LifeCfg> lcv(K,lcfg);  // -life: plastic synapses of the canonical world's agents
+  w::Life lfC;if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso,lcfg.td>0);const std::vector<w::LifeCfg> lcv(K,lcfg);  // -life: plastic synapses of the canonical world's agents
   if(cat_every){fp2.push_back(9200000+cat_every);fp2.push_back((std::int64_t)std::llround(cat_keep*1e6));}
   if(stress>0)fp2.push_back(9300000000LL+std::llround(stress*1e6));
   if(hist_pair&&!hist){std::fprintf(stderr,"-hist_pair needs -hist_frac > 0\n");return 2;}
@@ -511,6 +519,7 @@ int main(int argc,char** argv){
     if(wp.art_code)std::fprintf(lg,"# art_code %d (the lock state in front as one line of 3 x glyphs at 104..)\n",wp.art_code);
     if(wp.art_kmax!=3)std::fprintf(lg,"# AR5 art_kmax %d (keys of at most %d tokens)\n",wp.art_kmax,wp.art_kmax);
     if(wp.art_kfix)std::fprintf(lg,"# AR6 art_kfix %d (every key has exactly %d tokens; docs/ARTIFACTS.md)\n",wp.art_kfix,wp.art_kmax);
+    if(lcfg.td)std::fprintf(lg,"# AR7 life_td %d ceta %d vlog %d vsh %d (TD learning signal, gamma 1 - 2^-%d; docs/ARTIFACTS.md)\n",lcfg.td,lcfg.ceta,lcfg.vlog,lcfg.vsh,lcfg.td);
     if(wp.art)std::fprintf(lg,"# AR1 artifacts %d per 1024 cells, glyphs %d, pay %d, rest %d, era %d, family %d, lock %d (docs/ARTIFACTS.md)\n",wp.art,wp.art_glyphs,wp.art_pay,wp.art_rest,wp.art_era,wp.art_family,wp.art_lock);
     if(ef)std::fprintf(lg,"# ef %d (update with error feedback: residual decay 2^-%d, the top alpha of |residual| move)\n",ef,ef);
     if(obs_norm)std::fprintf(lg,"# obs_norm %d (input normalisation: running mean and SD of each observation entry, ARS V2)\n",obs_norm);
@@ -521,7 +530,7 @@ int main(int argc,char** argv){
     if(wp.season>0&&e>0&&e%climate_every==0)canon.set_climate((std::uint64_t)(e/climate_every));  // new climate (forks copy it)
     if(cat_every>0&&e>0&&e%cat_every==0){canon.catastrophe((std::uint64_t)e,cat_keep);  // extinction event: survivors re-radiate
       int any=0;for(int k=0;k<Kmax;++k)any+=lin[k].active&&canon.count(k)>0;
-      if(!any)for(int k=0;k<Kmax;++k)if(lin[k].active){canon.reseed_lineage(k,founders,(std::uint64_t)e*7+1);std::fill(rc.state.begin(),rc.state.end(),0);if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso);++reseeds;break;}}
+      if(!any)for(int k=0;k<Kmax;++k)if(lin[k].active){canon.reseed_lineage(k,founders,(std::uint64_t)e*7+1);std::fill(rc.state.begin(),rc.state.end(),0);if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso,lcfg.td>0);++reseeds;break;}}
     int k0=-1;for(int k=0;k<Kmax;++k)if(lin[k].active){k0=k;break;}  // one lineage is always active (reseeded if all die)
     for(int k=0;k<Kmax;++k)if(lin[k].active)lin[k].nz.gen(*lin[k].g,P,lin[k].id==0?seed:mixu(seed*31+lin[k].id),e);
     const int F2=2*P;std::vector<std::vector<long>> fit(Kmax,std::vector<long>(F2,0));
@@ -535,7 +544,7 @@ int main(int argc,char** argv){
           if(hp||(an&&p%hist_frac==0))ws[i].reseed_lineage(Kh,hist_founders,(std::uint64_t)e*P+p);  // same placement in both forks of the pair
           for(int k=0;k<K;++k)for(int s=0;s<wp.S;++s){const int row=(k*nw+i)*wp.S+s;r.pair[row]=p;r.sign[row]=k<Kmax?((f%2==0)?1:-1):0;
             std::copy(rc.state.begin()+(std::size_t)(k*wp.S+s)*Ls,rc.state.begin()+(std::size_t)(k*wp.S+s+1)*Ls,r.state.begin()+(std::size_t)row*Ls);}}
-        w::Life lfF;if(lcfg.on){lfF.init(K*nw*wp.S,D,wp.nact,lns,lnx,lso);for(int k=0;k<K;++k)for(int i=0;i<nw;++i)for(int s=0;s<wp.S;++s)lfF.copy_row((k*nw+i)*wp.S+s,lfC,k*wp.S+s);}
+        w::Life lfF;if(lcfg.on){lfF.init(K*nw*wp.S,D,wp.nact,lns,lnx,lso,lcfg.td>0);for(int k=0;k<K;++k)for(int i=0;i<nw;++i)for(int s=0;s<wp.S;++s)lfF.copy_row((k*nw+i)*wp.S+s,lfC,k*wp.S+s);}
         std::vector<std::unique_ptr<evo::Stepper>> own;std::vector<evo::Stepper*> st(K,nullptr);
         for(int k=0;k<Kmax;++k)if(lin[k].active){own.push_back(std::make_unique<evo::Stepper>(*lin[k].g,&lin[k].nz,r,k*nw*wp.S,nw*wp.S));st[k]=own.back().get();}
         std::vector<evo::Stepper*> pf;
@@ -561,7 +570,7 @@ int main(int argc,char** argv){
     // lineage dynamics: extinction (or reseed of the first active lineage if nothing is left), then splits
     int alive_l=0;for(int k=0;k<Kmax;++k)if(lin[k].active&&canon.count(k)>0)++alive_l;
     for(int k=0;k<Kmax;++k){if(!lin[k].active||canon.count(k)>0)continue;
-      if(alive_l==0&&k==k0){canon.reseed_lineage(k,founders,(std::uint64_t)e+1);std::fill(rc.state.begin(),rc.state.end(),0);if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso);++reseeds;continue;}
+      if(alive_l==0&&k==k0){canon.reseed_lineage(k,founders,(std::uint64_t)e+1);std::fill(rc.state.begin(),rc.state.end(),0);if(lcfg.on)lfC.init(K*wp.S,D,wp.nact,lns,lnx,lso,lcfg.td>0);++reseeds;continue;}
       if(!archive.empty()){const std::string fn=archive+"/extinct_L"+std::to_string(lin[k].id)+"_e"+std::to_string(e+1)+".bin";lin[k].g->save(fn,e+1);if(obs_norm)cur.save(fn+".nrm");}
       lin[k].active=false;lin[k].g.reset();lin[k].res.clear();++extinct;}
     for(int k=0;k<Kmax;++k){if(!lin[k].active||canon.count(k)<split_at)continue;int j=-1;for(int q=0;q<Kmax;++q)if(!lin[q].active){j=q;break;}if(j<0)break;

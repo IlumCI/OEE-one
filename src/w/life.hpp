@@ -31,6 +31,12 @@ struct LifeCfg{
   int xeta=-1;   // learning rate 2^-xeta of the synapses from the raw inputs (-1: the head's rate). A one-hot line carries
                  // |x|^2 = 4096 against about 1.6e5 for the 64 features, so at one rate it learns about 40 times slower
   int in0=0,in1=0;  // the synapses also read raw observation entries in0..in1-1 (as the network sees them), after the bias
+  // AR7 TD learner (docs/ARTIFACTS.md): td > 0 replaces reward - baseline by the TD error d = r + g V(s') - V(s), g =
+  // 1 - 2^-td per tick, applied one tick late (when s' is seen): a step into a state worth more pays at once, a step
+  // that loses value costs. V = learned value (critic synapses on the bias and the raw inputs, TD(0), rate 2^-ceta per
+  // active line) + innate value (logit vlog * 2^vsh in Q8 energy; the network computes it, so evolution shapes it; -1:
+  // none). Without mod (the modulator would belong to the tick before)
+  int td=0,ceta=3,vlog=-1,vsh=6;
   // plastic actions (bit a): all of the first na except reproduction (unless repro), give (IN1; index 7 without matter,
   // 10 with) and, with matter, write, make, feed
   std::uint32_t mask(int na,bool matter) const;
@@ -41,7 +47,10 @@ struct Life{
   // actions, then 4 symbols at logits so..so+3 with LifeCfg::sym)
   int R=0,D=0,na=0,J=0,nl=0,nx=0,so=8;
   std::vector<std::int32_t> W,e,b;  // R x nl x J synapses (Q16: logit units per input unit) and traces; R baselines (Q8)
-  void init(int R,int D,int na,int ns=0,int nx=0,int so=8);  // ns 4: plastic symbol head
+  // TD (LifeCfg::td; init td 1): R x (1 + nx) critic synapses (the bias, then the raw inputs; V in Q8 = sum C x >> 6),
+  // per row the raw inputs, value and reward of the last tick (pending until s' is seen), and whether one is pending
+  int nc=0;std::vector<std::int32_t> C;std::vector<std::int8_t> xp;std::vector<std::int64_t> vp,rp;std::vector<std::uint8_t> hp;
+  void init(int R,int D,int na,int ns=0,int nx=0,int so=8,int td=0);  // ns 4: plastic symbol head
   void reset(int r);                            // a newborn in row r: synapses, traces and baseline to zero
   void copy_row(int rd,const Life& src,int rs);  // row rd of this = row rs of src (same D, na)
   void inherit(int rd,int rs,int keep=1);        // SL1 V: row rd (a newborn) = 1 - 2^-keep of the synapses of row rs (its parent)
@@ -55,6 +64,10 @@ struct Life{
   void learn8(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,const std::int8_t* l,int a,std::int64_t r8){learn8(c,msk,r,h,nullptr,l,a,-1,r8);}
   // reward in Q8; sg the symbol emitted (0..3; -1 none), used by the symbol head
   void learn8(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,const std::int8_t* x,const std::int8_t* l,int a,int sg,std::int64_t r8);
+  // TD: the value (Q8) row r gives a state with raw inputs x and logits l (learned + innate)
+  std::int64_t value(const LifeCfg& c,int r,const std::int8_t* x,const std::int8_t* l) const;
+  // AR7 (td > 0): learn8's path; S the softmax sum of the action logits
+  void learn_td(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,const std::int8_t* x,const std::int8_t* l,int a,int sg,std::int64_t r8,std::int64_t S);
   // SL1 O: row r (features h, logits l) learns from a neighbour's action a and reward prediction error d (Q8), at half
   // rate and without a trace; only when a is plastic
   void learn_obs(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,const std::int8_t* x,const std::int8_t* l,int a,std::int64_t d);
