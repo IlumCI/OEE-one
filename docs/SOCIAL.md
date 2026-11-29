@@ -276,7 +276,7 @@ Head-to-head results are reported, not criteria: in AR5, fights between separate
 
 **Viability:** reported, not an exclusion.
 
-### SL2 screen before the runs (2026-11-29 03:55 UTC; docs/results/sl2/screen.txt; not a result)
+### SL2 screen before the runs (2026-11-29 03:20 UTC; docs/results/sl2/screen.txt; not a result)
 
 The AR5 LT champions were played in self-play with the teaching variants switched on at test time, 8 arenas per
 seed. Values are tokens per opening at ages 0–99 for seeds 1/2/3:

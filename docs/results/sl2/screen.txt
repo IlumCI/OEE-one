@@ -1,4 +1,4 @@
-# SL2 screen (2026-11-29 ~03:55 UTC; not a result): AR5 LT champions (epoch 2000) in self-play, 8 arenas, teaching variants switched on at test time. nb = tokens per opening at ages 0-99, a100 = ages 100-199, all = all ages, at = agent-ticks of A. Genomes evolved with parent teaching keeping 1/2.
+# SL2 screen (2026-11-29 03:20 UTC; not a result): AR5 LT champions (epoch 2000) in self-play, 8 arenas, teaching variants switched on at test time. nb = tokens per opening at ages 0-99, a100 = ages 100-199, all = all ages, at = agent-ticks of A. Genomes evolved with parent teaching keeping 1/2.
 tk0_keep1 | s1 nb 4.14 a100 3.51 all 3.7 at 1.64M | s2 nb 4.17 a100 3.57 all 3.7 at 1.68M | s3 nb 4.28 a100 3.69 all 3.9 at 1.74M
 tk0_keep3 | s1 nb 3.52 a100 3.28 all 3.4 at 1.59M | s2 nb 3.78 a100 3.21 all 3.5 at 1.70M | s3 nb 3.69 a100 3.30 all 3.5 at 1.82M
 tk4_age_keep1 | s1 nb 4.14 a100 3.66 all 3.8 at 1.68M | s2 nb 4.20 a100 3.66 all 3.7 at 1.69M | s3 nb 4.19 a100 3.76 all 3.9 at 1.86M
