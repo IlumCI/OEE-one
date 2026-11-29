@@ -62,6 +62,7 @@
 //          birth / observational learning / giving. -life_tk K (SL2): a newborn is taught by the mean of K kin within two cells (the oldest;
 //          -life_tksel 1: the ones with the most energy);
 //          -ablate tkpar: A's newborns are taught by their parent only; -tk_b 0: B's too (a genome evolved without -life_tk).
+//          -ablate keephalf: A's newborns keep half of their models' synapses (with -life_tkeep > 1); -tkeep_b F: B's keep 1 - 2^-F.
 //          -probe FILE (analysis): one record per living agent of A per tick in the first -probe_games games (default 2;
 //          solo: lineage 0, i.e. B in odd games): what it saw, its logits, its recurrent state after the step, the action
 //          drawn, its effect and how the agent died (layout in tools/w/probe.py).
@@ -215,7 +216,7 @@ constexpr std::int64_t kCkMagic=0x3130574b43454f4fLL;  // "OEECKW01"
 int main(int argc,char** argv){
   int epochs=100,P=128,H=200,threads=4,layers=2,D=64,sig=4,archive_every=50,seeds=5,ticks=2000,Kmax=1,split_at=-1,hist_frac=0,hist_founders=8,ck_every=10,climate_every=5,climate_ticks=1000,stats=0,curve=0,skip=-1,split_age=0,null_es=0,hist_pair=0,gen=0,arena_progs=0,solo=0,swap_at=0,swap_win=500,cat_every=0;
   double prog_cont=0.7,cat_keep=0.1,stress=0;
-  double alpha_floor=0;std::uint64_t seed=1,seed0=1000;std::string logf,archive,ta,tb,ckf,ablate,arena_ck,probef,maskf,mask_mode="zero";int probe_games=2,obs_norm=0,ef=0,life_b=-1,rew_b=-1,teach_b=-1,tk_b=-1;w::LifeCfg lcfg;w::WParams wp;int founders=16;
+  double alpha_floor=0;std::uint64_t seed=1,seed0=1000;std::string logf,archive,ta,tb,ckf,ablate,arena_ck,probef,maskf,mask_mode="zero";int probe_games=2,obs_norm=0,ef=0,life_b=-1,rew_b=-1,teach_b=-1,tk_b=-1,tkeep_b=-1;w::LifeCfg lcfg;w::WParams wp;int founders=16;
   for(int a=1;a<argc;a+=2){const char* s=argv[a];const char* v=a+1<argc?argv[a+1]:"";
     if(!std::strcmp(s,"-epochs"))epochs=std::atoi(v);else if(!std::strcmp(s,"-pairs"))P=std::atoi(v);else if(!std::strcmp(s,"-H"))H=std::atoi(v);
     else if(!std::strcmp(s,"-L"))wp.L=std::atoi(v);else if(!std::strcmp(s,"-S"))wp.S=std::atoi(v);else if(!std::strcmp(s,"-founders"))founders=std::atoi(v);
@@ -232,7 +233,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-life_eta"))lcfg.eta=std::atoi(v);else if(!std::strcmp(s,"-life_lam"))lcfg.lam=std::atoi(v);else if(!std::strcmp(s,"-life_beta"))lcfg.beta=std::atoi(v);else if(!std::strcmp(s,"-life_b"))life_b=std::atoi(v);else if(!std::strcmp(s,"-rew_b"))rew_b=std::atoi(v);else if(!std::strcmp(s,"-teach_b"))teach_b=std::atoi(v);
     else if(!std::strcmp(s,"-life_sym"))lcfg.sym=std::atoi(v);else if(!std::strcmp(s,"-life_seta"))lcfg.seta=std::atoi(v);else if(!std::strcmp(s,"-life_symh"))lcfg.symh=std::atoi(v);else if(!std::strcmp(s,"-life_xeta"))lcfg.xeta=std::atoi(v);else if(!std::strcmp(s,"-life_in")){if(std::sscanf(v,"%d,%d",&lcfg.in0,&lcfg.in1)!=2){std::fprintf(stderr,"-life_in A,B\n");return 2;}}
     else if(!std::strcmp(s,"-art_code"))wp.art_code=std::atoi(v);else if(!std::strcmp(s,"-kinds"))wp.kinds=std::atoi(v);else if(!std::strcmp(s,"-kind_era"))wp.kind_era=std::atoi(v);else if(!std::strcmp(s,"-kind_tox"))wp.kind_tox=std::atoi(v);else if(!std::strcmp(s,"-kind_bad"))wp.kind_bad=std::atoi(v);else if(!std::strcmp(s,"-art_kmax"))wp.art_kmax=std::atoi(v);
-    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
+    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-tkeep_b"))tkeep_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
     else if(!std::strcmp(s,"-give"))wp.give=std::atoi(v);else if(!std::strcmp(s,"-give_amt"))wp.give_amt=std::atoi(v);
     else if(!std::strcmp(s,"-art"))wp.art=std::atoi(v);else if(!std::strcmp(s,"-art_glyphs"))wp.art_glyphs=std::atoi(v);else if(!std::strcmp(s,"-art_pay"))wp.art_pay=std::atoi(v);
     else if(!std::strcmp(s,"-art_rest"))wp.art_rest=std::atoi(v);else if(!std::strcmp(s,"-art_era"))wp.art_era=std::atoi(v);else if(!std::strcmp(s,"-art_family"))wp.art_family=std::atoi(v);else if(!std::strcmp(s,"-art_lock"))wp.art_lock=std::atoi(v);
@@ -282,8 +283,10 @@ int main(int argc,char** argv){
   const bool w2=wp.season>0||wp.signals>0||wp.view!=2||wp.matter>0;
 
   if(!ta.empty()){  // tournament, mirrored: game 2k has A in slot 0, game 2k+1 has A in slot 1 (same arena seed)
-    if(!ablate.empty()&&ablate!="amnesia"&&ablate!="shuffle"&&ablate!="deaf"&&ablate!="deafkin"&&ablate!="deafother"&&ablate!="wipe"&&ablate!="nofeed"&&ablate!="nocue"&&ablate!="gate_eat"&&ablate!="gate_all"&&ablate!="sharp"&&ablate!="greedy"&&ablate!="freeze"&&ablate!="noteach"&&ablate!="noobs"&&ablate!="nogive"&&ablate!="artmute"&&ablate!="artoracle"&&ablate!="artguess"&&ablate!="artmemo"&&ablate!="artmemol"&&ablate!="kindoracle"&&ablate!="kindmemo"&&ablate!="kindmemol"&&ablate!="norew"&&ablate!="tkpar"){std::fprintf(stderr,"unknown ablation %s\n",ablate.c_str());return 2;}
+    if(!ablate.empty()&&ablate!="amnesia"&&ablate!="shuffle"&&ablate!="deaf"&&ablate!="deafkin"&&ablate!="deafother"&&ablate!="wipe"&&ablate!="nofeed"&&ablate!="nocue"&&ablate!="gate_eat"&&ablate!="gate_all"&&ablate!="sharp"&&ablate!="greedy"&&ablate!="freeze"&&ablate!="noteach"&&ablate!="noobs"&&ablate!="nogive"&&ablate!="artmute"&&ablate!="artoracle"&&ablate!="artguess"&&ablate!="artmemo"&&ablate!="artmemol"&&ablate!="kindoracle"&&ablate!="kindmemo"&&ablate!="kindmemol"&&ablate!="norew"&&ablate!="tkpar"&&ablate!="keephalf"){std::fprintf(stderr,"unknown ablation %s\n",ablate.c_str());return 2;}
     if(ablate=="tkpar"&&!lcfg.tk){std::fprintf(stderr,"-ablate tkpar needs -life_tk K\n");return 2;}
+    if(ablate=="keephalf"&&(!lcfg.teach||lcfg.tkeep<=1)){std::fprintf(stderr,"-ablate keephalf needs -life_teach 1 and -life_tkeep > 1\n");return 2;}
+    if(tkeep_b==0||tkeep_b>16){std::fprintf(stderr,"-tkeep_b: 1..16\n");return 2;}
     if(ablate=="freeze"&&!lcfg.on){std::fprintf(stderr,"-ablate freeze needs -life 1\n");return 2;}
     if((ablate=="noteach"&&!lcfg.teach)||(ablate=="noobs"&&!lcfg.obs)||(ablate=="nogive"&&!wp.give)||((ablate=="artmute"||ablate=="artoracle"||ablate=="artguess"||ablate=="artmemo"||ablate=="artmemol")&&!wp.art)||((ablate=="kindoracle"||ablate=="kindmemo"||ablate=="kindmemol")&&!wp.kinds)||(ablate=="norew"&&!lcfg.rew)){std::fprintf(stderr,"-ablate %s needs the mechanism on\n",ablate.c_str());return 2;}
     if(ablate=="nofeed"&&!wp.matter){std::fprintf(stderr,"-ablate nofeed needs -matter 1\n");return 2;}
@@ -320,11 +323,12 @@ int main(int argc,char** argv){
       const int sa=solo?0:sw;  // A's lineage slot (solo: the only slot, A in even games)
       std::vector<char> amn(q.K,0);if(!solo||sw==0){amn[sa]=ablate=="amnesia"?1:ablate=="shuffle"?2:0;if(ablate=="deaf")one[0].deaf=1u<<sa;if(ablate=="deafkin")one[0].deaf_kin=1u<<sa;if(ablate=="deafother")one[0].deaf_other=1u<<sa;if(ablate=="nofeed")one[0].nofeed=1u<<sa;if(ablate=="nocue")one[0].nocue=1u<<sa;if(ablate=="gate_eat")one[0].gate_eat=1u<<sa;if(ablate=="gate_all")one[0].gate_all=1u<<sa;if(ablate=="sharp")one[0].sharp=1u<<sa;if(ablate=="greedy")one[0].greedy=1u<<sa;if(ablate=="nogive")one[0].nogive=1u<<sa;if(ablate=="artmute")one[0].artmute=1u<<sa;if(ablate=="artoracle")one[0].artoracle=1u<<sa;if(ablate=="artguess")one[0].artguess=1u<<sa;if(ablate=="artmemo")one[0].artmemo=1u<<sa;if(ablate=="artmemol")one[0].artmemol=1u<<sa;if(ablate=="kindoracle")one[0].kindoracle=1u<<sa;if(ablate=="kindmemo")one[0].kindmemo=1u<<sa;if(ablate=="kindmemol")one[0].kindmemol=1u<<sa;}one[0].track=stats>0;
       std::vector<const Norm*> nmv(q.K,nullptr);nmv[0]=sw?(hB?&nB:nullptr):(hA?&nA:nullptr);if(!solo)nmv[1]=sw?(hA?&nA:nullptr):(hB?&nB:nullptr);
-      w::Life lfg;std::vector<w::LifeCfg> lcv(q.K,lcfg);if(lcfg.on){lfg.init(q.K*q.S,bc.D,q.nact,lcfg.sym?4:0,lcfg.in1-lcfg.in0,W.sig_off());if(!solo||sw==0){if(ablate=="freeze")lcv[sa].on=0;if(ablate=="noteach")lcv[sa].teach=0;if(ablate=="noobs")lcv[sa].obs=0;if(ablate=="norew")lcv[sa].rew=0;if(ablate=="tkpar")lcv[sa].tk=0;}  // A without learning / teaching / observing
+      w::Life lfg;std::vector<w::LifeCfg> lcv(q.K,lcfg);if(lcfg.on){lfg.init(q.K*q.S,bc.D,q.nact,lcfg.sym?4:0,lcfg.in1-lcfg.in0,W.sig_off());if(!solo||sw==0){if(ablate=="freeze")lcv[sa].on=0;if(ablate=="noteach")lcv[sa].teach=0;if(ablate=="noobs")lcv[sa].obs=0;if(ablate=="norew")lcv[sa].rew=0;if(ablate=="tkpar")lcv[sa].tk=0;if(ablate=="keephalf")lcv[sa].tkeep=1;}  // A without learning / teaching / observing
         if(life_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].on=0;  // -life_b 0: B learns nothing (a genome evolved without learning)
         if(rew_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].rew=0;  // -rew_b 0: B learns from energy only (a genome evolved without -life_rew)
-        if(teach_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].teach=0;
-        if(tk_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tk=0;}  // -tk_b 0: B's newborns are taught by their parent (a genome evolved without -life_tk)  // -teach_b 0: B does not teach (a genome evolved without -life_teach)
+        if(teach_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].teach=0;  // -teach_b 0: B does not teach (a genome evolved without -life_teach)
+        if(tk_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tk=0;  // -tk_b 0: B's newborns are taught by their parent (a genome evolved without -life_tk)
+        if(tkeep_b>0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].tkeep=tkeep_b;}  // -tkeep_b F: B's newborns keep 1 - 2^-F (a genome evolved with -life_tkeep F)
       Probe pr;pr.k=sa;pr.game=gi;if(!solo||sw==0)pr.mask=msk;pr.shuf=mask_mode=="shuffle";pr.rec=!probef.empty()&&gi<probe_games;one[0].probe=pr.rec;
       int step=curve>0?std::min(curve,climate_ticks):climate_ticks;long la=-1,lb=-1;if(ablate=="wipe")step=std::min(step,100);  // wipe A's machines every 100 ticks
       long sp0=-1,sp1=-1,sp2=-1;  // swap test: integrated biomass at swap_at - swap_win, swap_at, swap_at + swap_win
