@@ -776,3 +776,26 @@ law is larger than a life.
   - The memory policies use the progress feedback directly, which is why the world calibrated well.
 - **Gap in the calibration:** it checked the world with perfect memories and never checked that the actual learner
   can learn the law within a life.
+
+### AR6 learning runs paused; learner screens (protocol fixed 2026-11-29 14:45 UTC, before the screens)
+
+Chosen when the owner's decision timer expired with the recommended choice applied.
+
+**The pause:** the AR6 learning runs (L, LT, LT3) were paused at their checkpoints. Each directory holds a PAUSED file
+with the reason, and the runs can be resumed. The three E runs are scored (docs/results/ar6/w2b0_E_s*.txt) and stay
+as controls.
+
+**Screens** (L arm, AR6 world otherwise, 400 epochs, seeds 1–2, binary v35):
+- **(a) keys of exactly 2 tokens** (`-art_kmax 2 -art_kfix 1`): runs8/w2b1_L_k2_s{1,2}, with E controls
+  runs8/w2b1_E_k2_s{1,2}. Screen 2 put individual memory at 3.0 and lineage memory at 2.0 tokens per opening, so the
+  law is still larger than a life.
+- **(b) keys of 3 with the evolved reward** (`-life_rew 1`, LL2): runs8/w2b1_L_rew_s{1,2}. The network computes an
+  internal reward and can read the progress lines. Controls: the AR6 E runs at epoch 400.
+
+**Measure:** tools/w/ar6_lscreen.sh. Self-play in the training world, 16 seeds × 2. It compares tokens per opening at
+ages 300+ (the agents that have had time to learn) of L's champion against E's at epoch 400.
+
+**Pass** for a screen: L's tokens per opening at ages 300+ is at least 30% below E's (ratio ≤ 0.7), in both seeds.
+
+**Then:** if a screen passes, the AR6 runs restart in its world (with the reward if (b) passes), with the protocol
+above carried over. If neither passes, the learner, not the world, is what must change next.
