@@ -5,3 +5,5 @@ w2b3_L_td_s1 (-ablate notd) vs w2b1_E_k2_s1 e400: tokens/opening all 11.7 / 12.7
 w2b3_L_tdv_s1 (-ablate notd) vs w2b1_E_k2_s1 e400: tokens/opening all 10.8 / 12.7, ages 0-99 11.77 / 13.00, ages 300+ 9.35 / 12.04, ratio 300+ 0.78 fail
 w2b3_L_td_s2 vs w2b1_E_k2_s2 e400: tokens/opening all 10.5 / 12.2, ages 0-99 11.25 / 12.06, ages 300+ 9.22 / 12.36, ratio 300+ 0.75 fail
 w2b3_L_td_s2 (-ablate notd) vs w2b1_E_k2_s2 e400: tokens/opening all 10.8 / 12.2, ages 0-99 11.30 / 12.06, ages 300+ 10.35 / 12.36, ratio 300+ 0.84 fail
+w2b3_L_tdv_s2 vs w2b1_E_k2_s2 e400: tokens/opening all 11.7 / 12.2, ages 0-99 12.88 / 12.06, ages 300+ 10.19 / 12.36, ratio 300+ 0.82 fail
+w2b3_L_tdv_s2 (-ablate notd) vs w2b1_E_k2_s2 e400: tokens/opening all 11.7 / 12.2, ages 0-99 12.45 / 12.06, ages 300+ 10.20 / 12.36, ratio 300+ 0.83 fail
