@@ -1435,6 +1435,55 @@ Interim observation (2026-11-26, W4b seed 1). F seed 1 boomed early, at epochs 8
 - So W4b tests the property of machines, not of land. Privatising land would mean owning cells (territory), a
   larger change that W4b does not make.
 
+### W4h protocol: the fast learner in the homestead farm world (fixed 2026-11-29 23:15 UTC, before the runs)
+
+The owner's choice (2026-11-29 22:50 UTC) was to take the fast lifetime learner to the main line.
+
+**Why:**
+- In W4f and W4g, feeding a homestead farm pays 3–4 times its cost, yet agents do not feed. The cue alone harms
+  them, and the agent study names the learner as the bottleneck.
+- AR7's diagnosis (docs/ARTIFACTS.md) is that the lifetime learner works when its fast synapses read a categorical
+  code. In the artifacts world, a rate of 2^-3 on one-hot lines cuts tokens per opening from 9.5 to 7.0 at ages
+  300+.
+- It harms when those synapses read dense values. W4g champions with the learner switched on at test time lose
+  0.2–4.4 in log ratio alone at 2^-3 and 2^-5 on the cue entries (runs8/grid4/g4.txt).
+- So the farm world gets a categorical code, and agents evolve with the fast learner reading it.
+
+**Change** (on top of W4g arm K; binary runs8/oee_w_v38, commit da807f7; with these flags off it is identical to
+v36, and 3 epochs of W4g give the same checkpoint):
+- `-farm_code 1`: 19 categorical lines at observation entries 128–146. The observation grows to 256 entries; the
+  brain needs a power of two. The lines are:
+  - the own homestead farm in front, in 4 store bins (0, 1–39, 40–199, 200+);
+  - own irrigated land underfoot, and another lineage's;
+  - the direction of the nearest own homestead farm in 8 egocentric sectors, or "within one cell";
+  - that farm's store, in the same 4 bins.
+- The world computes all of it from the agent's position. It carries no advice about what to do.
+- **The fast learner:** `-life 1 -life_feed 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_in 128,147
+  -life_xeta 3`. Feeding is plastic, and the synapses from the code lines learn at 2^-3.
+
+**Arms** (3 seeds × 1,000 epochs at H 600, on the W4g seeds; runs8/w4l_{E,L,LV}_s{1,2,3}):
+- **E:** W4g K with the farm code, no learning. This is the control for the code itself.
+- **L:** E plus the fast learner.
+- **LV:** L plus TD (`-life_td 7`, g = 127/128 per tick) and the innate value (`-life_vlog 11`).
+  - Between feeding and eating there are tens to hundreds of ticks, which is what TD is for.
+  - In the artifacts world TD did nothing, but there the delay was 1–3 ticks.
+
+**Measures** at epoch 1,000, as for W4g (tools/w/w4e_chk.sh):
+- the no-feed ablation, in fresh homestead arenas and in the run's own final world;
+- the feed share against random agents;
+- time on own land;
+- the land census.
+
+The learning arms also get freeze (solo) and the comparison against E of the same seed (solo and head to head,
+`-life_b 0`). LV also gets notd.
+
+**Pass and kill:**
+- **Pass (farming emerges with the learner):** in a learning arm, the no-feed ablation costs fitness (share < 0.5,
+  t < −3) in at least 2 of 3 seeds. If E also passes, the cause is the code, not the learner.
+- **Kill:** the no-feed ablation costs nothing in every seed of both learning arms.
+- **Otherwise:** no verdict; it is reported.
+- **Viability guard:** as in W4d.
+
 ## 7. Implementation (planned files)
 
 - `src/w/world.{hpp,cpp}`: grid, resources, machines, agents, deterministic tick (counter RNG), copyable for forks.
