@@ -1,0 +1,15 @@
+# AR6 genetic tracking, seed 1 (2026-11-29 ~10:35 UTC; tools/w/ar6_track.sh): champions of the E step-2 runs in their own arena (-seed0 = training seed), on the law of era 0 (training epochs 0-49); 1 arena, 2 mirrored games
+w2a9_E_r12_s1 e0 on era 0 law: tokens/opening 29.2 openings/kt 1.45 agent_ticks 32521
+w2a9_E_r12_s1 e25 on era 0 law: tokens/opening 12.9 openings/kt 2.91 agent_ticks 95480
+w2a9_E_r12_s1 e50 on era 0 law: tokens/opening 10.4 openings/kt 3.90 agent_ticks 123645
+w2a9_E_r12_s1 e100 on era 0 law: tokens/opening 11.9 openings/kt 3.58 agent_ticks 102395
+w2a9_E_r12_s1 e150 on era 0 law: tokens/opening 14.9 openings/kt 2.66 agent_ticks 86079
+w2a9_E_r12_s1 e200 on era 0 law: tokens/opening 12.4 openings/kt 3.21 agent_ticks 105669
+w2a9_E_r12_s1 e300 on era 0 law: tokens/opening 19.8 openings/kt 1.65 agent_ticks 85552
+w2a9_E_r16_s1 e0 on era 0 law: tokens/opening 28.6 openings/kt 1.32 agent_ticks 55303
+w2a9_E_r16_s1 e25 on era 0 law: tokens/opening 16.3 openings/kt 2.03 agent_ticks 116767
+w2a9_E_r16_s1 e50 on era 0 law: tokens/opening 12.7 openings/kt 3.30 agent_ticks 123245
+w2a9_E_r16_s1 e100 on era 0 law: tokens/opening 17.7 openings/kt 2.09 agent_ticks 120052
+w2a9_E_r16_s1 e150 on era 0 law: tokens/opening 18.1 openings/kt 2.13 agent_ticks 105102
+w2a9_E_r16_s1 e200 on era 0 law: tokens/opening 13.4 openings/kt 3.29 agent_ticks 90080
+w2a9_E_r16_s1 e300 on era 0 law: tokens/opening 23.5 openings/kt 1.81 agent_ticks 106306
