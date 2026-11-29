@@ -564,3 +564,39 @@ have produced.
 - Container restart (2026-11-28 19:26 UTC): the four learning runs resumed from their checkpoints (bit-exact), at
   epochs 1,400 (L s1), 1,680 (LT s1), 1,210 (L s2) and 1,110 (LT s2). The scorer was restarted for the seven runs
   not yet scored.
+
+### AR5 verdict (2026-11-29 02:50 UTC; docs/results/ar5/verdict.txt): not passed, not killed
+
+| Arm | freeze t < −3 | beats E, t > 2 | tokens per opening below E | noteach t < −3 | beats L, t > 2 | Verdict |
+|---|---|---|---|---|---|---|
+| L | 0 of 3 | 1 of 3 | 3 of 3 | – | – | fail |
+| LT | 1 of 3 | 2 of 3 | 3 of 3 | 0 of 3 | 1 of 3 | fail |
+
+- **Kill not met:** freeze t is −2.06 in L s1 and −3.07 in LT s1.
+- **Grey t values:** L s1 freeze (−2.06) and LT noteach in s1 and s2 (−2.82 and −2.28). None decides a verdict, so
+  there is no extension.
+
+**Solo diagnostics** (each side alone in the same arenas; not criteria):
+- Learning is used for living: freezing costs in 6 of 6 learning runs (log biomass −0.06 to −0.19; t −3.4 to −14.2).
+- Learners live better than E in 6 of 6: +0.11 to +0.20 (t 2.9 to 8.2).
+- Teaching is used: noteach costs in 3 of 3 (−0.03 to −0.06; t −2.4 to −3.5). But LT does no better than L in 2 of
+  3 (−0.01, +0.08 and −0.02).
+- Knowledge: 3.8–4.3 tokens per opening, against 4.7–5.0 for E (6 of 6). In the calibration, an individual memory
+  took 2.0.
+
+**What the criteria measured instead:**
+- Head to head against E, fights between separately evolved populations decide the winner (the interim stats show
+  this):
+  - L shares 0.26, 0.56 and 0.97;
+  - LT shares 0.79, 0.45 and 0.95.
+- Freezing against an intact copy in a shared arena costs little (|t| ≤ 3.07). The advantage a learner has alone
+  does not show against its own copy.
+
+**Diagnosis (what the world runs out of):**
+- Learners get a third of the way from guessing (4.7–5.0 tokens per opening) to an individual memory (2.0).
+- Young agents speak most of the tokens: about 40% are spoken at ages 0–99, at 4.0–4.4 tokens per opening. They have
+  not yet learned the law.
+- Newborns taught by their parent start slightly better: 4.0–4.3 against 4.4–4.7.
+- So knowledge pays, but too little of it is held by the agents who act most to decide fights in shared arenas.
+
+**Methods lesson:** a future protocol pre-registers the solo comparisons alongside the head-to-head ones.
