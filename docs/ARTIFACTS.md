@@ -758,3 +758,21 @@ law is larger than a life.
 **Extension:** a deciding t between 2 and 3 in magnitude sends the arm to 6 seeds before a verdict.
 
 **Viability:** reported, not an exclusion.
+
+### AR6 interim: the learner cannot learn keys of 3 (2026-11-29 12:45 UTC; docs/results/ar6/interim.txt; not a result)
+
+- **Learners know no more than E at matching epochs** (tokens per opening):
+  - L s1, epoch 1,000: 46.3 against E 45.0;
+  - L s2, epoch 300: 36.0 against 38.2;
+  - L s3, epoch 275: 37.8 against 31.6.
+- **Within a life they barely improve:** L s1 goes from 50 at ages 0–99 to 35 at 400+, against 5.7 for individual
+  memory.
+- **Learning is used, but it does not pay alone:** freeze costs L s1 alone (−0.08, t −3.9), yet L s1 is worse than
+  E alone (−0.24, t −4.4).
+- **Cause, as far as measured:**
+  - Reward comes only when the third token opens the artifact, about once in 40 tokens.
+  - The three-factor learner gets no signal from partial progress. The progress is visible in its inputs, but it
+    is not rewarded.
+  - The memory policies use the progress feedback directly, which is why the world calibrated well.
+- **Gap in the calibration:** it checked the world with perfect memories and never checked that the actual learner
+  can learn the law within a life.
