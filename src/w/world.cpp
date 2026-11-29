@@ -208,7 +208,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
       if(j-i>=2&&ripe(nc)){for(std::size_t k=i;k<j;++k){Agent& e=ag[neat[k].second];if(e.alive)e.energy=std::min(p.ecap,e.energy+p.node_pay);}
         ncyc[nc]=(std::int32_t)((t+nph[nc])/std::max(1,p.node_per));if(track)stat[(std::size_t)ag[neat[i].second].lineage*32+23]+=(long)(j-i);}
       i=j;}}
-  if(p.art>0){const long era=p.art_era>0?t/p.art_era:0;if(p.art_era>0&&t%p.art_era==0)std::fill(aprog.begin(),aprog.end(),0);  // AR1: a new law resets the locks
+  if(p.art>0){const long er=p.art_era>0?t/p.art_era:0,era=er+p.art_e0;if(p.art_era>0&&t%p.art_era==0)std::fill(aprog.begin(),aprog.end(),0);  // AR1: a new law resets the locks
     if(track&&astat.size()!=(std::size_t)p.K*4)astat.assign((std::size_t)p.K*4,0);std::vector<char> heard(N,0);
     if(artoracle)for(int s:order){Agent& a=ag[s];if(!a.alive||!((artoracle>>a.lineage)&1u))continue;  // analysis: the value of knowing the law
       const int fc=((a.y+FY[a.dir]+p.L)%p.L)*p.L+(a.x+FX[a.dir]+p.L)%p.L;if(!is_art(fc)||arest[fc]>0)continue;int key[3],k=1;art_key(aglyph[fc],era,key,k);a.sig=key[aprog[fc]];}
@@ -228,7 +228,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
         if(a.sig==key[aprog[fc]])m[0]=(std::int8_t)a.sig;else{if(m[0]==a.sig)m[1]=0;m[0]=0;m[1]|=(std::int8_t)(1<<a.sig);}}
       int key[3],k=1;art_key(aglyph[fc],era,key,k);const std::size_t ls=(std::size_t)a.lineage*4;if(track)++astat[ls];
       std::size_t lb=0;if(track){if(aage.size()!=(std::size_t)p.K*18)aage.assign((std::size_t)p.K*18,0);const long born=(long)t-a.age;
-        const int bin=p.art_era>0&&born<era*(long)p.art_era?5:std::min(4,a.age/100);lb=(std::size_t)a.lineage*18+3*bin;++aage[lb];}
+        const int bin=p.art_era>0&&born<er*(long)p.art_era?5:std::min(4,a.age/100);lb=(std::size_t)a.lineage*18+3*bin;++aage[lb];}
       if(a.sig==key[aprog[fc]]){if(++aprog[fc]>=k){a.energy=std::min(p.ecap,a.energy+p.art_pay);aprog[fc]=0;arest[fc]=(std::int16_t)p.art_rest;if(track){++astat[ls+1];astat[ls+3]+=p.art_pay;++aage[lb+1];}}}
       else{aprog[fc]=0;arest[fc]=(std::int16_t)p.art_lock;if(track){++astat[ls+2];++aage[lb+2];}}}
     for(auto& r:arest)if(r>0)--r;}

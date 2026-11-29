@@ -1,0 +1,9 @@
+# AR6 tracking matrix (2026-11-29; tools/w: -art_e0): rows = champion at the end of era j (epoch 50(j+1)), columns = law of era i; tokens per opening in its own arena (-seed0 1), 1 arena x 2 games
+champion	law0	law1	law2	law3	law4	law5
+e50	10.4	408.7	167.4	13.3	128.6	1267.5
+e100	11.9	167.1	97.2	15.1	84.8	244.0
+e150	14.9	57.0	50.6	19.8	59.4	233.8
+e200	12.4	110.7	90.4	15.2	129.1	229.5
+e250	16.0	81.6	44.3	20.8	45.0	80.4
+e300	19.8	37.2	51.7	26.1	56.5	63.4
+diagonal mean 58.6, off-diagonal mean 127.7

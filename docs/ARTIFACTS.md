@@ -675,3 +675,20 @@ tasks on which single-lifetime learning plateaus.
   - This is reported as a flaw, not as a pass.
 - **Step 2**, from random founders: E, seeds 1–3, 1,000 epochs, at regrow 12 and at regrow 16 (pay 150, eras of
   10,000 ticks). It checks viability and whether genes track the law.
+
+### AR6 calibration: genetic tracking (2026-11-29; docs/results/ar6/track_s1.txt, track_matrix_r12_s1.txt)
+
+**Method:** a new tournament-only flag, `-art_e0 J`, starts the arena's laws at era J. Champions at the end of each
+era (epoch 50(j+1)) of the regrow-12 seed-1 E run were scored on the laws of eras 0–5. Each played itself in its own
+arena (`-seed0` = training seed), one arena and 2 games per cell.
+
+**Results:**
+- **The law dominates.** Laws 0 and 3 are easy for every champion (10–26 tokens per opening). Laws 1, 2, 4 and 5 are
+  hard (37–1,268). Evolution-only agents speak in a stereotyped pattern, and a law that happens to match it is easy.
+- **Tracking within an era is partial.**
+  - The era's own champion is the best in its column for laws 0, 4 and 5, and close to the best for 2 and 3.
+  - On its own era's law it never approaches individual memory (5.7 tokens per opening): the values are 10.4, 167,
+    51, 15, 45 and 63.
+  - Genes exploit lucky laws; they do not track the law.
+- **Check (3) holds in substance:** E stays far from individual memory in every era. The wording "near guess level"
+  does not hold for the easy laws.
