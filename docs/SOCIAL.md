@@ -275,3 +275,25 @@ Head-to-head results are reported, not criteria: in AR5, fights between separate
 **Extension:** if a deciding t lies between 2 and 3 in magnitude, the arm goes to 6 seeds before a verdict.
 
 **Viability:** reported, not an exclusion.
+
+### SL2 screen before the runs (2026-11-29 03:55 UTC; docs/results/sl2/screen.txt; not a result)
+
+The AR5 LT champions were played in self-play with the teaching variants switched on at test time, 8 arenas per
+seed. Values are tokens per opening at ages 0–99 for seeds 1/2/3:
+
+| Teaching | Newborns, seeds 1/2/3 | All ages |
+|---|---|---|
+| parent, keep 1/2 (as LT) | 4.14 / 4.17 / 4.28 | 3.7 / 3.7 / 3.9 |
+| parent, keep 7/8 | **3.52 / 3.78 / 3.69** | **3.4 / 3.5 / 3.5** |
+| 4 oldest kin, keep 1/2 | 4.14 / 4.20 / 4.19 | 3.8 / 3.7 / 3.9 |
+| 4 kin with the most energy, keep 1/2 | 4.10 / 4.33 / 4.32 | 3.8 / 3.7 / 3.9 |
+| 4 kin with the most energy, keep 7/8 | 3.80 / 3.78 / 3.96 | 3.6 / 3.5 / 3.7 |
+| the kin with the most energy, keep 1/2 | 4.07 / 4.08 / 4.16 | 3.8 / 3.6 / 3.9 |
+| no teaching | 4.48 / 4.40 / 4.59 | 3.9 / 3.7 / 4.2 |
+
+- Several models do not help newborns: the mean of several learners blurs what each has learned.
+- Fidelity does help: keeping 7/8 of the parent's synapses brings newborns close to agents aged 100–199.
+- The premise of SL2 as fixed (several adults) fails at the mechanism level. A run would test it on genomes evolved
+  with it, but the screen gives no reason to expect a gain.
+- This goes to the owner as a decision before any run starts.
+- `-life_tksel 1` (the kin with the most energy as models) was added for the screen.

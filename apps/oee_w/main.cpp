@@ -59,7 +59,8 @@
 //          -art N [-art_glyphs 8 -art_pay 60 -art_rest 100 -art_era 1000 -art_family 0] (docs/ARTIFACTS.md, AR1); -ablate artmute:
 //          artifacts ignore A's symbols; -ablate artoracle: A speaks the right token to any ready artifact it faces; artguess / artmemo / artmemol: A always speaks
 //          to ready artifacts, a random token / from perfect own memory / from perfect lineage memory (value of information). -life_teach 1 / -life_obs 1 / -give 1 (docs/SOCIAL.md); -ablate noteach / noobs / nogive: A without teaching at
-//          birth / observational learning / giving. -life_tk K (SL2): a newborn is taught by the mean of the K oldest kin within two cells;
+//          birth / observational learning / giving. -life_tk K (SL2): a newborn is taught by the mean of K kin within two cells (the oldest;
+//          -life_tksel 1: the ones with the most energy);
 //          -ablate tkpar: A's newborns are taught by their parent only; -tk_b 0: B's too (a genome evolved without -life_tk).
 //          -probe FILE (analysis): one record per living agent of A per tick in the first -probe_games games (default 2;
 //          solo: lineage 0, i.e. B in odd games): what it saw, its logits, its recurrent state after the step, the action
@@ -192,7 +193,7 @@ void run_worlds(std::vector<w::World>& ws,evo::Rows& rows,const std::vector<evo:
         if(lf){const int rd=(k*nw+i)*S+s;lf->reset(rd);
           if(lrn&&(*lc)[k].teach&&bi<ws[i].parents.size()){const int K2=(*lc)[k].tk;int nm=0,rs[24],ag[24];
             if(K2>0){const w::Agent& nb0=ws[i].ag[(std::size_t)b];const int Lw=ws[i].p.L;  // SL2: the K2 oldest kin within two cells (nearest first on ties)
-              for(auto [dx,dy]:nb){const int c=((nb0.y+dy+Lw)%Lw)*Lw+(nb0.x+dx+Lw)%Lw,o=ws[i].occ[c];if(o<0||o/S!=k||o==b)continue;const int a=ws[i].ag[(std::size_t)o].age;if(a<=0)continue;
+              for(auto [dx,dy]:nb){const int c=((nb0.y+dy+Lw)%Lw)*Lw+(nb0.x+dx+Lw)%Lw,o=ws[i].occ[c];if(o<0||o/S!=k||o==b||ws[i].ag[(std::size_t)o].age<=0)continue;const int a=(*lc)[k].tksel?ws[i].ag[(std::size_t)o].energy:ws[i].ag[(std::size_t)o].age;
                 int j=nm<K2?nm++:K2;if(j==K2){if(a<=ag[K2-1])continue;j=K2-1;}
                 while(j>0&&ag[j-1]<a){ag[j]=ag[j-1];rs[j]=rs[j-1];--j;}ag[j]=a;rs[j]=(k*nw+i)*S+o%S;}}
             if(nm>0)lf->inherit_mean(rd,rs,nm,(*lc)[k].tkeep);else lf->inherit(rd,(k*nw+i)*S+ws[i].parents[bi]%S,(*lc)[k].tkeep);}}  // SL1 V: taught at birth (SL2: by several kin)
@@ -231,7 +232,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-life_eta"))lcfg.eta=std::atoi(v);else if(!std::strcmp(s,"-life_lam"))lcfg.lam=std::atoi(v);else if(!std::strcmp(s,"-life_beta"))lcfg.beta=std::atoi(v);else if(!std::strcmp(s,"-life_b"))life_b=std::atoi(v);else if(!std::strcmp(s,"-rew_b"))rew_b=std::atoi(v);else if(!std::strcmp(s,"-teach_b"))teach_b=std::atoi(v);
     else if(!std::strcmp(s,"-life_sym"))lcfg.sym=std::atoi(v);else if(!std::strcmp(s,"-life_seta"))lcfg.seta=std::atoi(v);else if(!std::strcmp(s,"-life_symh"))lcfg.symh=std::atoi(v);else if(!std::strcmp(s,"-life_xeta"))lcfg.xeta=std::atoi(v);else if(!std::strcmp(s,"-life_in")){if(std::sscanf(v,"%d,%d",&lcfg.in0,&lcfg.in1)!=2){std::fprintf(stderr,"-life_in A,B\n");return 2;}}
     else if(!std::strcmp(s,"-art_code"))wp.art_code=std::atoi(v);else if(!std::strcmp(s,"-kinds"))wp.kinds=std::atoi(v);else if(!std::strcmp(s,"-kind_era"))wp.kind_era=std::atoi(v);else if(!std::strcmp(s,"-kind_tox"))wp.kind_tox=std::atoi(v);else if(!std::strcmp(s,"-kind_bad"))wp.kind_bad=std::atoi(v);else if(!std::strcmp(s,"-art_kmax"))wp.art_kmax=std::atoi(v);
-    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
+    else if(!std::strcmp(s,"-life_rew"))lcfg.rew=std::atoi(v);else if(!std::strcmp(s,"-life_teach"))lcfg.teach=std::atoi(v);else if(!std::strcmp(s,"-life_tkeep"))lcfg.tkeep=std::atoi(v);else if(!std::strcmp(s,"-life_tk"))lcfg.tk=std::atoi(v);else if(!std::strcmp(s,"-life_tksel"))lcfg.tksel=std::atoi(v);else if(!std::strcmp(s,"-tk_b"))tk_b=std::atoi(v);else if(!std::strcmp(s,"-life_obs"))lcfg.obs=std::atoi(v);
     else if(!std::strcmp(s,"-give"))wp.give=std::atoi(v);else if(!std::strcmp(s,"-give_amt"))wp.give_amt=std::atoi(v);
     else if(!std::strcmp(s,"-art"))wp.art=std::atoi(v);else if(!std::strcmp(s,"-art_glyphs"))wp.art_glyphs=std::atoi(v);else if(!std::strcmp(s,"-art_pay"))wp.art_pay=std::atoi(v);
     else if(!std::strcmp(s,"-art_rest"))wp.art_rest=std::atoi(v);else if(!std::strcmp(s,"-art_era"))wp.art_era=std::atoi(v);else if(!std::strcmp(s,"-art_family"))wp.art_family=std::atoi(v);else if(!std::strcmp(s,"-art_lock"))wp.art_lock=std::atoi(v);
@@ -266,7 +267,7 @@ int main(int argc,char** argv){
   lcfg.rlog=14;  // LL2 (non-matter worlds: logits 12-15 are free; 15 is the modulator)
   if(lcfg.rew&&wp.matter){std::fprintf(stderr,"-life_rew needs a world without matter (no free output for the reward)\n");return 2;}
   if(lcfg.on<0||lcfg.on>1||lcfg.eta<0||lcfg.eta>40||lcfg.lam<0||lcfg.lam>255||lcfg.beta<0||lcfg.beta>16){std::fprintf(stderr,"-life 0|1, -life_eta 0..40, -life_lam 0..255, -life_beta 0..16\n");return 2;}
-  if(lcfg.tk<0||lcfg.tk>24||(lcfg.tk>0&&!lcfg.teach)){std::fprintf(stderr,"-life_tk: 0..24, and it needs -life_teach 1\n");return 2;}
+  if(lcfg.tk<0||lcfg.tk>24||(lcfg.tk>0&&!lcfg.teach)||lcfg.tksel<0||lcfg.tksel>1){std::fprintf(stderr,"-life_tk: 0..24, and it needs -life_teach 1; -life_tksel 0 (oldest) or 1 (most energy)\n");return 2;}
   if((lcfg.repro||lcfg.mod||lcfg.teach||lcfg.obs||lcfg.rew)&&!lcfg.on){std::fprintf(stderr,"-life_repro, -life_mod, -life_teach and -life_obs need -life 1\n");return 2;}
   if(wp.give&&wp.nact!=(wp.matter?11:8)){std::fprintf(stderr,"-give 1 needs -nact %d (give is action %d)\n",wp.matter?11:8,wp.matter?10:7);return 2;}
   if(wp.art>0&&(!wp.signals||wp.matter||wp.art_glyphs<1||wp.art_glyphs>8||wp.art_era<0||wp.art_rest<0)){std::fprintf(stderr,"-art needs -signals 1 and no matter; 1..8 glyphs\n");return 2;}
@@ -431,6 +432,7 @@ int main(int argc,char** argv){
   if(lcfg.xeta>=0)fp2.push_back(9991800+lcfg.xeta);
   if(lcfg.tkeep!=1)fp2.push_back(9991900+lcfg.tkeep);
   if(lcfg.tk)fp2.push_back(9992700+lcfg.tk);
+  if(lcfg.tksel)fp2.push_back(9992800+lcfg.tksel);
   if(wp.art_code)fp2.push_back(9992100+wp.art_code);
   if(wp.art_kmax!=3)fp2.push_back(9992600+wp.art_kmax);
   if(wp.kinds){fp2.push_back(9992200+wp.kinds);fp2.push_back(9992300000LL+wp.kind_era);fp2.push_back(9992400+wp.kind_tox);if(wp.kind_bad)fp2.push_back(9992500+wp.kind_bad);}
@@ -496,7 +498,7 @@ int main(int argc,char** argv){
     if(hist_pair)std::fprintf(lg,"# W1e hist_pair %d (an ancestor drawn for each fork pair)\n",hist_pair);
     if(lcfg.on)std::fprintf(lg,"# life %d repro %d mod %d eta %d lam %d beta %d teach %d obs %d rew %d (lifetime and social learning, docs/LIFE.md, SOCIAL.md)\n",lcfg.on,lcfg.repro,lcfg.mod,lcfg.eta,lcfg.lam,lcfg.beta,lcfg.teach,lcfg.obs,lcfg.rew);
     if(wp.give)std::fprintf(lg,"# IN1 give %d give_amt %d (energy to the kin agent in front, action %d)\n",wp.give,wp.give_amt,wp.matter?10:7);
-    if(lcfg.tk)std::fprintf(lg,"# SL2 life_tk %d (a newborn is taught by the mean of the %d oldest kin within two cells; docs/SOCIAL.md)\n",lcfg.tk,lcfg.tk);
+    if(lcfg.tk)std::fprintf(lg,"# SL2 life_tk %d tksel %d (a newborn is taught by the mean of %d kin within two cells, the %s; docs/SOCIAL.md)\n",lcfg.tk,lcfg.tksel,lcfg.tk,lcfg.tksel?"ones with the most energy":"oldest");
     if(lcfg.sym||lcfg.in1!=lcfg.in0)std::fprintf(lg,"# life_sym %d life_in %d,%d seta %d symh %d xeta %d (plastic symbol head, raw inputs; docs/ARTIFACTS.md, LIFE.md)\n",lcfg.sym,lcfg.in0,lcfg.in1,lcfg.seta,lcfg.symh,lcfg.xeta);
     if(wp.kinds)std::fprintf(lg,"# LL1c kinds %d era %d tox %d bad %d (food kinds whose value changes by era; docs/LIFE.md)\n",wp.kinds,wp.kind_era,wp.kind_tox,wp.kind_bad);
     if(wp.art_code)std::fprintf(lg,"# art_code %d (the lock state in front as one line of 3 x glyphs at 104..)\n",wp.art_code);

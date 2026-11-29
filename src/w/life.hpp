@@ -20,7 +20,8 @@ struct LifeCfg{
   int beta=4;    // running-mean (baseline) decay 2^-beta per tick
   int teach=0;   // SL1 V (docs/SOCIAL.md): a newborn's synapses start at half its parent's (traces zero, baseline copied)
   int tkeep=1;   // teaching fidelity: the newborn keeps 1 - 2^-tkeep of its parent's synapses (1: half; 3: 7/8)
-  int tk=0;      // SL2: the newborn is taught by the mean of the tk oldest kin within two cells (0: its parent only)
+  int tk=0;      // SL2: the newborn is taught by the mean of tk kin within two cells (0: its parent only)
+  int tksel=0;   // SL2 models: 0 the oldest kin, 1 the kin with the most energy (nearest first on ties)
   int obs=0;     // SL1 O: each tick an agent also learns, at half rate, from its nearest kin neighbour's action and reward
   int rew=0;     // LL2: the reward adds logit[rlog]/8 energy units, an internal reward the network computes (evolved)
   int rlog=14;   // logit used as the evolved reward (an otherwise unused output)
