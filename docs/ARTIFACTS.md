@@ -838,3 +838,71 @@ if L's tokens per opening at ages 300+ is at most 0.7 of E's, in both seeds.
 - If a variant passes, the rates are a limit. The next step is to let evolution set them (learning to learn), not to
   fix them by hand.
 - If none passes, the rates are not the limit, and the learning rule itself is the next target.
+
+### AR6 rate screen: no variant passes (2026-11-29 20:40 UTC; docs/results/ar6/rscreen.txt)
+
+Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of 0.7 or less in both seeds):
+
+| Variant | Seed 1: L / E (ratio) | Seed 2: L / E (ratio) |
+|---|---|---|
+| unchanged (screen (a)) | 9.6 / 12.0 (0.80) | 9.5 / 12.4 (0.77) |
+| seta10 | 9.2 / 12.0 (0.76) | 8.8 / 12.4 (0.71) |
+| seta8 | 11.6 / 12.0 (0.97) | 9.7 / 12.4 (0.79) |
+| xeta6 | 12.0 / 12.0 (1.00) | 10.4 / 12.4 (0.84) |
+| xeta5 | 6.4 / 12.0 (0.53) | 10.2 / 12.4 (0.83) |
+| lam245 | 12.0 / 12.0 (1.00) | running; it cannot change the verdict |
+
+- **No variant passes in both seeds.** By the protocol, the rates are not the limit, and the learning rule itself is
+  the next target.
+- **xeta5 is split.** In seed 1 it scores 0.53: 6.4 tokens per opening, the best learner measured so far (a perfect
+  individual memory takes 3.0). In seed 2 it scores 0.83. Two seeds cannot separate an effect of the rate from a
+  lucky lineage.
+- **seta10 is close in both seeds** (0.76 and 0.71), but it fails as written.
+- **There is no trend with the rate:**
+  - on the raw inputs, 2^-6 is worse than 2^-7 in both seeds, and 2^-5 is better in one;
+  - a longer trace (lam245) is worse in seed 1.
+- **Newborns know only what evolution gave them.** At ages 0–99 every variant opens at 10.4–13.5 tokens, around E's
+  12.1–13.0.
+- **Scoring binary:** from lam245 on, the scorer runs a build that holds the AR7 code behind its flag. That build
+  reproduces the xeta5 seed-1 line byte for byte.
+
+### Proposal AR7: a TD learning signal (built behind a flag; not run; for the owner's decision)
+
+**The diagnosis it targets** (AR6 interim, learner screens, rate screen):
+- The learner's third factor is the tick's energy change minus a running mean.
+- In the artifacts world, energy arrives only when the last token of a key opens the lock.
+  - A correct first token earns nothing at the time.
+  - A wrong token earns nothing either. It only locks the artifact for 10 ticks.
+- So the learner gets no signal from the progress it can see, and it cannot rule out a wrong token. A memory does
+  both.
+
+**The change** (one mechanism, `-life_td G`, off by default; commit 4fd857b):
+- The third factor becomes the TD error d = r + g V(s') − V(s), with g = 1 − 2^−G per tick. It is applied one tick
+  late, once s' is seen.
+- V is a learned value, plus, optionally, an innate value:
+  - learned value: critic synapses on the bias and the raw inputs, trained by TD(0);
+  - innate value: with `-life_vlog 13`, an output the network computes, so evolution shapes it.
+- A token that advances a lock pays at once, because the new state is worth more. A wrong token costs at once,
+  because the locked state is worth less. This is secondary reinforcement.
+- **Sources:**
+  - Rules discovered by meta-learning learn bootstrapped predictions of their own (Oh et al. 2020,
+    arXiv:2007.08794; DiscoRL, Oh et al. 2025, Nature).
+  - Meta-learned three-factor rules use a reward baseline per condition (Maoutsa 2025, arXiv:2512.09366).
+  - Shaping by a potential leaves the optimal policy unchanged (Ng, Harada and Russell 1999). So an evolved innate
+    value cannot create a false goal.
+- **Checks:**
+  - With the flag off, it is byte-identical to v35: 6 epochs of the keys-of-2 L world give the same checkpoint and
+    log.
+  - Unit test: in a two-step chain, both tokens are learned (0.25 → 0.94 and 0.96), and V(B) > V(A) > V(none).
+  - ctest w_ar7: bit-exact resume for any thread count, mirror 0.5, and notd, noval and `-td_b 0` all run.
+  - 12-epoch smoke runs in the keys-of-2 world, with and without the innate value: populations and epoch times are
+    as in the unchanged learner.
+
+**Proposed screen:**
+- **World and runs:** the keys-of-2 world of learner screen (a), 400 epochs, seeds 1–2.
+- **Arms:**
+  - `td`: `-life_td 5` (g = 31/32), the critic only;
+  - `tdv`: `-life_td 5 -life_vlog 13`, the critic plus the innate value.
+- **Controls:** the E keys-of-2 runs at epoch 400.
+- **Measure and bar:** as in the rate screen.
+- **Kill:** neither arm is below the unchanged learner (0.80 and 0.77) in both seeds.
