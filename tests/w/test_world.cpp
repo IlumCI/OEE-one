@@ -312,5 +312,10 @@ int main(){
       cap1=cap1&&k1==1&&x1[0]==x0[0];cap2=cap2&&k2==std::min(k0,2)&&std::equal(x2,x2+k2,x0);long3=long3||k0==3;}
     World d;d.init(g,0);for(long e=0;e<5;++e)for(int gl=0;gl<8;++gl){int k0,kd,x0[3],xd[3];a.art_key(gl,e,x0,k0);d.art_key(gl,e,xd,kd);same=same&&k0==kd&&std::equal(x0,x0+k0,xd);}
     CHECK(cap1&&cap2&&same&&long3,"AR5 art_kmax: keys capped at 1 or 2 tokens (the prefix of the AR1 key); default unchanged");}
+  {// AR6: art_kfix 1 gives every key exactly art_kmax tokens, extending the AR1 key (its prefix kept), symbols 1..3
+    WParams g;g.L=12;g.S=4;g.K=1;g.nact=7;g.signals=1;g.art=8;World a;a.init(g,0);WParams g3=g;g3.art_kfix=1;World b;b.init(g3,0);WParams g2=g3;g2.art_kmax=2;World c;c.init(g2,0);
+    bool f3=true,f2=true;for(long e=0;e<40;++e)for(int gl=0;gl<8;++gl){int k0,k3,k2,x0[3],x3[3],x2[3];a.art_key(gl,e,x0,k0);b.art_key(gl,e,x3,k3);c.art_key(gl,e,x2,k2);
+      f3=f3&&k3==3&&std::equal(x0,x0+k0,x3);for(int i=0;i<3;++i)f3=f3&&x3[i]>=1&&x3[i]<=3;f2=f2&&k2==2&&x2[0]==x0[0];for(int i=0;i<2;++i)f2=f2&&x2[i]>=1&&x2[i]<=3;}
+    CHECK(f3&&f2,"AR6 art_kfix: every key has exactly art_kmax tokens and keeps the AR1 key as its prefix");}
   std::printf(fails?"%d FAILED\n":"all passed\n",fails);return fails?1:0;
 }

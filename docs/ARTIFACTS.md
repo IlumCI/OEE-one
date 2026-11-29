@@ -642,3 +642,36 @@ tasks on which single-lifetime learning plateaus.
   eras are too long.
 
 **Step 3:** the owner decides on runs (E, L, LT), with pass and kill fixed before them, solo as primary.
+
+### AR6 calibration step 1: screens 1 and 2 (2026-11-29; docs/results/ar6/screen1.txt, screen2.txt)
+
+**Screen 1: keys of up to 3 tokens are not enough.**
+- Key lengths are drawn 1:2:3 with weights 4:2:1, so most keys have 1 token. A law has about 13 (glyph, position)
+  states.
+- Individual memory needs 2.1–2.2 tokens per opening, lineage memory 1.5.
+- The share gap (artmemol − artmemo) is 0.03–0.05 in every set.
+
+**Screen 2: a new flag, `-art_kfix 1`, gives every key exactly art_kmax tokens.**
+- The AR1 key is kept as the prefix. With kfix 0 the world is identical, checked by tournament comparison against
+  v33. A unit test covers it.
+- With keys of 3, a law has 24 states:
+
+| Set (kmax 3, kfix 1) | Intact population | Tokens per opening: guess / own memory / lineage memory / oracle | Openings per thousand agent-ticks: own memory / lineage memory | Tokens per life |
+|---|---|---|---|---|
+| regrow 8, pay 150 | 0.59M | 40.7 / 5.7 / 3.0 / 3.0 | 15.9 / 26.7 | 40 |
+| regrow 12, pay 150 | 1.00M | 39.7 / 5.7 / 3.1 / 3.0 | 15.3 / 26.2 | 40 |
+| regrow 16, pay 150 | 1.44M | 39.3 / 5.8 / 3.1 / 3.0 | 14.7 / 25.3 | 38 |
+| regrow 12, pay 250 | 1.21M | 38.3 / 5.8 / 3.1 / 3.0 | 14.3 / 24.5 | 39 |
+
+- **Larger than a life:** individual memory reaches only part of the law in a life (5.7 tokens per opening against
+  3.0). Lineage memory reaches the oracle, and it opens 1.7 times as often.
+- **Valuable:** oracle share 0.96–0.996.
+- **Exercised:** about 40 tokens per life.
+- **Viable (proxy):** regrow 12 and 16 reach about 1M agent-ticks or more.
+- **The share criterion saturates, and this is a flaw in the calibration criterion.**
+  - The intact copy can barely open anything (guessing takes about 39 tokens per opening). Both memories win
+    0.94–0.99 against it, so artmemol − artmemo is only 0.00–0.01.
+  - The tokens and openings carry the measured gap instead.
+  - This is reported as a flaw, not as a pass.
+- **Step 2**, from random founders: E, seeds 1–3, 1,000 epochs, at regrow 12 and at regrow 16 (pay 150, eras of
+  10,000 ticks). It checks viability and whether genes track the law.

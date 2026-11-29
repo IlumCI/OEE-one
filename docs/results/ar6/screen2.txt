@@ -1,0 +1,26 @@
+# AR6 screen 2 (2026-11-29 ~10:15 UTC; docs/ARTIFACTS.md): as screen 1, with -art_kfix 1 (every key exactly art_kmax tokens)
+-art_kmax 2 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 none: agent_ticks 1573354 tokens/kt 74.6 tokens/life 37.3 openings/kt 6.32 art_energy/kt 947.3 tokens/opening 11.8 share 0.5000 t 0.00
+-art_kmax 2 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artguess: agent_ticks 1495024 tokens/kt 79.1 tokens/life 39.5 openings/kt 6.60 art_energy/kt 989.7 tokens/opening 12.0 share 0.5008 t 0.01
+-art_kmax 2 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artmemo: agent_ticks 3897005 tokens/kt 66.8 tokens/life 33.4 openings/kt 22.11 art_energy/kt 3316.9 tokens/opening 3.0 share 0.9748 t 106.55
+-art_kmax 2 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artmemol: agent_ticks 3975174 tokens/kt 59.5 tokens/life 29.8 openings/kt 29.41 art_energy/kt 4411.1 tokens/opening 2.0 share 0.9663 t 60.02
+-art_kmax 2 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artoracle: agent_ticks 3987321 tokens/kt 59.1 tokens/life 29.6 openings/kt 29.30 art_energy/kt 4395.2 tokens/opening 2.0 share 0.9694 t 61.91
+-art_kmax 3 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 none: agent_ticks 591451 tokens/kt 80.3 tokens/life 40.1 openings/kt 2.14 art_energy/kt 320.3 tokens/opening 37.6 share 0.5000 t 0.00
+-art_kmax 3 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artguess: agent_ticks 591675 tokens/kt 86.0 tokens/life 43.0 openings/kt 2.12 art_energy/kt 317.4 tokens/opening 40.7 share 0.5162 t 0.24
+-art_kmax 3 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artmemo: agent_ticks 3628549 tokens/kt 89.8 tokens/life 44.9 openings/kt 15.87 art_energy/kt 2380.0 tokens/opening 5.7 share 0.9946 t 320.03
+-art_kmax 3 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artmemol: agent_ticks 3959309 tokens/kt 81.1 tokens/life 40.5 openings/kt 26.65 art_energy/kt 3997.2 tokens/opening 3.0 share 0.9954 t 280.65
+-art_kmax 3 -art_kfix 1 -regrow 8 -art_pay 150 -art_era 10000 artoracle: agent_ticks 3974704 tokens/kt 81.1 tokens/life 40.5 openings/kt 26.79 art_energy/kt 4018.1 tokens/opening 3.0 share 0.9957 t 429.51
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 150 -art_era 10000 none: agent_ticks 1003162 tokens/kt 79.4 tokens/life 39.7 openings/kt 2.12 art_energy/kt 317.3 tokens/opening 37.5 share 0.5000 t 0.00
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 150 -art_era 10000 artguess: agent_ticks 1096148 tokens/kt 83.5 tokens/life 41.8 openings/kt 2.10 art_energy/kt 315.0 tokens/opening 39.7 share 0.5141 t 0.24
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 150 -art_era 10000 artmemo: agent_ticks 3730182 tokens/kt 87.1 tokens/life 43.5 openings/kt 15.28 art_energy/kt 2292.5 tokens/opening 5.7 share 0.9764 t 36.89
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 150 -art_era 10000 artmemol: agent_ticks 3960205 tokens/kt 79.8 tokens/life 39.9 openings/kt 26.15 art_energy/kt 3922.2 tokens/opening 3.1 share 0.9823 t 76.16
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 150 -art_era 10000 artoracle: agent_ticks 3983076 tokens/kt 79.5 tokens/life 39.8 openings/kt 26.21 art_energy/kt 3931.4 tokens/opening 3.0 share 0.9844 t 76.65
+-art_kmax 3 -art_kfix 1 -regrow 16 -art_pay 150 -art_era 10000 none: agent_ticks 1442675 tokens/kt 76.1 tokens/life 38.0 openings/kt 1.95 art_energy/kt 292.0 tokens/opening 39.1 share 0.5000 t 0.00
+-art_kmax 3 -art_kfix 1 -regrow 16 -art_pay 150 -art_era 10000 artguess: agent_ticks 1410162 tokens/kt 81.3 tokens/life 40.6 openings/kt 2.07 art_energy/kt 310.4 tokens/opening 39.3 share 0.4784 t -0.27
+-art_kmax 3 -art_kfix 1 -regrow 16 -art_pay 150 -art_era 10000 artmemo: agent_ticks 3740412 tokens/kt 84.7 tokens/life 42.4 openings/kt 14.68 art_energy/kt 2201.3 tokens/opening 5.8 share 0.9405 t 25.14
+-art_kmax 3 -art_kfix 1 -regrow 16 -art_pay 150 -art_era 10000 artmemol: agent_ticks 3962264 tokens/kt 77.4 tokens/life 38.7 openings/kt 25.29 art_energy/kt 3792.9 tokens/opening 3.1 share 0.9480 t 26.69
+-art_kmax 3 -art_kfix 1 -regrow 16 -art_pay 150 -art_era 10000 artoracle: agent_ticks 3973839 tokens/kt 77.6 tokens/life 38.8 openings/kt 25.48 art_energy/kt 3821.9 tokens/opening 3.0 share 0.9570 t 36.90
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 250 -art_era 10000 none: agent_ticks 1213932 tokens/kt 78.9 tokens/life 39.5 openings/kt 2.03 art_energy/kt 507.6 tokens/opening 38.9 share 0.5000 t 0.00
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 250 -art_era 10000 artguess: agent_ticks 1434434 tokens/kt 81.5 tokens/life 40.8 openings/kt 2.13 art_energy/kt 531.7 tokens/opening 38.3 share 0.5484 t 0.95
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 250 -art_era 10000 artmemo: agent_ticks 3865306 tokens/kt 83.3 tokens/life 41.6 openings/kt 14.28 art_energy/kt 3569.4 tokens/opening 5.8 share 0.9721 t 48.69
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 250 -art_era 10000 artmemol: agent_ticks 3977477 tokens/kt 74.9 tokens/life 37.5 openings/kt 24.51 art_energy/kt 6127.3 tokens/opening 3.1 share 0.9720 t 66.51
+-art_kmax 3 -art_kfix 1 -regrow 12 -art_pay 250 -art_era 10000 artoracle: agent_ticks 3995673 tokens/kt 74.6 tokens/life 37.3 openings/kt 24.51 art_energy/kt 6126.7 tokens/opening 3.0 share 0.9624 t 30.09

@@ -93,6 +93,7 @@ struct WParams{
   int kinds=0,kind_era=1000,kind_tox=1,kind_bad=0;
   // AR5 (docs/ARTIFACTS.md): art_kmax caps the key length of artifacts (1..3; 3 = AR1 unchanged)
   int art_kmax=3;
+  int art_kfix=0;  // AR6: 1 gives every key exactly art_kmax tokens (0: lengths 1..3 drawn 4:2:1, capped by art_kmax)
 };
 
 struct Agent{int x=0,y=0,dir=0,energy=0,age=0,lineage=0;bool alive=false;std::uint64_t id=0;int sig=0,wpos=0;};
