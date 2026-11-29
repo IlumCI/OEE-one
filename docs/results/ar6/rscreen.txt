@@ -1,1 +1,2 @@
 # AR6 rate screen (docs/ARTIFACTS.md): L variants (keys of exactly 2) against E at epoch 400, self-play in the training world, 16 seeds x 2; pass: ratio of tokens per opening at ages 300+ <= 0.7 in both seeds
+w2b2_L_seta10_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 11.2 / 12.7, ages 0-99 12.95 / 13.00, ages 300+ 9.17 / 12.04, ratio 300+ 0.76 fail
