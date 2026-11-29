@@ -815,3 +815,26 @@ Tokens per opening at ages 300+, L against E at epoch 400:
 - **Neither passes. By the protocol, the learner, not the world, is what must change next.**
 - The learner (a three-factor rule on a linear plastic layer) learns the sequence keys about an order of magnitude
   slower than a memory. This is the same bottleneck the agent study named (the learner).
+
+### AR6 rate screen (protocol fixed 2026-11-29 16:53 UTC, before the runs)
+
+Chosen when the owner's decision timer expired with the recommended choice applied.
+
+**The question:** does the learner's speed in the keys-of-2 world depend on the rates of its plastic layer?
+
+**Runs:** the L arm of screen (a) (AR6 with `-art_kmax 2 -art_kfix 1`), 400 epochs, seeds 1–2, binary v35, one change
+per variant (runs8/w2b2_L_{variant}_s{1,2}):
+- `seta10` and `seta8`: the symbol head learns at 2^−10 or 2^−8 instead of 2^−12;
+- `xeta6` and `xeta5`: the synapses from the raw inputs learn at 2^−6 or 2^−5 instead of 2^−7;
+- `lam245`: a longer eligibility trace (245/256 per tick instead of 230/256).
+
+**Controls:** the E keys-of-2 runs (runs8/w2b1_E_k2_s{1,2}) at epoch 400. The unchanged learner (screen (a)) gave
+ratios of 0.80 and 0.77.
+
+**Measure and bar:** as the learner screens (tools/w/ar6_lscreen.sh; docs/results/ar6/rscreen.txt). A variant passes
+if L's tokens per opening at ages 300+ is at most 0.7 of E's, in both seeds.
+
+**Then:**
+- If a variant passes, the rates are a limit. The next step is to let evolution set them (learning to learn), not to
+  fix them by hand.
+- If none passes, the rates are not the limit, and the learning rule itself is the next target.
