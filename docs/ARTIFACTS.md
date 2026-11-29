@@ -717,3 +717,44 @@ E ran from random founders, seeds 1–3, 1,000 epochs (20 eras), with kmax 3, kf
 - Genes exploit lucky laws only.
 - The calibration's share criterion saturates (see screen 2).
 - Next: the owner decides on runs.
+
+## AR6 runs (protocol fixed 2026-11-29 11:55 UTC, before the runs)
+
+Started when the owner's decision timer expired with the recommended choice applied.
+
+**World:** the AR5 base with every key 3 tokens long and long laws: `-art_kmax 3 -art_kfix 1 -art_era 10000 -regrow 16
+-art_pay 150` (96 artifacts, rest 20, lockout 10, 8 glyphs, `-art_code 1`).
+- 2,000 epochs (40 eras), binary runs8/oee_w_v35 (commit a50233b).
+- v35 trains identically to v34, the calibration binary: 30 epochs of the AR6 E world give a byte-identical
+  checkpoint and log.
+- The `w_ar6` test covers bit-exact resume for any thread count.
+
+**Arms**, seeds 1–3 (runs8/w2b0_{E,L,LT,LT3}_s{1,2,3}):
+- **E:** no learning.
+- **L:** the AR5 learner.
+- **LT:** L with teaching at birth, keeping 1/2.
+- **LT3:** L with teaching that keeps 7/8 (`-life_tkeep 3`). In AR6 a law lasts about 20 lifetimes, so carrying
+  it costs little at era changes.
+
+**Measures** (final champions, fresh held-out arenas, 16 seeds × 2; runs8/ar6_score.sh with tools/w/ar5_eval.sh and
+sl2_eval.sh):
+- Solo comparisons are primary, head to head reported.
+- L: freeze; against E.
+- LT and LT3: noteach, freeze, against L and against E. LT3 also: keephalf and against LT.
+- Knowledge: tokens per opening by age (newborns 0–99), and openings.
+
+Verdict: tools/w/ar6_verdict.sh.
+
+**Pass**, each criterion in at least 2 of 3 seeds:
+- **LT and LT3, each:**
+  - teaching is used: noteach solo t < −3;
+  - it beats learning without teaching alone: against L, solo t > 2;
+  - newborns know more: tokens per opening at ages 0–99 below L's of the same seed.
+- **L:** freeze solo t < −3, and it beats E alone (solo t > 2).
+
+**Kill:** noteach costs nothing alone (|t| < 2) in every seed of LT and LT3. Then teaching is unused even where the
+law is larger than a life.
+
+**Extension:** a deciding t between 2 and 3 in magnitude sends the arm to 6 seeds before a verdict.
+
+**Viability:** reported, not an exclusion.
