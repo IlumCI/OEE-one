@@ -1,1 +1,3 @@
 # AR6 learner screens (docs/ARTIFACTS.md): L champion against E champion at epoch 400, self-play in the training world, 16 seeds x 2; pass: ratio of tokens per opening at ages 300+ <= 0.7
+w2b1_L_rew_s1 vs w2b0_E_s1 e400: tokens/opening all 45.8 / 28.5, ages 0-99 46.70 / 29.87, ages 300+ 46.68 / 28.12, ratio 300+ 1.66 fail
+w2b1_L_k2_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 11.0 / 12.7, ages 0-99 11.79 / 13.00, ages 300+ 9.58 / 12.04, ratio 300+ 0.80 fail
