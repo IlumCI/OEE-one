@@ -297,3 +297,42 @@ seed. Values are tokens per opening at ages 0–99 for seeds 1/2/3:
   with it, but the screen gives no reason to expect a gain.
 - This goes to the owner as a decision before any run starts.
 - `-life_tksel 1` (the kin with the most energy as models) was added for the screen.
+
+### SL2 amended: high-fidelity parent teaching (2026-11-29 03:45 UTC, before any run)
+
+Chosen when the owner's decision timer expired with the recommended choice applied, after the screen above.
+
+**What changes:**
+- The arm becomes **LT3**: the AR5 LT arm plus `-life_tkeep 3`. The newborn keeps 7/8 of its parent's synapses
+  instead of 1/2.
+- Seeds 1–3, 2,000 epochs (runs8/w2a8_LT3_s{1,2,3}), binary runs8/oee_w_v33 (commit 6f40658).
+- v33 is identical to v31 with the new flags off. Checked: copies of LT s2 resumed from epoch 750 give a
+  byte-identical checkpoint after 10 epochs, and tournaments are identical in 4 modes.
+- Controls: the AR5 runs of the same seeds (E, L and LT).
+- The several-adults arm (runs8/w2a8_LT2_s*) is not run. Its directories stay PAUSED.
+
+**Measures** (tools/w/sl2_eval.sh with `ABL=keephalf BOV="-tkeep_b 1"`; verdict tools/w/sl2_verdict.sh with
+`PFX=w2a8_LT3 ABL=keephalf`):
+1. **Fidelity is used:** `-ablate keephalf` (A's newborns keep 1/2) against an intact copy, solo and head to head.
+2. **Newborns know more:** tokens per opening at ages 0–99, against LT's of the same seed.
+3. **Better than half-fidelity teaching:** against the LT champion of the same seed (B's newborns keep 1/2,
+   `-tkeep_b 1`), solo and head to head.
+4. Reported: noteach, freeze, against E and against L (solo and head to head), tokens per opening by age (including
+   agents born in an earlier era), and progress against epoch 1,000.
+
+**Pass**, each in at least 2 of 3 seeds:
+- keephalf costs alone: solo t < −3;
+- newborn tokens per opening are below LT's;
+- LT3 beats LT alone: solo t > 2.
+
+Head-to-head results are reported, not criteria.
+
+**Kill:** keephalf costs nothing alone (|t| < 2) in every seed.
+
+**Extension:** if a deciding t lies between 2 and 3 in magnitude, the arm goes to 6 seeds before a verdict.
+
+**Viability:** reported, not an exclusion.
+
+**The risk under test:** higher fidelity also carries the previous era's law into newborns after each change of
+era. The tokens per opening of agents born in an earlier era, and the change in performance across eras, show
+whether this cost outweighs the gain.
