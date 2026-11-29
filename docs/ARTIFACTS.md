@@ -923,3 +923,46 @@ Chosen when the owner's decision timer expired with the recommended choice appli
 - **If neither passes and the kill is not met,** the result is reported. The owner then chooses between combining TD
   with evolved rates and changing the architecture.
 - **If the kill is met,** the learning signal is closed as a lever for this learner.
+
+### AR7 verdict: killed (2026-11-29 23:10 UTC; docs/results/ar7/screen.txt)
+
+Tokens per opening at ages 300+, against E at epoch 400 (ratio). The unchanged learner scored 0.80 in seed 1 and 0.77
+in seed 2:
+
+| Arm | Seed 1 | Seed 2 | Seed 1, notd | Seed 2, notd |
+|---|---|---|---|---|
+| `td` | 11.5 / 12.0 (0.96) | 9.2 / 12.4 (0.75) | 0.97 | 0.84 |
+| `tdv` | 9.5 / 12.0 (0.78) | 10.2 / 12.4 (0.82) | 0.78 | 0.83 |
+
+- **No arm passes.** Each arm beats the unchanged learner in only one seed, so the kill is met: the learning signal
+  is not the limit, and TD is closed as a lever for this learner.
+- **Within a life, TD does almost nothing.** Switching it off (notd) changes the ratio by at most 0.09.
+
+### AR7 diagnosis: the rate of the raw-input synapses is the limit (2026-11-29 22:25 UTC; docs/results/ar7/grid.txt; not a result)
+
+**Method:**
+- Champions of two sets of runs played themselves in their training world, 16 seeds × 2, using
+  tools/w/rule_grid.sh:
+  - the learner screen (keys of 2, epoch 400);
+  - the paused AR6 runs (keys of 3, epochs 1,175, 450 and 450).
+- The learning rule was changed at test time only, for all lineages. There was no new evolution.
+
+**Tokens per opening at ages 300+** (E: the evolution-only champion at the same epoch):
+
+| Champion | Rate 2^-7 (as evolved) | 2^-5 | 2^-3 | E |
+|---|---|---|---|---|
+| keys of 2, seed 1 | 9.6 | 7.9 | 6.7 | 12.0 |
+| keys of 2, seed 2 | 9.5 | 8.0 | 7.1 | 12.4 |
+| keys of 3, seed 1 (e1175) | 39.2 | 36.0 | 30.7 | 47.7 |
+| keys of 3, seed 2 (e450) | 30.9 | 25.3 | 19.8 | 44.4 |
+| keys of 3, seed 3 (e450) | 39.2 | 34.7 | 29.3 | 51.1 |
+
+- **At 2^-3, every champion is inside the learner-screen bar.** The ratios to E are 0.56 and 0.57 for keys of 2, and
+  0.64, 0.45 and 0.57 for keys of 3.
+- **Faster rates do not help further.** For keys of 2, rates of 2^-1 and 2^0 give 7.4–7.9.
+- **The TD signal, shorter traces and a symbol head without the features** change nothing, or make learning slightly
+  worse, at any rate.
+- **Correction: the rate screen's conclusion ("the rates are not the limit") was wrong.** It tested rates at most 4
+  times faster, and under evolution two seeds were too noisy to show the effect.
+- **The owner's choice (2026-11-29 22:50 UTC):** take the fast learner to the main line (docs/WORLD.md, W4h),
+  rather than restarting AR6 with it. AR6 stays paused.
