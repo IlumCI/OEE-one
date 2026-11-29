@@ -1509,6 +1509,11 @@ The learning arms also get freeze (solo) and the comparison against E of the sam
 - Arms, measures, pass and kill are unchanged. The runs restart from random founders (runs8/w4l_{L,LV}_s{1,2,3}).
   The E runs are unaffected and had not started.
 
+**W4h clarification (2026-11-29 23:47 UTC, before any result):**
+- A seed passes on the no-feed ablation measured in fresh homestead arenas, as earlier protocols list first.
+- The run's own final world is reported alongside, not counted.
+- The verdict script is tools/w/w4h_verdict.sh.
+
 ## 7. Implementation (planned files)
 
 - `src/w/world.{hpp,cpp}`: grid, resources, machines, agents, deterministic tick (counter RNG), copyable for forks.
