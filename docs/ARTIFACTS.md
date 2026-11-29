@@ -759,7 +759,7 @@ law is larger than a life.
 
 **Viability:** reported, not an exclusion.
 
-### AR6 interim: the learner cannot learn keys of 3 (2026-11-29 12:45 UTC; docs/results/ar6/interim.txt; not a result)
+### AR6 interim: the learner cannot learn keys of 3 (2026-11-29 14:15 UTC; docs/results/ar6/interim.txt; not a result)
 
 - **Learners know no more than E at matching epochs** (tokens per opening):
   - L s1, epoch 1,000: 46.3 against E 45.0;

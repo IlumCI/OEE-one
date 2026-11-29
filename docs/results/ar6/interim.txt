@@ -1,4 +1,4 @@
-# AR6 interim (2026-11-29 ~12:45 UTC; not a result, the protocol scores epoch 2000). 8 arenas, self-play stats; tokens per opening by age (0-99, 100-199, ..., 400+)
+# AR6 interim (2026-11-29 ~14:15 UTC; not a result, the protocol scores epoch 2000). 8 arenas, self-play stats; tokens per opening by age (0-99, 100-199, ..., 400+)
 L_s1 e1000 freeze solo: -0.0829 t -3.86
 L_s1 e1000 vs E_s1 e1000 solo: -0.2417 t -4.42
 L_s1 e1000 tokens/opening 46.3 openings/kt 0.77 by age 0:49.9 100:47.5 200:41.8 300:45.8 400:35.0
