@@ -1,0 +1,5 @@
+# SL2 LT3 interim (2026-11-29 ~04:55 UTC; not a result, the protocol scores epoch 2000). 8 arenas.
+LT3_s1 e800 keephalf solo: -0.0033 t -0.14
+LT3_s1 e800 vs LT_s1 e800 solo (-tkeep_b 1): -0.1346 t -1.44
+LT3_s1 e800 tokens per opening: all 3.7, ages 0-99 3.88
+LT_s1 e800 tokens per opening: all 3.6, ages 0-99 3.79
