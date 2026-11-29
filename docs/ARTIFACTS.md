@@ -890,6 +890,8 @@ Tokens per opening at ages 300+, L against E at epoch 400 (the bar is a ratio of
   - Meta-learned three-factor rules use a reward baseline per condition (Maoutsa 2025, arXiv:2512.09366).
   - Shaping by a potential leaves the optimal policy unchanged (Ng, Harada and Russell 1999). So an evolved innate
     value cannot create a false goal.
+  - An evolved critic can train an actor within its lifetime (Leite, Candadai and Izquierdo 2020, ALIFE,
+    doi:10.1162/isal_a_00338). Evolution found many different critics that give similar training signals.
 - **Checks:**
   - With the flag off, it is byte-identical to v35: 6 epochs of the keys-of-2 L world give the same checkpoint and
     log.
