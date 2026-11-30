@@ -1,1 +1,2 @@
 # AR8 (a) fast learner (-life_xeta 3), keys of exactly 2, against E at epoch 400, self-play in the training world, 16 seeds x 2; pass: ratio of tokens per opening at ages 300+ <= 0.7 in both seeds
+w2b4_L_x3_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 8.8 / 12.7, ages 0-99 11.04 / 13.00, ages 300+ 6.75 / 12.04, ratio 300+ 0.56 PASS
