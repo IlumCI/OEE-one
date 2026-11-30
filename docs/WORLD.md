@@ -1537,6 +1537,39 @@ The learning arms also get freeze (solo) and the comparison against E of the sam
 - So far feeding does not matter in either learning arm, and it falls between epochs 250 and 500.
 - For comparison, W4g's evolution-only champion fed on 1.0% of actions at epoch 250.
 
+### W4h verdict: the fast learner does not make farming emerge (2026-11-30 09:34 UTC; docs/results/w4h/, verdict.txt; seeds 1–2, by amendment 2)
+
+| Run | No-feed, fresh (t) | No-feed, own world (t) | Feed champion / random | Freeze, solo (t) | Against E, head to head (t) | Against E, solo (t) |
+|---|---|---|---|---|---|---|
+| E s1 | 0.53 (+1.8) | 0.52 (+0.8) | 0.2% / 8.6% | – | – | – |
+| E s2 | 0.53 (+0.7) | 0.50 (0.0) | 0.8% / 15.7% | – | – | – |
+| L s1 | 0.54 (+0.9) | 0.45 (−0.9) | 0.2% / 8.9% | −0.02 (−0.9) | 0.99 (+149) | −0.14 (−5.2) |
+| L s2 | 0.56 (+1.4) | 0.47 (−1.0) | 0.5% / 15.6% | −0.02 (−1.6) | 0.81 (+5.0) | −0.04 (−1.8) |
+| LV s1 | 0.44 (−1.5) | 0.45 (−1.2) | 0.8% / 8.9% | +0.005 (+0.4) | 0.92 (+21) | −0.14 (−4.4) |
+| LV s2 | 0.49 (−0.2) | 0.52 (+0.9) | 0.6% / 15.3% | +0.06 (+0.6) | 0.24 (−4.4) | −0.40 (−3.6) |
+
+- **Not passed.** In no run does the no-feed ablation cost fitness, and feeding stays far below random.
+  - Neither learning arm can reach 2 of 3 seeds, so seed 3 is not run (amendment 2).
+  - The kill condition is met in all four scored learning runs. It is not formally declared, because it needs
+    every seed.
+- **The learner is not used.** Freezing it costs nothing in any learning run (|t| < 1.6). LV's TD does not matter
+  either: notd gives −1.2 and +1.7.
+- **Learning lineages win head to head by fighting, and lose alone.**
+  - They beat E of the same seed head to head in 3 of 4 runs (0.81–0.99), but do worse alone in all 4 (−0.04 to
+    −0.40).
+  - Their champions attack on 3.9–4.3% of actions, against 0.1–0.2% for E. This is AR5's finding again: when
+    separately evolved populations meet, fights decide.
+- **The code is used differently by seed.** Blanking the cue and code helps E seed 1 (0.68, t +5.6) and hurts E
+  seed 2 (0.31, t −3.2).
+- **Reading:** a fast learner on a categorical code does not turn a 3–4 times return on feeding into farming. In
+  this world, the learner and the code do not reach the delayed, shared payoff.
+- **What the literature names next:** arXiv:2605.22256 (agriculture among RL agents) needs three things for
+  farming to emerge:
+  - a strong valuation of delayed reward (a discount of 0.999 per step);
+  - poor foraging, which here would mean scarcer wild food;
+  - copying of successful policies to newcomers, a form of social learning.
+- Those changes, and the open world without homesteads, are left for the owner.
+
 ## 7. Implementation (planned files)
 
 - `src/w/world.{hpp,cpp}`: grid, resources, machines, agents, deterministic tick (counter RNG), copyable for forks.
