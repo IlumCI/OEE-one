@@ -1018,3 +1018,21 @@ Tokens per opening at ages 300+, against E at epoch 400 (both lineages evolved f
 - **Bar:** the same, a ratio of 0.7 or less at ages 300+, reported per seed.
 - **The result is confirmed** if both new seeds pass.
 
+### AR8 (b) interim: teaching carries the law to newborns (2026-11-30 12:05 UTC; docs/results/ar8/interim_e1000.txt; seed 1, epoch 1,000; not a result)
+
+Tokens per opening, against AR6's E run of seed 1 at the same epoch (self-play, 16 seeds × 2):
+
+| Run | All ages | Ages 0–99 | Ages 300+ |
+|---|---|---|---|
+| E | 46.6 | 44.8 | 47.2 |
+| L at 2^-3 | 47.2 | 50.2 | 41.6 |
+| LT at 2^-3 | 23.1 | 26.3 | 18.7 |
+| LT with teaching switched off at test time | 38.6 | 43.8 | 30.3 |
+
+- **Learning and teaching halve the tokens per opening against both E and L.** Teaching gives newborns most of
+  their parents' knowledge: 26 tokens against 44 untaught.
+- **This has not happened before.** In AR5, SL2 and the slow-learner AR6 runs, teaching added little beyond
+  learning.
+- **The verdict is still decided at epoch 2,000 on 3 seeds,** by the AR6 criteria carried over: noteach alone,
+  LT against L alone, and LT newborns against L newborns.
+

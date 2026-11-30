@@ -1,0 +1,4 @@
+# AR8 (b) interim (not a result), 2026-11-30: seed 1 at epoch 1000 against the AR6 E run of seed 1 at epoch 1000, tools/w/ar6_lscreen.sh (self-play, 16 seeds x 2); the noteach line is the LT champion with teaching switched off at test time
+w2b5_L_s1 vs w2b0_E_s1 e1000: tokens/opening all 47.2 / 46.6, ages 0-99 50.15 / 44.81, ages 300+ 41.61 / 47.21, ratio 300+ 0.88 fail
+w2b5_LT_s1 vs w2b0_E_s1 e1000: tokens/opening all 23.1 / 46.6, ages 0-99 26.34 / 44.81, ages 300+ 18.65 / 47.21, ratio 300+ 0.40 PASS
+w2b5_LT_s1 (-ablate noteach) vs w2b0_E_s1 e1000: tokens/opening all 38.6 / 46.6, ages 0-99 43.77 / 44.81, ages 300+ 30.27 / 47.21, ratio 300+ 0.64 PASS
