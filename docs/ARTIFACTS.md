@@ -1261,3 +1261,31 @@ under the second era's laws, by 1,000-tick bin:
     in speech.
   - Higher than with sampling: some states have the wrong argmax, so knowledge is incomplete and sampling partly
     rescues it.
+
+**AR8c-x 5 and 6, seed 1** (docs/results/ar8c/fidelity_s1.txt, greedy_s1.txt; diagnosis). Newborn tokens per opening
+in whole-era games, by the fidelity of teaching set at test time:
+
+| Newborn keeps | LT3: ticks 1,250–2,499 | LT3: last 2,500 ticks | LT3, ages 400+: last 2,500 | L with teaching switched on: last 2,500 |
+|---|---|---|---|---|
+| 1/2 | 18.5 | 18.3 | 17.5 | 41.3 |
+| 3/4 | 11.5 | 8.7 | 9.8 | 21.3 |
+| 7/8 (as evolved) | 9.6 | 6.2 | 7.0 | 14.8 |
+| 15/16 | 9.0 | 5.4 | 6.5 | 11.1 |
+| 63/64 | 9.1 | 5.0 | 5.6 | 10.3 |
+| nearly all | 8.8 | 5.1 | 5.9 | 11.2 |
+
+- **Accumulation is graded by fidelity.**
+  - The plateau falls steadily from 1/2 to 63/64 and levels at about 5.
+  - Higher fidelity also keeps the curve falling for longer within the era.
+- **The genome matters at every fidelity.** The L genome, never evolved with teaching, follows the same curve at
+  about twice the tokens.
+- **Speaking noise accounts for part of the plateau.**
+  - With greedy speech from tick 5,000, LT3's newborns at 7/8 fall from 6.2 to 4.6 tokens per opening in the last
+    2,500 ticks, and its oldest agents from about 7.0 to 6.4.
+  - Lineages know more than their sampled speech shows.
+- **Decomposition of the plateau at the evolved setting** (6.2 against the oracle's 3.0):
+  - about 1 token is lost in the channel (6.2 at 7/8, 5.0 at near-perfect copying);
+  - about 1.6 tokens is speaking noise;
+  - the rest is still unexplained, either incomplete knowledge or contention at artifacts.
+- **What the world runs out of:** not the law, but the fidelity of the channel and the precision of speech. Both are
+  parameters of the agent, not of the world.
