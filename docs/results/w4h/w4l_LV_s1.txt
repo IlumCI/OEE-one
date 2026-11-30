@@ -5,3 +5,24 @@ wipe	0.5005	0.0347	0.01	0.5258	0.0474	0.55
 deaf	0.3192	0.0346	-5.22	0.2827	0.0489	-4.44
 == generality (e vs e-500)
 e	e_prev	solo_log_ratio	t	median	surviveA	surviveB	lshareA	lt	swap_recovery	swap_t
+1000	500	0.5269	4.23	0.1635	49/64	44/64	0.8962	21.94	0.2647	1.18
+== era (post-founder share, e vs e-250)
+250:1.00 500:0.73 750:0.94 1000:0.91 
+== census (epoch machines walls tapes classes)
+1000 21 48 10 4
+== machines by owner in the latest checkpoint (mcal -ck)
+cannot load world
+nofeed	world fresh	0.4405	0.0387	-1.54	9/16
+nofeed	world own	0.4544	0.0376	-1.21	9/16
+nocue	world fresh	0.8257	0.0562	5.79	15/16
+nocue	world own	0.6875	0.0774	2.42	11/16
+== land and irrigation in the final world
+run	epochs	boom_time	mean_pop	booms	largest_share_in_booms	peak	largest_share_all
+runs8/w4l_LV_s1	801	0.000	57.2	0	-	116	0.58
+runs8/w4l_LV_s1	801	0.000	57.2	0	-	116	0.58
+freeze_solo	1000	0.0049	0.0123	0.40	8/16
+vs_E	runs8/w4l_E_s1	0.9154	0.0195	21.28	16/16
+vs_E_solo	runs8/w4l_E_s1	-0.1434	0.0327	-4.39	2/16
+notd_solo	1000	-0.0340	0.0294	-1.16	5/16
+nofeed_solo	1000	0.0072	0.0125	0.58	9/16
+w4l_LV_s1:1000:0
