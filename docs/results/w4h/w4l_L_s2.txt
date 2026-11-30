@@ -13,3 +13,4 @@ e	e_prev	solo_log_ratio	t	median	surviveA	surviveB	lshareA	lt	swap_recovery	swap
 == machines by owner in the latest checkpoint (mcal -ck)
 cannot load world
 nofeed	world fresh	0.5590	0.0422	1.40	7/16
+nofeed	world own	0.4688	0.0313	-1.00	3/16
