@@ -2,3 +2,22 @@
 champion agent_ticks 3893463 noop 0.004 fwd 0.309 left 0.183 right 0.007 eat 0.354 repro 0.091 attack 0.033 write 0.010 make 0.002 feed 0.008 kills/kt 0.19 births/kt 4.39 starved/kt 3.02 aged/kt 0.95 killed/kt 0.03 symbol 0.238 joint_harvests/kt 0.00 fed 75275 food 7473352 irr_own 21520 irr_other 0 irr_wild 50302 home 0.004
 random agent_ticks 35470 noop 0.132 fwd 0.070 left 0.140 right 0.053 eat 0.092 repro 0.082 attack 0.056 write 0.137 make 0.082 feed 0.157 kills/kt 0.51 births/kt 15.53 starved/kt 12.04 aged/kt 0.00 killed/kt 17.93 symbol 0.722 joint_harvests/kt 0.00 fed 18974 food 54405 irr_own 88 irr_other 0 irr_wild 160 home 0.003
 wipe	0.3179	0.0426	-4.28	0.2585	0.0598	-4.04
+deaf	0.4732	0.0180	-1.49	0.4683	0.0247	-1.28
+== generality (e vs e-500)
+e	e_prev	solo_log_ratio	t	median	surviveA	surviveB	lshareA	lt	swap_recovery	swap_t
+1000	500	0.7418	2.15	0.2446	41/64	35/64	0.8672	15.33	0.7330	1.43
+== era (post-founder share, e vs e-250)
+250:1.00 500:0.97 750:0.92 1000:0.92 
+== census (epoch machines walls tapes classes)
+1000 45 40 20 5
+== machines by owner in the latest checkpoint (mcal -ck)
+cannot load world
+nofeed	world fresh	0.5312	0.0435	0.72	5/16
+nofeed	world own	0.4996	0.0644	-0.01	4/16
+nocue	world fresh	0.3118	0.0598	-3.15	1/16
+nocue	world own	0.2511	0.0644	-3.87	1/16
+== land and irrigation in the final world
+run	epochs	boom_time	mean_pop	booms	largest_share_in_booms	peak	largest_share_all
+runs8/w4l_E_s2	801	0.000	66.7	0	-	115	0.49
+runs8/w4l_E_s2	801	0.000	66.7	0	-	115	0.49
+w4l_E_s2:1000:0
