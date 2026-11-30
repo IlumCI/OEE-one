@@ -1204,3 +1204,13 @@ over 16 arenas × 2 games, training world, epoch 2,000:
   - **Passes** in at least 2 of 3 seeds: evolution with teaching built genomes that accumulate.
   - Otherwise, the accumulation is credited to the channel and the learner, not to evolution with teaching.
 - **Also reported:** the L+teach newborn slope log(late/early), and its D and Q against L with nobody teaching.
+
+**AR8c-x 3 amendment (17:35 UTC, after seed 1's change curves, before any from-scratch comparison).**
+- **The confound.** In the 16 arenas, the second era's laws are easier for innate policies. Every condition improves
+  after the change, including E, which does not learn (45 to about 30 tokens per opening). E started under the
+  second era's laws (`-art_e0 1`) scores 29–34 from the first tick, so this is the laws, not the world state.
+- **The fix.** The rebuild after the change (ticks 10,000–15,000) is compared with a from-scratch start under the
+  same second-era laws: fresh founders, `-art_e0 1`, 5,000 ticks, 1,000-tick bins. This is done for LT3 and LT,
+  intact and nobody teaches, seeds 1–3.
+- **The question is unchanged**, and so is the stated expectation: LT3 rebuilds more slowly after the change than
+  from scratch.
