@@ -1336,3 +1336,12 @@ E's (13.45 against 11.34) and learn past them. Seed 4 started at 18:33 UTC.
   - If the plateau falls and D and Q strengthen with epoch, evolution with teaching progressively built genomes that
     accumulate.
   - Epoch 0 is the random founder, the floor.
+
+**AR8c-x 8 follow-up (protocol fixed 18:47 UTC, after seeing seed 1's epoch-0 result, before these runs; descriptive).**
+- **What prompted it.** Seed 1's epoch-0 genome is the random founder, never evolved. Given the fast learner and
+  teaching at 7/8, it accumulates at least as well as the evolved champion.
+- **Do random genomes in general do this?** Tested on the epoch-0 genomes of runs evolved with and without teaching:
+  L seed 1 and LT seed 1 (teaching at 7/8 switched on at test time), and LT3 seeds 2–3 when they exist.
+  - Same AR8c measure, intact against nobody teaches, plus a whole-era game.
+  - Population size and births per thousand agent-ticks are reported with each, because a fast-breeding lineage gets
+    more generations per tick.
