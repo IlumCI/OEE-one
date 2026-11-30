@@ -1036,3 +1036,19 @@ Tokens per opening, against AR6's E run of seed 1 at the same epoch (self-play, 
 - **The verdict is still decided at epoch 2,000 on 3 seeds,** by the AR6 criteria carried over: noteach alone,
   LT against L alone, and LT newborns against L newborns.
 
+**AR8 (b) interim, continued (2026-11-30 13:15 UTC; same file; not a result).** At epoch 1,000:
+
+| Run | All ages | Ages 0–99 | Ages 300+ |
+|---|---|---|---|
+| E, seed 1 | 46.6 | 44.8 | 47.2 |
+| LT3 at 2^-3, seed 1 (teaching keeps 7/8) | 10.9 | 12.9 | 8.7 |
+| LT3 with teaching switched off | 27.0 | 34.3 | 17.1 |
+| L at 2^-3, seed 2 (E seed 2: 39.0 / 37.1 / 39.8) | 30.7 | 38.0 | 23.3 |
+
+- **In seed 1, knowledge rises with the fidelity of teaching.** Tokens per opening fall from 47 (L), to 23 (LT, keeps
+  1/2), to 11 (LT3, keeps 7/8).
+- **LT3's older agents (8.7) come close to a perfect individual memory.** AR6 calibration put that at 5.8; lineage
+  memory is 3.1 and guessing about 40.
+- **Taught newborns start with most of the law:** 12.9 tokens per opening, against 34.3 with teaching off.
+- **In seed 2, L alone beats E at ages 300+** (0.59). In seed 1 it scored 0.88.
+

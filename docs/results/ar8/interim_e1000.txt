@@ -2,3 +2,6 @@
 w2b5_L_s1 vs w2b0_E_s1 e1000: tokens/opening all 47.2 / 46.6, ages 0-99 50.15 / 44.81, ages 300+ 41.61 / 47.21, ratio 300+ 0.88 fail
 w2b5_LT_s1 vs w2b0_E_s1 e1000: tokens/opening all 23.1 / 46.6, ages 0-99 26.34 / 44.81, ages 300+ 18.65 / 47.21, ratio 300+ 0.40 PASS
 w2b5_LT_s1 (-ablate noteach) vs w2b0_E_s1 e1000: tokens/opening all 38.6 / 46.6, ages 0-99 43.77 / 44.81, ages 300+ 30.27 / 47.21, ratio 300+ 0.64 PASS
+w2b5_LT3_s1 vs w2b0_E_s1 e1000: tokens/opening all 10.9 / 46.6, ages 0-99 12.86 / 44.81, ages 300+ 8.69 / 47.21, ratio 300+ 0.18 PASS
+w2b5_LT3_s1 (-ablate noteach) vs w2b0_E_s1 e1000: tokens/opening all 27.0 / 46.6, ages 0-99 34.30 / 44.81, ages 300+ 17.07 / 47.21, ratio 300+ 0.36 PASS
+w2b5_L_s2 vs w2b0_E_s2 e1000: tokens/opening all 30.7 / 39.0, ages 0-99 38.03 / 37.14, ages 300+ 23.31 / 39.83, ratio 300+ 0.59 PASS
