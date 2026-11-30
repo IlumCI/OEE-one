@@ -1214,3 +1214,21 @@ over 16 arenas × 2 games, training world, epoch 2,000:
   intact and nobody teaches, seeds 1–3.
 - **The question is unchanged**, and so is the stated expectation: LT3 rebuilds more slowly after the change than
   from scratch.
+
+**AR8c-x 3, seed 1** (docs/results/ar8c/s1_change.txt, s1_change_fresh.txt; descriptive). Newborn tokens per opening
+under the second era's laws, by 1,000-tick bin:
+
+| Ticks under the new law | 0–999 | 1,000–1,999 | 2,000–2,999 | 3,000–3,999 | 4,000–4,999 |
+|---|---|---|---|---|---|
+| LT3, rebuilding after the change | 21.5 | 11.0 | 8.5 | 7.8 | 7.1 |
+| LT3, from scratch | 17.2 | 9.8 | 7.8 | 7.2 | 6.8 |
+| LT3, nobody teaches, after the change | 33.0 | 30.6 | 29.4 | 31.7 | 30.1 |
+| LT3, nobody teaches, from scratch | 34.6 | 32.1 | 30.8 | 31.3 | 30.7 |
+| LT, rebuilding after the change | 25.0 | 21.5 | 22.9 | 21.8 | 24.5 |
+| LT, from scratch | 23.6 | 21.3 | 20.5 | 20.7 | 24.4 |
+
+- **Inherited knowledge of the old law slows the rebuild.** LT3 newborns need about 25% more tokens in the first
+  1,000 ticks after the change than when starting from scratch (21.5 against 17.2). The gap closes within about
+  4,000 ticks.
+- **The cost lies in the inheritance.** Without teaching, the curves after the change and from scratch are the same.
+- **The stated expectation holds in seed 1,** modestly. Seeds 2–3 are scored automatically.
