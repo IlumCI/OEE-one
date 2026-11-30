@@ -1303,3 +1303,21 @@ in whole-era games, by the fidelity of teaching set at test time:
 - **Reported:** newborn tokens per opening per 625-tick bin (docs/results/ar8c/slow_s*.txt).
 - **Expectation:** at 2^-7 the intact curve still falls across the era, more slowly than at 2^-3. Without teaching it
   stays flat. These rates are off the evolved distribution, so a flat curve proves little.
+
+**AR8c-x 7, seed 1** (docs/results/ar8c/slow_s1.txt; descriptive). Newborn tokens per opening for LT3 seed 1 over
+one era, with the raw-input rate changed at test time:
+
+| Tick | 0 | 1,250 | 2,500 | 3,750 | 5,000 | 6,250 | 7,500 | 9,375 |
+|---|---|---|---|---|---|---|---|---|
+| 2^-3 (as evolved), intact | 28.2 | 10.6 | 7.6 | 6.9 | 6.4 | 6.5 | 6.1 | 6.2 |
+| 2^-5, intact | 41.7 | 17.6 | 15.0 | 12.9 | 11.2 | 10.6 | 10.8 | 10.1 |
+| 2^-7, intact | 51.3 | 34.3 | 30.5 | 28.4 | 31.3 | 31.4 | 26.6 | 27.5 |
+| 2^-7, nobody teaches | 48.6 | 43.0 | 38.9 | 44.0 | 48.0 | 45.5 | 44.6 | 46.2 |
+
+- **Teaching makes up part of a slow learner's deficit.**
+  - At AR6's rate (2^-7), an untaught agent's own learning leaves no visible trace: about 45 tokens per opening all
+    era.
+  - With teaching at 7/8, the same learner's lineage roughly halves that over the era, to about 25.
+  - Small gains per life add up across generations.
+- **The fast learner still matters.** The plateau rises from about 6 (2^-3) to about 10 (2^-5) and about 25 (2^-7).
+  Teaching carries knowledge forward, and learning must still create it.
