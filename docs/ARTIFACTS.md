@@ -1189,3 +1189,18 @@ over 16 arenas × 2 games, training world, epoch 2,000:
   - faster, because lineages have learned to learn.
 - No criterion. One stated expectation: high fidelity makes inherited knowledge sticky, so LT3 rebuilds more slowly
   after the change than at the start of the game.
+
+### AR8c-x 4: is the accumulation evolved, or a property of the channel? (protocol fixed 2026-11-30 17:25 UTC, before running)
+
+- **Question.** Teaching is a built-in channel: a newborn keeps 7/8 of its parent's learned synapses. Does any
+  learner accumulate through it, or did evolution with teaching make genomes that do?
+- **Test.** The L champions, evolved with the same fast learner but without teaching, get teaching at 7/8 switched
+  on at test time on both sides (`X="-life_teach 1 -life_tkeep 3"`).
+  - Same measure, arenas and windows as AR8c, epoch 2,000, seeds 1–3.
+  - They are compared with the LT3 champion of the same seed, intact.
+- **Criterion (evolved for culture).** Late newborn tokens per opening of LT3 are below those of L with teaching
+  switched on: G = log(LT3 / L+teach) < 0, with a 95% bootstrap interval over arenas below 0 (independent arenas
+  per run; tools/w/ar8c_g.py).
+  - **Passes** in at least 2 of 3 seeds: evolution with teaching built genomes that accumulate.
+  - Otherwise, the accumulation is credited to the channel and the learner, not to evolution with teaching.
+- **Also reported:** the L+teach newborn slope log(late/early), and its D and Q against L with nobody teaching.
