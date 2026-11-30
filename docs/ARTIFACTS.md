@@ -1280,7 +1280,8 @@ in whole-era games, by the fidelity of teaching set at test time:
   - The plateau falls steadily from 1/2 to 63/64 and levels at about 5.
   - Higher fidelity also keeps the curve falling for longer within the era.
 - **The genome matters at every fidelity.** The L genome, never evolved with teaching, follows the same curve at
-  about twice the tokens.
+  about twice the tokens. (Corrected in AR8c-x 8: random founders accumulate as well as LT3, so the L genome lost
+  compatibility with the channel; LT3 did not gain it.)
 - **Speaking noise accounts for part of the plateau.**
   - With greedy speech from tick 5,000, LT3's newborns at 7/8 fall from 6.2 to 4.6 tokens per opening in the last
     2,500 ticks, and its oldest agents from about 7.0 to 6.4.
