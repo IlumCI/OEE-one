@@ -160,7 +160,8 @@ struct World{
   std::vector<long> aage;
   // AR8c analysis (track, not saved; off when art_ph is 0): per lineage 16 bins of tick within the era (art_ph ticks each,
   // the last bin open-ended) x speaker age 0-99, 100-399, 400+ x (tokens, openings): does a newborn born late in an era
-  // know more than one born early (knowledge carried across generations)
+  // know more than one born early (knowledge carried across generations). art_ph < 0: bins of -art_ph ticks of game time
+  // (across eras: what happens when the law changes)
   std::vector<long> aph;int art_ph=0;
   // AR1 per cell (with p.art; saved): artifact glyph (-1 none), lock progress, rest ticks left; astat (analysis, track):
   // per lineage tokens spoken to artifacts, openings, resets, energy gained

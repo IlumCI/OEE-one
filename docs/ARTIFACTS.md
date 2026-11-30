@@ -1175,3 +1175,17 @@ over 16 arenas × 2 games, training world, epoch 2,000:
 - **At 1/2 fidelity it takes one step and stops,** levelling at about 30. Without teaching, nothing builds.
 - **This is the pattern cultural-evolution theory predicts.** Lewis and Laland (2012) found transmission fidelity to
   be the key to the build-up of cumulative culture.
+
+### AR8c-x 3: a change of law (protocol fixed 2026-11-30 17:24 UTC, before running; descriptive)
+
+- **Games:** 15,000 ticks. The law is redrawn at tick 10,000, as in training, so each game holds one full era and
+  half of the next.
+- **Bins:** 1,000 ticks of game time (`-art_ph -1000`, runs8/oee_w_v40; the existing modes print the same as v39).
+- **Runs:** LT3 and LT, intact and nobody teaches, plus L and E intact; seeds 1–3 at epoch 2,000, 16 arenas × 2 games.
+- **Reported:** newborn and age-400+ tokens per opening per bin (tools/w/ar8c_curve.py).
+- **Question:** after the change, does taught knowledge rebuild about as fast as it first built from nothing (ticks
+  0–5,000 against 10,000–15,000)? Two alternatives:
+  - slower, because inherited knowledge of the old law misleads newborns (conservatism);
+  - faster, because lineages have learned to learn.
+- No criterion. One stated expectation: high fidelity makes inherited knowledge sticky, so LT3 rebuilds more slowly
+  after the change than at the start of the game.

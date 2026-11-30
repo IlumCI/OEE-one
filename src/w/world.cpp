@@ -235,8 +235,8 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
       int key[3],k=1;art_key(aglyph[fc],era,key,k);const std::size_t ls=(std::size_t)a.lineage*4;if(track)++astat[ls];
       std::size_t lb=0;if(track){if(aage.size()!=(std::size_t)p.K*18)aage.assign((std::size_t)p.K*18,0);const long born=(long)t-a.age;
         const int bin=p.art_era>0&&born<er*(long)p.art_era?5:std::min(4,a.age/100);lb=(std::size_t)a.lineage*18+3*bin;++aage[lb];}
-      std::size_t lp=0;const bool ph=track&&art_ph>0;if(ph){if(aph.size()!=(std::size_t)p.K*96)aph.assign((std::size_t)p.K*96,0);const long te=p.art_era>0?(long)t-er*(long)p.art_era:(long)t;
-        lp=(std::size_t)a.lineage*96+6*std::min(15L,te/art_ph)+2*(a.age<100?0:a.age<400?1:2);++aph[lp];}
+      std::size_t lp=0;const bool ph=track&&art_ph!=0;if(ph){if(aph.size()!=(std::size_t)p.K*96)aph.assign((std::size_t)p.K*96,0);const long te=art_ph>0&&p.art_era>0?(long)t-er*(long)p.art_era:(long)t;
+        lp=(std::size_t)a.lineage*96+6*std::min(15L,te/std::abs(art_ph))+2*(a.age<100?0:a.age<400?1:2);++aph[lp];}
       if(a.sig==key[aprog[fc]]){if(++aprog[fc]>=k){a.energy=std::min(p.ecap,a.energy+p.art_pay);aprog[fc]=0;arest[fc]=(std::int16_t)p.art_rest;if(track){++astat[ls+1];astat[ls+3]+=p.art_pay;++aage[lb+1];}if(ph)++aph[lp+1];}}
       else{aprog[fc]=0;arest[fc]=(std::int16_t)p.art_lock;if(track){++astat[ls+2];++aage[lb+2];}}}
     for(auto& r:arest)if(r>0)--r;}
