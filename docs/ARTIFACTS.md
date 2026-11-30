@@ -1459,3 +1459,17 @@ Tokens per opening at ages 300+, the fast learner (L at 2^-3) against evolution 
 - **LT fails** (seeds 1–2), so the kill is not met.
 - **Read with AR8c-x 8:** the accumulation comes from the learner and the channel at 7/8 fidelity. Random founders show
   it too. Evolution with teaching kept it; evolution without teaching eroded it.
+
+**AR8c-x 3–7, seed 2** (2026-11-30 22:52 UTC; docs/results/ar8c/fidelity_s2.txt, greedy_s2.txt, slow_s2.txt,
+w2b5_LT3_s2_change.txt, s2_x4.txt; summary: tools/w/ar8c_summary.py). Every seed-1 pattern repeats:
+
+| Seed 2 | Result | Seed 1 |
+|---|---|---|
+| Fidelity sweep, plateau (keep 1/2, 3/4, 7/8, 15/16, 63/64, all) | 24.9, 12.2, 8.0, 6.7, 5.8, 5.8 | 18.3, 8.7, 6.2, 5.4, 5.0, 5.1 |
+| Greedy speech at 7/8 / at 63/64 | 6.2 / 5.7 (sampled: 8.0) | 4.7 / 4.5 (sampled: 6.2) |
+| Slow learner 2^-7, first bin → plateau: taught / nobody teaches | 37.0 → 24.7 / 47.2 → 43.5 | 51.3 → 25.9 / 48.6 → 46.3 |
+| Change of law, first 1,000 ticks: after the change / from scratch | 21.3 / 17.8 | 21.5 / 17.2 |
+| G (LT3 against L with teaching switched on) | −0.25 [−0.40, −0.12], pass | −0.83 [−1.23, −0.53], pass |
+
+- **G passes in 2 of 2 seeds, but its pre-registered reading stays corrected** (AR8c-x 8): it measures erosion by
+  evolution without teaching, not construction by evolution with it.
