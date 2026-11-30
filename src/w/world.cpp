@@ -151,7 +151,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
   for(int s:order){const int k=s/p.S;const std::int8_t* l=logits[k]+(std::size_t)(s%p.S)*nv_;
     act[s]=p.stoch?act_sample(l,mix(mix(p.seed^0xac7ULL)+((std::uint64_t)t<<24)+ag[s].id),p.nact):act_of(l,p.nact);  // same draws in mirrored forks
     if((sharp>>k)&1u)act[s]=act_sample8(l,mix(mix(p.seed^0xac7ULL)+((std::uint64_t)t<<24)+ag[s].id),p.nact);else if((greedy>>k)&1u)act[s]=act_of(l,p.nact);  // analysis
-    if(p.signals)ag[s].sig=act_sample(l+so,mix(mix(p.seed^0x5197ULL)+((std::uint64_t)t<<24)+ag[s].id),4);  // heard next tick
+    if(p.signals)ag[s].sig=(((greedysig>>k)&1u)&&(long)t>=greedy_from)?act_of(l+so,4):act_sample(l+so,mix(mix(p.seed^0x5197ULL)+((std::uint64_t)t<<24)+ag[s].id),4);  // heard next tick (AR8c-x 6: argmax)
     if(p.matter)code[s]=p.stoch?act_sample(l+16,mix(mix(p.seed^0xc0deULL)+((std::uint64_t)t<<24)+ag[s].id),16):act_of(l+16,16);
     if(((gate_eat|gate_all)>>k)&1u){const bool all=(gate_all>>k)&1u;  // analysis: draw a futile choice again
       if((all||act[s]==4)&&futile(s,act[s])){const std::int64_t* E=ew();std::int64_t w[32],tot=0;

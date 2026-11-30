@@ -1249,3 +1249,15 @@ under the second era's laws, by 1,000-tick bin:
     noise, or contention at artifacts.
   - Fidelities other than 7/8 are off the evolved distribution, so a worse plateau below 7/8 is expected and
     proves little.
+
+### AR8c-x 6: is the plateau a plateau of knowledge or of speaking noise? (protocol fixed 2026-11-30 17:51 UTC, before running; diagnosis)
+
+- **Test.** Whole-era games for the LT3 champion of seed 1 (teaching at 7/8, as evolved). From tick 5,000 on, side A
+  speaks the token with the highest logit instead of sampling one (`-ablate greedysig -greedy_from 5000`,
+  runs8/oee_w_v41; existing modes print the same as v39). Seeds 2–3 follow when their runs finish.
+- **Reported:** newborn tokens per opening in the last 2,500 ticks, against sampled speech (AR8c-x 5's keep-7/8 run).
+- **Reading:**
+  - Well below about 6 (towards the oracle's 3): lineages know more than they say, and the plateau is sampling noise
+    in speech.
+  - Higher than with sampling: some states have the wrong argmax, so knowledge is incomplete and sampling partly
+    rescues it.

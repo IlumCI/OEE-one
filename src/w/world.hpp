@@ -138,6 +138,7 @@ struct World{
   // (gate_eat: an eat that would take nothing; gate_all: any action that would have no effect, see futile())
   std::uint32_t gate_eat=0,gate_all=0;
   std::uint32_t sharp=0,greedy=0;  // analysis (not saved): lineages that sample with P(a) ~ 2^(logit/8) / take the argmax
+  std::uint32_t greedysig=0;int greedy_from=0;  // AR8c-x 6 analysis (not saved): lineages that speak the argmax token from tick greedy_from on
   std::uint32_t nogive=0;          // analysis (not saved): lineages whose give action does nothing
   std::uint32_t artmute=0;         // analysis (not saved): lineages whose symbols artifacts ignore
   std::uint32_t artoracle=0;       // analysis (not saved): lineages that, facing a ready artifact, speak its next key token
