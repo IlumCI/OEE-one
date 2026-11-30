@@ -1321,3 +1321,7 @@ one era, with the raw-input rate changed at test time:
   - Small gains per life add up across generations.
 - **The fast learner still matters.** The plateau rises from about 6 (2^-3) to about 10 (2^-5) and about 25 (2^-7).
   Teaching carries knowledge forward, and learning must still create it.
+
+**AR8 (a) replication, seed 3 (2026-11-30 18:33 UTC; docs/results/ar8/screen.txt).** Ratio 0.68 at ages 300+
+(8.88 against E's 13.03): it passes, with less margin than seeds 1–2 (0.56, 0.57). Its newborns start worse than
+E's (13.45 against 11.34) and learn past them. Seed 4 started at 18:33 UTC.
