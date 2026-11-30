@@ -1134,3 +1134,44 @@ measure had been seen.
 - **Timing:** LT3 by about 11:00 UTC on 2026-12-01, L by about 15:00 UTC.
 - **Cut-off:** runs not finished by 2026-12-01 22:00 UTC are reported as incomplete, with the seeds that did finish.
   No earlier look counts as the verdict.
+
+### AR8c seed 1 (2026-11-30 17:25 UTC; docs/results/ar8c/s1.txt, s1_gen.txt, s1_e1000.txt, s1_era.txt; one seed of three, not a verdict)
+
+Newborn tokens per opening (ages 0–99), early (ticks 250–749) and late (ticks 1,250–1,999) in the game. Pooled
+over 16 arenas × 2 games, training world, epoch 2,000:
+
+| Run | Intact: early → late | Nobody teaches: early → late | (T) D [95%] | Late taught newborns / untaught ages 400+ | (R) Q [95%] |
+|---|---|---|---|---|---|
+| LT3 | 19.5 → 10.2 | 44.6 → 42.4 | −0.59 [−0.97, −0.23], pass | 10.2 / 25.2 | −0.90 [−1.19, −0.54], pass |
+| LT | 45.8 → 28.2 | 64.4 → 53.3 | −0.30 [−0.76, 0.06], fail | 28.2 / 48.2 | −0.54 [−0.83, −0.30], pass |
+| L (no teaching) | 50.7 → 61.1 | – | slope +0.19 [−0.09, 0.62] | – | – |
+| E | 42.2 → 45.1 | – | slope +0.07 [−0.20, 0.27] | – | – |
+
+- **LT3 seed 1 passes both criteria.**
+  - Taught newborns improve over the game; untaught newborns of the same genome do not.
+  - Late in the game, a taught newborn needs 2.5 times fewer tokens per opening than agents that learned alone for
+    400–499 ticks.
+- **In held-out generated arenas, LT3 passes both** (D −0.58 [−0.93, −0.32], Q −0.71 [−1.19, −0.21]). LT fails
+  both there.
+- **Epoch 1,000:** LT3 passes both. LT passes (T) and narrowly fails (R): Q −0.28 [−0.56, 0.03].
+- **Seed 2 controls without teaching:** L −0.14 [−0.33, 0.06], E −0.11 [−0.38, 0.13]. Both intervals cross 0.
+
+**A whole era, seed 1** (descriptive). Newborn tokens per opening across 10,000 ticks under one law, by 625-tick bin:
+
+| Tick | 0 | 625 | 1,250 | 1,875 | 2,500 | 3,750 | 5,000 | 6,250 | 7,500 | 9,375 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LT3 intact | 28.2 | 13.3 | 10.6 | 8.7 | 7.6 | 6.9 | 6.4 | 6.5 | 6.1 | 6.2 |
+| LT3, nobody teaches | 44.9 | 42.9 | 46.5 | 37.0 | 41.7 | 41.7 | 60.4 | 40.1 | 46.1 | 44.2 |
+| LT intact | 53.9 | 31.3 | 27.9 | 30.0 | 30.9 | 27.3 | 33.1 | 36.8 | 36.0 | 37.9 |
+| LT, nobody teaches | 62.8 | 63.0 | 50.0 | 50.7 | 63.4 | 55.6 | 65.1 | 60.9 | 71.0 | 62.0 |
+| L | 56.2 | 58.1 | 59.6 | 57.3 | 63.8 | 70.1 | 62.7 | 55.3 | 59.2 | 69.4 |
+| E | 44.7 | 45.7 | 42.1 | 47.2 | 46.3 | 47.6 | 48.0 | 55.6 | 45.2 | 56.0 |
+
+- **With teaching at 7/8 fidelity, knowledge keeps building for about 5,000 ticks** (about ten generations: lives
+  last at most 500 ticks).
+  - Newborns go from 28 to about 6 tokens per opening.
+  - That is close to the AR6 calibration's perfect individual memory over a whole life (5.8). Perfect lineage memory
+    is 3.1; guessing is about 39.
+- **At 1/2 fidelity it takes one step and stops,** levelling at about 30. Without teaching, nothing builds.
+- **This is the pattern cultural-evolution theory predicts.** Lewis and Laland (2012) found transmission fidelity to
+  be the key to the build-up of cumulative culture.
