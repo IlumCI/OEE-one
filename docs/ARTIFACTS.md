@@ -993,3 +993,28 @@ these flags.
 
 **Timing:** (a) takes about 2 hours. (b) takes 9 runs of about 7 hours each on the cores left after W4h's controls,
 for a verdict by about 2026-12-01 10:00 UTC.
+
+### AR8 (a) verdict: the fast learner passes (2026-11-30 09:54 UTC; docs/results/ar8/screen.txt)
+
+Tokens per opening at ages 300+, against E at epoch 400 (both lineages evolved from random founders):
+
+| Seed | L at 2^-3 / E (ratio) | Ages 0–99, L / E | The unchanged learner (2^-7), for reference |
+|---|---|---|---|
+| 1 | 6.75 / 12.04 (0.56) | 11.04 / 13.00 | 0.80 |
+| 2 | 7.04 / 12.36 (0.57) | 9.39 / 12.06 | 0.77 |
+
+- **Passed in both seeds.** This is the first learner screen in the project to pass.
+  - Evolved with the fast synapses, lineages' older agents need 43–44% fewer tokens per opening than evolution
+    alone.
+  - Their newborns already need 13–22% fewer.
+- **The test-time diagnosis predicted 0.56 and 0.57.** Evolution keeps the gain.
+- Rates 4 times faster had given 0.53 in one seed and 0.83 in the other.
+
+**Replication (protocol fixed 09:54 UTC, before the runs):**
+- Seeds 3 and 4 of the same screen:
+  - L: runs8/w2b4_L_x3_s{3,4};
+  - new E controls: runs8/w2b1_E_k2_s{3,4}, 400 epochs, the same flags as seeds 1–2.
+- They are queued after (b).
+- **Bar:** the same, a ratio of 0.7 or less at ages 300+, reported per seed.
+- **The result is confirmed** if both new seeds pass.
+
