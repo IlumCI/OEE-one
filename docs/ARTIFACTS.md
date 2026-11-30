@@ -1292,3 +1292,14 @@ in whole-era games, by the fidelity of teaching set at test time:
     wrong: knowledge in each agent is incomplete.
 - **What the world runs out of:** not the law, but the fidelity of the channel and the precision of speech. Both are
   parameters of the agent, not of the world.
+
+### AR8c-x 7: can teaching make up for slow learners? (protocol fixed 2026-11-30 17:57 UTC, before running; descriptive)
+
+- **Question.** AR6's slow learner (raw-input synapses at 2^-7) learned too little in a life to beat evolution
+  alone. With teaching at 7/8, knowledge is carried over about 20 generations. Can small gains per life add up to
+  knowledge across an era?
+- **Test.** The LT3 champions (seeds 1–3, epoch 2,000), evolved at 2^-3, are run at test time with the raw-input rate
+  set to 2^-5 and to 2^-7 (`-life_xeta 5` and `7`). Whole-era games, intact and with nobody teaching.
+- **Reported:** newborn tokens per opening per 625-tick bin (docs/results/ar8c/slow_s*.txt).
+- **Expectation:** at 2^-7 the intact curve still falls across the era, more slowly than at 2^-3. Without teaching it
+  stays flat. These rates are off the evolved distribution, so a flat curve proves little.
