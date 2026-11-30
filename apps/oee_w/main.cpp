@@ -26,6 +26,8 @@
 //                [-threads 4] [-ablate amnesia] (world flags must match training)
 //                [-climate_ticks 1000] [-stats 1]
 //          -stats 1: per-genome behaviour over all games (action fractions, kills, births and deaths per agent-tick).
+//          -art_ph W (with -stats 1 and -art): also art tokens/openings by tick within the era (16 bins of W ticks, the last
+//                open-ended) x speaker age 0-99, 100-399, 400+ (AR8c: knowledge carried across generations). Analysis only.
 //          -curve N: also print A's mean biomass share at every N ticks (over all games).
 //          Generality (W3; docs/WORLD.md §6): -gen 1 draws each arena's world settings at random (side 24-64, 3-10
 //          patches, season period 150-600 if seasons are on, machine costs x0.5-2); -arena_progs N seeds N random
@@ -218,7 +220,7 @@ constexpr std::int64_t kCkMagic=0x3130574b43454f4fLL;  // "OEECKW01"
 }  // namespace
 
 int main(int argc,char** argv){
-  int epochs=100,P=128,H=200,threads=4,layers=2,D=64,sig=4,archive_every=50,seeds=5,ticks=2000,Kmax=1,split_at=-1,hist_frac=0,hist_founders=8,ck_every=10,climate_every=5,climate_ticks=1000,stats=0,curve=0,skip=-1,split_age=0,null_es=0,hist_pair=0,gen=0,arena_progs=0,solo=0,swap_at=0,swap_win=500,cat_every=0;
+  int epochs=100,P=128,H=200,threads=4,layers=2,D=64,sig=4,archive_every=50,seeds=5,ticks=2000,Kmax=1,split_at=-1,hist_frac=0,hist_founders=8,ck_every=10,climate_every=5,climate_ticks=1000,stats=0,curve=0,skip=-1,split_age=0,null_es=0,hist_pair=0,gen=0,arena_progs=0,solo=0,swap_at=0,swap_win=500,cat_every=0,art_ph=0;
   double prog_cont=0.7,cat_keep=0.1,stress=0;
   double alpha_floor=0;std::uint64_t seed=1,seed0=1000;std::string logf,archive,ta,tb,ckf,ablate,arena_ck,probef,maskf,mask_mode="zero";int probe_games=2,obs_norm=0,ef=0,life_b=-1,rew_b=-1,teach_b=-1,tk_b=-1,tkeep_b=-1,td_b=-1;w::LifeCfg lcfg;w::WParams wp;int founders=16;
   for(int a=1;a<argc;a+=2){const char* s=argv[a];const char* v=a+1<argc?argv[a+1]:"";
@@ -254,7 +256,7 @@ int main(int argc,char** argv){
     else if(!std::strcmp(s,"-wall_decay"))wp.wall_decay=std::atoi(v);else if(!std::strcmp(s,"-m_cost"))wp.m_cost=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-m_give"))wp.m_give=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-graze"))wp.graze=std::atoi(v);else if(!std::strcmp(s,"-pass"))wp.pass=std::atoi(v);else if(!std::strcmp(s,"-irr"))wp.irr=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-irr_decay"))wp.irr_decay=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-claim"))wp.claim=std::atoi(v);else if(!std::strcmp(s,"-land"))wp.land=std::atoi(v);else if(!std::strcmp(s,"-farms"))wp.farms=std::max(0,std::min(9,std::atoi(v)));else if(!std::strcmp(s,"-farm_store"))wp.farm_store=std::max(0,std::min(1000,std::atoi(v)));else if(!std::strcmp(s,"-farm_every"))wp.farm_every=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-farm_free"))wp.farm_free=std::atoi(v);else if(!std::strcmp(s,"-irr_full"))wp.irr_full=std::atoi(v);else if(!std::strcmp(s,"-farm_reset"))wp.farm_reset=std::atoi(v);else if(!std::strcmp(s,"-home_cue"))wp.home_cue=std::atoi(v);else if(!std::strcmp(s,"-farm_code"))wp.farm_code=std::atoi(v);else if(!std::strcmp(s,"-kin_sig"))wp.kin_sig=std::atoi(v);else if(!std::strcmp(s,"-lamarck"))wp.lamarck=std::atoi(v);
     else if(!std::strcmp(s,"-cat_every"))cat_every=std::atoi(v);else if(!std::strcmp(s,"-cat_keep"))cat_keep=std::atof(v);else if(!std::strcmp(s,"-stress"))stress=std::atof(v);
     else if(!std::strcmp(s,"-nodes"))wp.nodes=std::atoi(v);else if(!std::strcmp(s,"-node_pay"))wp.node_pay=std::atoi(v);
-    else if(!std::strcmp(s,"-node_per"))wp.node_per=std::atoi(v);else if(!std::strcmp(s,"-node_ripe"))wp.node_ripe=std::atoi(v);else if(!std::strcmp(s,"-stats"))stats=std::atoi(v);else if(!std::strcmp(s,"-curve"))curve=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-skip"))skip=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-split_age"))split_age=std::atoi(v);else if(!std::strcmp(s,"-null_es"))null_es=std::atoi(v);else if(!std::strcmp(s,"-hist_pair"))hist_pair=std::atoi(v);
+    else if(!std::strcmp(s,"-node_per"))wp.node_per=std::atoi(v);else if(!std::strcmp(s,"-node_ripe"))wp.node_ripe=std::atoi(v);else if(!std::strcmp(s,"-stats"))stats=std::atoi(v);else if(!std::strcmp(s,"-art_ph"))art_ph=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-curve"))curve=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-skip"))skip=std::max(0,std::atoi(v));else if(!std::strcmp(s,"-split_age"))split_age=std::atoi(v);else if(!std::strcmp(s,"-null_es"))null_es=std::atoi(v);else if(!std::strcmp(s,"-hist_pair"))hist_pair=std::atoi(v);
     else if(!std::strcmp(s,"-gen"))gen=std::atoi(v);else if(!std::strcmp(s,"-arena_progs"))arena_progs=std::atoi(v);
     else if(!std::strcmp(s,"-prog_cont"))prog_cont=std::atof(v);else if(!std::strcmp(s,"-solo"))solo=std::atoi(v);
     else if(!std::strcmp(s,"-swap_at"))swap_at=std::atoi(v);else if(!std::strcmp(s,"-swap_win"))swap_win=std::max(1,std::atoi(v));else if(!std::strcmp(s,"-ck_every"))ck_every=std::max(1,std::atoi(v));
@@ -331,7 +333,7 @@ int main(int argc,char** argv){
       if(!solo)s1=std::make_unique<evo::Stepper>(sw?A:B,nullptr,rows,q.S,q.S);
       std::vector<w::World> one{W};std::vector<evo::Stepper*> st{&s0};if(!solo)st.push_back(s1.get());st.resize(q.K,nullptr);std::vector<std::vector<long>> ig(q.K,std::vector<long>(1,0));
       const int sa=solo?0:sw;  // A's lineage slot (solo: the only slot, A in even games)
-      std::vector<char> amn(q.K,0);if(!solo||sw==0){amn[sa]=ablate=="amnesia"?1:ablate=="shuffle"?2:0;if(ablate=="deaf")one[0].deaf=1u<<sa;if(ablate=="deafkin")one[0].deaf_kin=1u<<sa;if(ablate=="deafother")one[0].deaf_other=1u<<sa;if(ablate=="nofeed")one[0].nofeed=1u<<sa;if(ablate=="nocue")one[0].nocue=1u<<sa;if(ablate=="gate_eat")one[0].gate_eat=1u<<sa;if(ablate=="gate_all")one[0].gate_all=1u<<sa;if(ablate=="sharp")one[0].sharp=1u<<sa;if(ablate=="greedy")one[0].greedy=1u<<sa;if(ablate=="nogive")one[0].nogive=1u<<sa;if(ablate=="artmute")one[0].artmute=1u<<sa;if(ablate=="artoracle")one[0].artoracle=1u<<sa;if(ablate=="artguess")one[0].artguess=1u<<sa;if(ablate=="artmemo")one[0].artmemo=1u<<sa;if(ablate=="artmemol")one[0].artmemol=1u<<sa;if(ablate=="kindoracle")one[0].kindoracle=1u<<sa;if(ablate=="kindmemo")one[0].kindmemo=1u<<sa;if(ablate=="kindmemol")one[0].kindmemol=1u<<sa;}one[0].track=stats>0;
+      std::vector<char> amn(q.K,0);if(!solo||sw==0){amn[sa]=ablate=="amnesia"?1:ablate=="shuffle"?2:0;if(ablate=="deaf")one[0].deaf=1u<<sa;if(ablate=="deafkin")one[0].deaf_kin=1u<<sa;if(ablate=="deafother")one[0].deaf_other=1u<<sa;if(ablate=="nofeed")one[0].nofeed=1u<<sa;if(ablate=="nocue")one[0].nocue=1u<<sa;if(ablate=="gate_eat")one[0].gate_eat=1u<<sa;if(ablate=="gate_all")one[0].gate_all=1u<<sa;if(ablate=="sharp")one[0].sharp=1u<<sa;if(ablate=="greedy")one[0].greedy=1u<<sa;if(ablate=="nogive")one[0].nogive=1u<<sa;if(ablate=="artmute")one[0].artmute=1u<<sa;if(ablate=="artoracle")one[0].artoracle=1u<<sa;if(ablate=="artguess")one[0].artguess=1u<<sa;if(ablate=="artmemo")one[0].artmemo=1u<<sa;if(ablate=="artmemol")one[0].artmemol=1u<<sa;if(ablate=="kindoracle")one[0].kindoracle=1u<<sa;if(ablate=="kindmemo")one[0].kindmemo=1u<<sa;if(ablate=="kindmemol")one[0].kindmemol=1u<<sa;}one[0].track=stats>0;one[0].art_ph=art_ph;
       std::vector<const Norm*> nmv(q.K,nullptr);nmv[0]=sw?(hB?&nB:nullptr):(hA?&nA:nullptr);if(!solo)nmv[1]=sw?(hA?&nA:nullptr):(hB?&nB:nullptr);
       w::Life lfg;std::vector<w::LifeCfg> lcv(q.K,lcfg);if(lcfg.on){lfg.init(q.K*q.S,bc.D,q.nact,lcfg.sym?4:0,lcfg.in1-lcfg.in0,W.sig_off(),lcfg.td>0);if(!solo||sw==0){if(ablate=="freeze")lcv[sa].on=0;if(ablate=="noteach")lcv[sa].teach=0;if(ablate=="noobs")lcv[sa].obs=0;if(ablate=="norew")lcv[sa].rew=0;if(ablate=="tkpar")lcv[sa].tk=0;if(ablate=="keephalf")lcv[sa].tkeep=1;if(ablate=="notd"){lcv[sa].td=0;lcv[sa].vlog=-1;}if(ablate=="noval")lcv[sa].vlog=-1;}  // A without learning / teaching / observing / TD
         if(life_b==0)for(int k=0;k<q.K;++k)if(solo?sw==1:k!=sa)lcv[k].on=0;  // -life_b 0: B learns nothing (a genome evolved without learning)
@@ -357,7 +359,7 @@ int main(int argc,char** argv){
 
       const w::World& Z=one[0];const int a=sw,b=1-sw;  // lineage slots of A and B
       ba[gi]=Z.biomass(a);bb[gi]=Z.biomass(b);na[gi]=Z.count(a);nb[gi]=Z.count(b);
-      if(stats){gst[gi].assign(138,0);if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
+      if(stats){gst[gi].assign(330,0);if(!Z.aph.empty())for(int j=0;j<96;++j){gst[gi][138+j]=Z.aph[(std::size_t)a*96+j];gst[gi][234+j]=Z.aph[(std::size_t)b*96+j];}if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
         if(!Z.kage.empty())for(int j=0;j<12;++j){gst[gi][114+j]=Z.kage[(std::size_t)a*12+j];gst[gi][126+j]=Z.kage[(std::size_t)b*12+j];}if(!Z.aage.empty())for(int j=0;j<18;++j){gst[gi][72+j]=Z.aage[(std::size_t)a*18+j];gst[gi][90+j]=Z.aage[(std::size_t)b*18+j];}for(int j=0;j<32;++j){gst[gi][j]=Z.stat[(std::size_t)a*32+j];gst[gi][32+j]=Z.stat[(std::size_t)b*32+j];}
         if(!Z.astat.empty())for(int j=0;j<4;++j){gst[gi][64+j]=Z.astat[(std::size_t)a*4+j];gst[gi][68+j]=Z.astat[(std::size_t)b*4+j];}}
       fs[gi]=ba[gi]+bb[gi]>0?(double)ba[gi]/(ba[gi]+bb[gi]):0.5;is[gi]=ig[a][0]+ig[b][0]>0?(double)ig[a][0]/(ig[a][0]+ig[b][0]):0.5;};
@@ -398,7 +400,9 @@ int main(int argc,char** argv){
         if(wp.art){long ar[4]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<4;++j)ar[j]+=gst[gi][64+4*g+j];
           std::printf(" art_tokens/kt %.1f art_openings/kt %.2f art_resets/kt %.1f art_energy/kt %.1f tokens_per_opening %.1f",1e3*ar[0]/T,1e3*ar[1]/T,1e3*ar[2]/T,1e3*ar[3]/T,ar[1]?(double)ar[0]/ar[1]:0.0);
           long ab[18]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<18;++j)ab[j]+=gst[gi][72+18*g+j];  // by speaker age (born this era) and born earlier
-          std::printf(" art_by_age(tokens/openings/resets)");for(int b=0;b<6;++b)std::printf(" %s:%ld/%ld/%ld",b<5?std::to_string(100*b).c_str():"old_era",ab[3*b],ab[3*b+1],ab[3*b+2]);}
+          std::printf(" art_by_age(tokens/openings/resets)");for(int b=0;b<6;++b)std::printf(" %s:%ld/%ld/%ld",b<5?std::to_string(100*b).c_str():"old_era",ab[3*b],ab[3*b+1],ab[3*b+2]);
+          if(art_ph>0){long ph[96]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<96;++j)ph[j]+=gst[gi][138+96*g+j];  // AR8c: by tick in era x age 0-99/100-399/400+
+            std::printf(" art_by_phase(tick:tokens/openings@age0-99,100-399,400+)");for(int b=0;b<16;++b){if(!(ph[6*b]+ph[6*b+2]+ph[6*b+4]))continue;std::printf(" %d:%ld/%ld,%ld/%ld,%ld/%ld",b*art_ph,ph[6*b],ph[6*b+1],ph[6*b+2],ph[6*b+3],ph[6*b+4],ph[6*b+5]);}}}
         std::printf("\n");}}
     if(curve>0){std::printf("curve");for(int c=0;c<nc;++c){double m=0;for(int gi=0;gi<G;++gi)m+=cv[gi][c];std::printf(" %d:%.3f",(c+1)*curve,m/G);}std::printf("\n");}
     std::printf("mean_shareA %.4f\n",sf/G);

@@ -1052,3 +1052,53 @@ Tokens per opening, against AR6's E run of seed 1 at the same epoch (self-play, 
 - **Taught newborns start with most of the law:** 12.9 tokens per opening, against 34.3 with teaching off.
 - **In seed 2, L alone beats E at ages 300+** (0.59). In seed 1 it scored 0.88.
 
+
+## AR8c: is knowledge carried across generations? (protocol fixed 2026-11-30 17:15 UTC, before the scoring)
+
+**Question.** AR8 (b) shows taught newborns starting with most of their parents' knowledge. AR8c asks whether a
+lineage's knowledge of one law keeps growing across generations, beyond what one agent learns in its life. This is
+cumulative culture in the sense of Mesoudi and Thornton (2018): change, social transmission, improvement, repeated.
+The comparison follows Cook et al. 2024 (arXiv:2406.00392): accumulating generations against single lifetimes
+of learning.
+
+**Why the test arenas can answer it.**
+- Every tournament game is 2,000 ticks and eras are 10,000 ticks, so a game sees one law, drawn fresh from the arena
+  seed. No genome can know it: AR6 calibration showed genes do not track the law.
+- Founders start ignorant. Whatever a lineage knows at tick t was learned in that game, by its agents or their
+  teachers.
+- Lives last at most 500 ticks, so a game holds several generations.
+
+**Measure.**
+- A new analysis stat, `-art_ph 250`, in runs8/oee_w_v39. Games are checked bit-identical to v36.
+- It records tokens per opening by tick in the game (250-tick bins) × speaker age (0–99, 100–399, 400+), for
+  side A.
+- Games are self-play in the training world (tools/w/ar8c.sh). Each of the 16 arenas (seed0 1000–1015) is run on
+  its own, with 2 mirrored games.
+- Windows: early is ticks 250–749, where the newborns are the first generation born in the game; late is ticks
+  1,250–1,999.
+- Conditions:
+  - intact: both sides teach;
+  - nobody teaches: `-ablate noteach -teach_b 0`, the same genome.
+- Statistics (tools/w/ar8c_stats.py):
+  - tokens per opening are pooled over arenas;
+  - 95% intervals come from a paired bootstrap over the 16 arenas (2,000 resamples, seed 1).
+
+**Criteria, per run (LT and LT3, seeds 1–3, epoch 2,000).**
+- **(T) Accumulation across generations.** D = log(late/early newborn tokens per opening, intact) − log(the same,
+  nobody teaches) < 0, with the interval below 0. Taught newborns must improve over the game more than untaught ones.
+- **(R) Beyond one lifetime.** Q = log(late newborn tokens per opening, intact ÷ late tokens per opening at ages 400+,
+  nobody teaches) < 0, with the interval below 0.
+  - A taught newborn (under 100 ticks old) must hold more of the law than agents that learned alone for 400–499
+    ticks.
+  - The reasoning: a newborn taught once, by an untaught parent, holds at most its parent's knowledge. That is at
+    most what the oldest untaught agents know. Beating them needs knowledge passed on through at least two
+    generations.
+- **An arm passes** if (T) and (R) both hold in at least 2 of 3 seeds.
+- **Kill:** (T) fails in every seed of both LT and LT3.
+- **Reported, not criteria:**
+  - the intact newborn slope log(late/early) of L and E, which shows game-time trends without teaching;
+  - D and Q at epoch 1,000.
+
+**Disclosure.** Before this protocol, one 2-arena check of LT3 seed 1 was run to confirm the new stat leaves games
+bit-identical. In it, newborn tokens per opening fell over the game, from about 30 to 8–12. No other output of this
+measure had been seen.
