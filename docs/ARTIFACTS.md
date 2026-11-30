@@ -1325,3 +1325,14 @@ one era, with the raw-input rate changed at test time:
 **AR8 (a) replication, seed 3 (2026-11-30 18:33 UTC; docs/results/ar8/screen.txt).** Ratio 0.68 at ages 300+
 (8.88 against E's 13.03): it passes, with less margin than seeds 1–2 (0.56, 0.57). Its newborns start worse than
 E's (13.45 against 11.34) and learn past them. Seed 4 started at 18:33 UTC.
+
+### AR8c-x 8: does the capacity to accumulate grow over evolution? (protocol fixed 2026-11-30 18:34 UTC, before running; descriptive)
+
+- **Test.** The LT3 lineage of seed 1 at epochs 0, 250, 500, 750, 1,000, 1,500 and 2,000 (its archived ancestors).
+  - Each ancestor is measured by AR8c's (T) and (R) on the same 16 arenas.
+  - Each also gets a whole-era game, giving the newborn plateau in the last 2,500 ticks.
+- **Reported:** D, Q and the plateau against epoch (docs/results/ar8c/evo_s1.txt).
+- **Reading:**
+  - If the plateau falls and D and Q strengthen with epoch, evolution with teaching progressively built genomes that
+    accumulate.
+  - Epoch 0 is the random founder, the floor.
