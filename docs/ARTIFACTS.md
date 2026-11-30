@@ -1175,8 +1175,8 @@ over 16 arenas × 2 games, training world, epoch 2,000:
   - That is close to the AR6 calibration's perfect individual memory over a whole life (5.8). Perfect lineage memory
     is 3.1; guessing is about 39.
 - **At 1/2 fidelity it takes one step and stops,** levelling at about 30. Without teaching, nothing builds.
-- **This is the pattern cultural-evolution theory predicts.** Lewis and Laland (2012) found transmission fidelity to
-  be the key to the build-up of cumulative culture.
+- **This is the pattern cultural-evolution theory predicts.** Lewis and Laland (2012, Phil. Trans. R. Soc. B 367:2171,
+  doi:10.1098/rstb.2012.0119) found transmission fidelity to be the key to the build-up of cumulative culture.
 
 ### AR8c-x 3: a change of law (protocol fixed 2026-11-30 17:24 UTC, before running; descriptive)
 
