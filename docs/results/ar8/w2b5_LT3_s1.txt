@@ -1,0 +1,17 @@
+== runs8/w2b5_LT3_s1 (-S 64 -regrow 16 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 3 -life_teach 1 -life_tkeep 3)
+keephalf	2000	0.4979	0.0772	-0.03	6/16
+keephalf_solo	2000	-0.4932	0.2267	-2.18	1/16
+noteach	2000	0.4748	0.0880	-0.29	8/16
+noteach_solo	2000	-0.9585	0.2689	-3.56	0/16
+freeze	2000	0.4195	0.0846	-0.95	4/16
+freeze_solo	2000	-1.0777	0.2747	-3.92	0/16
+vs_E	runs8/w2b0_E_s1	0.9635	0.0302	15.33	16/16
+vs_E_solo	runs8/w2b0_E_s1	0.1683	0.0979	1.72	10/16
+vs_L	runs8/w2b5_L_s1	0.7278	0.0879	2.59	11/16
+vs_L_solo	runs8/w2b5_L_s1	0.1641	0.0986	1.66	9/16
+vs_LT	runs8/w2b5_LT_s1	0.7278	0.0602	3.79	11/16
+vs_LT_solo	runs8/w2b5_LT_s1	0.0268	0.0521	0.51	9/16
+knowledge	2000	 symbol 0.425 art_tokens/kt 32.7 art_openings/kt 2.25 art_energy/kt 337.9 tokens_per_opening 14.5 0:28000/1888/16764 100:16187/1171/9681 200:10835/738/6636 300:7399/477/4606 400:5569/404/3420 old_era:0/0/0
+vs_own	1000	0.8294	0.0571	5.77	13/16
+w2b5_LT3_s1 vs w2b0_E_s1 e2000: tokens/opening all 14.5 / 48.4, ages 0-99 14.83 / 45.04, ages 300+ 14.72 / 53.84, ratio 300+ 0.27 PASS
+w2b5_LT3_s1:2000:0

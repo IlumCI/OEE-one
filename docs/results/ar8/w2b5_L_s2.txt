@@ -1,0 +1,9 @@
+== runs8/w2b5_L_s2 (-S 64 -regrow 16 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 3)
+freeze	2000	0.5977	0.0778	1.26	10/16
+vs_E	runs8/w2b0_E_s2	0.4375	0.0934	-0.67	5/16
+freeze_solo	2000	-0.0962	0.0496	-1.94	2/16
+vs_E_solo	runs8/w2b0_E_s2	0.0494	0.0432	1.14	8/16
+knowledge	2000	 symbol 0.817 art_tokens/kt 45.8 art_openings/kt 1.36 art_energy/kt 203.8 tokens_per_opening 33.7 0:41170/1023/28572 100:21791/678/14891 200:14018/432/9542 300:10004/388/6750 400:7602/283/5136 old_era:0/0/0
+vs_own	1000	0.6818	0.0915	1.99	11/16
+w2b5_L_s2 vs w2b0_E_s2 e2000: tokens/opening all 33.7 / 40.4, ages 0-99 40.24 / 42.61, ages 300+ 26.24 / 36.45, ratio 300+ 0.72 fail
+w2b5_L_s2:2000:0
