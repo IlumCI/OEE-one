@@ -1527,6 +1527,16 @@ The learning arms also get freeze (solo) and the comparison against E of the sam
   - no-feed 0.53 (t +1.3) in L and 0.49 (t −0.5) in LV;
   - feed on 0.6% and 1.0% of actions.
 
+**W4h interim (2026-11-30 02:56 UTC; seed 1, 16 seeds per measure; not a result):**
+
+| Epoch | L feed / home / no-feed (t) | LV feed / home / no-feed (t) |
+|---|---|---|
+| 250 | 0.6% / 0.4% / 0.53 (+1.3) | 1.0% / 1.1% / 0.49 (−0.5) |
+| 500 | 0.3% / 0.8% / 0.53 (+1.1) | 0.5% / 0.7% / 0.51 (+0.5) |
+
+- So far feeding does not matter in either learning arm, and it falls between epochs 250 and 500.
+- For comparison, W4g's evolution-only champion fed on 1.0% of actions at epoch 250.
+
 ## 7. Implementation (planned files)
 
 - `src/w/world.{hpp,cpp}`: grid, resources, machines, agents, deterministic tick (counter RNG), copyable for forks.
