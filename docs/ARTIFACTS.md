@@ -1388,3 +1388,36 @@ The evolved genomes for comparison:
   - The gain comes mostly from food (eating is 0.29 of its actions against 0.18).
   - It opens fewer artifacts per thousand agent-ticks (2.25 against 3.46).
   - In this world food pays more reliably than knowledge, so selection does not push knowledge up.
+
+## AR9: when knowledge pays, does evolution improve the capacity for culture? (protocol fixed 2026-11-30 19:19 UTC, before the runs)
+
+Applied when the owner's decision timer expired with the recommended choice (asked 2026-11-30 19:00 UTC).
+
+**Why.** AR8c-x 8 found that random founders accumulate knowledge as well as the evolved champions. Evolution raised
+fitness through food, not knowledge. A test-time probe (2026-11-30 18:55 UTC) gave this picture:
+- In the AR6 world with half the food regrowth and twice the artifact pay (`-regrow 8 -art_pay 300`), the seed 1
+  founder holds 1.97M agent-ticks against the AR6 champion's 1.79M, with 5.44 openings per thousand agent-ticks
+  against 4.71.
+- So knowledge pays there.
+- The question is whether evolution then builds genomes that accumulate more than their founders do.
+
+**Runs.**
+- runs8/w2b6_LT3_s{1,2,3}: LT3's flags (fast learner, teaching at 7/8) in that world, 1,000 epochs, binary v36.
+- They are queued after the AR8 seed 3 runs and before the AR8c replication (seeds 4–6), which moves back about 4
+  hours.
+
+**Measures** (runs8/ar9_score.sh → docs/results/ar9/; arenas and windows as in AR8c, in the run's own world):
+- **(K) Culture improved by evolution.** G = log(late newborn tokens per opening of the epoch-1,000 champion ÷ the
+  same for its own founder at epoch 0) < 0, with the paired bootstrap 95% interval below 0.
+- **(F) Evolution works.** Champion against founder alone (solo, log ratio of biomass, 16 arenas × 2): t > 2.
+- **Descriptive:** (T) and (R) of the champion, and the whole-era plateau of champion and founder.
+
+**Pass:** (K) and (F) in at least 2 of 3 seeds.
+
+**Kill:** (K) fails in every seed. Evolution then does not improve the capacity for culture even when knowledge pays,
+and the limit is the fixed learner and channel. The next step would be to make them heritable.
+
+**Comparison (reported).** The AR6 world's LT3 seed 1 at epoch 1,000 against its founder: late newborns 9.1 against
+7.4, worse.
+
+**Viability:** the guard (more than 10 reseeds in any 200 epochs) applies.
