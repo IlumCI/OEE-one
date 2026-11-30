@@ -1232,3 +1232,20 @@ under the second era's laws, by 1,000-tick bin:
   4,000 ticks.
 - **The cost lies in the inheritance.** Without teaching, the curves after the change and from scratch are the same.
 - **The stated expectation holds in seed 1,** modestly. Seeds 2–3 are scored automatically.
+
+### AR8c-x 5: what sets the plateau? (protocol fixed 2026-11-30 17:39 UTC, before running; diagnosis)
+
+- **The question.** With teaching at 7/8, newborn knowledge stops at about 6 tokens per opening. Perfect lineage
+  memory reaches 3.1. The project rule is to diagnose what the world runs out of before adding anything.
+- **Test.** The fidelity of teaching is swept at test time on the LT3 champions, seeds 1–3, epoch 2,000:
+  - `-life_tkeep` 1, 2, 3 (as evolved), 4, 6 and 16, meaning keep 1/2, 3/4, 7/8, 15/16, 63/64 and nearly all;
+  - games last a whole era (10,000 ticks), with both sides at the same fidelity;
+  - the same is run for L with teaching switched on, as the genome not evolved for the channel.
+- **Reported:** newborn tokens per opening in the last 2,500 ticks (the plateau) and at ticks 1,250–1,999, for each
+  fidelity (docs/results/ar8c/fidelity.txt).
+- **Reading:**
+  - If the plateau keeps falling above 7/8, fidelity is the limit: the channel loses what lineages know.
+  - If it stays near 6, the limit lies elsewhere. Candidates are the plastic layer's capacity, the learner's own
+    noise, or contention at artifacts.
+  - Fidelities other than 7/8 are off the evolved distribution, so a worse plateau below 7/8 is expected and
+    proves little.
