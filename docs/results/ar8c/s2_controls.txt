@@ -1,0 +1,6 @@
+== w2b5_L_s2
+  intact  newborn early 41.67(257) late 36.38(354) | age400+ early 23.00(60) late 28.80(133)
+  intact newborn slope log(late/early) -0.136 [-0.329, 0.063]
+== w2b0_E_s2
+  intact  newborn early 45.09(188) late 40.25(221) | age400+ early 47.23(13) late 33.91(54)
+  intact newborn slope log(late/early) -0.113 [-0.381, 0.132]
