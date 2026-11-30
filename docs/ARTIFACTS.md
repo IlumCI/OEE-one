@@ -1199,8 +1199,8 @@ over 16 arenas × 2 games, training world, epoch 2,000:
   - Same measure, arenas and windows as AR8c, epoch 2,000, seeds 1–3.
   - They are compared with the LT3 champion of the same seed, intact.
 - **Criterion (evolved for culture).** Late newborn tokens per opening of LT3 are below those of L with teaching
-  switched on: G = log(LT3 / L+teach) < 0, with a 95% bootstrap interval over arenas below 0 (independent arenas
-  per run; tools/w/ar8c_g.py).
+  switched on: G = log(LT3 / L+teach) < 0, with a 95% bootstrap interval below 0. The bootstrap is paired over
+  the 16 shared arenas (both runs meet the same arena seeds; tools/w/ar8c_g.py).
   - **Passes** in at least 2 of 3 seeds: evolution with teaching built genomes that accumulate.
   - Otherwise, the accumulation is credited to the channel and the learner, not to evolution with teaching.
 - **Also reported:** the L+teach newborn slope log(late/early), and its D and Q against L with nobody teaching.
