@@ -1102,3 +1102,20 @@ of learning.
 **Disclosure.** Before this protocol, one 2-arena check of LT3 seed 1 was run to confirm the new stat leaves games
 bit-identical. In it, newborn tokens per opening fell over the game, from about 30 to 8–12. No other output of this
 measure had been seen.
+
+### AR8c-x: held-out arenas and a whole era (protocol fixed 2026-11-30 17:16 UTC, before running)
+
+1. **Held-out generated arenas** (`-gen 1`).
+   - Each arena draws its own side (24–64), patches (3–10) and season (150–600 ticks) from its seed. The champions
+     never met these worlds.
+   - Measure, windows, conditions and criteria are the same as AR8c's (T) and (R), for the LT and LT3 champions at
+     epoch 2,000, seeds 1–3 (tools/w/ar8c.sh with `X="-gen 1"`).
+   - **Claim** that accumulation holds in held-out arenas for an arm if (T) and (R) both hold in at least 2 of 3
+     seeds. It is reported with the AR8c verdict.
+2. **A whole era** (descriptive, no criterion).
+   - Games last 10,000 ticks, one law throughout, in bins of 625 ticks (`TICKS=10000 PH=625`).
+   - Conditions: intact and nobody teaches, for LT3 and LT at epoch 2,000, seeds 1–3; plus L and E intact.
+   - Reported: tokens per opening per bin for newborns and for ages 400+ (tools/w/ar8c_curve.py).
+   - **Question:** does accumulation continue past 2,000 ticks, level off, or approach the lineage-memory ceiling?
+     For reference, AR6 calibration put perfect lineage memory at 3.1, perfect individual memory at 5.8 and guessing
+     at about 40.
