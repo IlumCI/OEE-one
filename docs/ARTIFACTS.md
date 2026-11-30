@@ -1119,3 +1119,18 @@ measure had been seen.
    - **Question:** does accumulation continue past 2,000 ticks, level off, or approach the lineage-memory ceiling?
      For reference, AR6 calibration put perfect lineage memory at 3.1, perfect individual memory at 5.8 and guessing
      at about 40.
+
+### AR8c replication (protocol fixed 2026-11-30 17:18 UTC, before the runs exist)
+
+- **New runs:** runs8/w2b5_LT3_s{4,5,6} and runs8/w2b5_L_s{4,5,6}.
+  - They use the same flags and binary as seeds 1–3: v36, 2,000 epochs.
+  - They take the cores that free up from about 23:00 UTC, LT3 first.
+- **Replication of AR8c:** criteria (T) and (R) at epoch 2,000 for LT3 seeds 4–6, in training-world arenas, with
+  the scripts unchanged.
+  - **Confirmed** if both hold in at least 2 of the 3 new seeds.
+  - Generated arenas are reported, not a criterion.
+- **The L runs** are there for AR8 (b). If LT3 lands in the grey zone, they give seeds 4–6 of the AR6 criteria for
+  LT3 (vs L alone, and newborns below L's), per the AR6 extension rule. Otherwise they are only reported.
+- **Timing:** LT3 by about 11:00 UTC on 2026-12-01, L by about 15:00 UTC.
+- **Cut-off:** runs not finished by 2026-12-01 22:00 UTC are reported as incomplete, with the seeds that did finish.
+  No earlier look counts as the verdict.
