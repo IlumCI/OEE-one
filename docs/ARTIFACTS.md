@@ -1053,7 +1053,7 @@ Tokens per opening, against AR6's E run of seed 1 at the same epoch (self-play, 
 - **In seed 2, L alone beats E at ages 300+** (0.59). In seed 1 it scored 0.88.
 
 
-## AR8c: is knowledge carried across generations? (protocol fixed 2026-11-30 17:15 UTC, before the scoring)
+## AR8c: is knowledge carried across generations? (protocol fixed 2026-11-30 17:11 UTC in commit e34c0ff, before the scoring)
 
 **Question.** AR8 (b) shows taught newborns starting with most of their parents' knowledge. AR8c asks whether a
 lineage's knowledge of one law keeps growing across generations, beyond what one agent learns in its life. This is
