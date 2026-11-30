@@ -1,0 +1,20 @@
+== w2b5_LT_s1
+  intact  newborn early 45.84(172) late 28.19(316) | age400+ early 47.12(26) late 25.48(107)
+  intact newborn slope log(late/early) -0.486 [-0.762, -0.222]
+  noteach newborn early 64.37(123) late 53.26(150) | age400+ early 26.68(47) late 48.16(51)
+  noteach newborn slope -0.189 [-0.547, 0.173]
+  (T) D -0.297 [-0.755, 0.060] fail
+  (R) Q -0.536 [-0.826, -0.301] PASS (late taught newborns 28.19 vs late untaught 400+ 48.16)
+== w2b5_LT3_s1
+  intact  newborn early 19.51(344) late 10.24(958) | age400+ early 16.14(44) late 12.93(251)
+  intact newborn slope log(late/early) -0.645 [-0.836, -0.465]
+  noteach newborn early 44.64(138) late 42.37(142) | age400+ early 23.48(25) late 25.24(63)
+  noteach newborn slope -0.052 [-0.379, 0.303]
+  (T) D -0.593 [-0.972, -0.234] PASS
+  (R) Q -0.902 [-1.190, -0.540] PASS (late taught newborns 10.24 vs late untaught 400+ 25.24)
+== w2b5_L_s1
+  intact  newborn early 50.67(174) late 61.08(150) | age400+ early 40.61(31) late 45.35(74)
+  intact newborn slope log(late/early) 0.187 [-0.089, 0.620]
+== w2b0_E_s1
+  intact  newborn early 42.18(196) late 45.05(204) | age400+ early 69.06(18) late 53.45(56)
+  intact newborn slope log(late/early) 0.066 [-0.202, 0.267]
