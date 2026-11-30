@@ -1446,3 +1446,16 @@ Tokens per opening at ages 300+, the fast learner (L at 2^-3) against evolution 
   Untaught newborns stay at about 33.
 - **The LT arm fails AR8c**, because it can no longer reach 2 of 3 seeds. At 1/2 fidelity knowledge takes one step
   and stops, as in seed 1 and in the fidelity sweep.
+
+### AR8c verdict for LT3: passes (2026-11-30 22:45 UTC; docs/results/ar8c/w2b5_LT3_s{1,2}.txt; tools/w/ar8c_verdict.sh)
+
+| Seed | Late newborns, taught / nobody teaches | (T) D [95%] | (R) Q [95%] | Generated arenas: (T), (R) | Whole-era newborns, first bin → plateau |
+|---|---|---|---|---|---|
+| 1 | 10.2 / 42.4 | −0.59 [−0.97, −0.23] | −0.90 [−1.19, −0.54] | pass, pass | 28.2 → 6.2 |
+| 2 | 11.4 / 35.3 | −0.47 [−0.70, −0.25] | −0.73 [−1.09, −0.41] | pass, pass | 28.4 → 8.0 |
+
+- **LT3 passes:** (T) and (R) hold in 2 of 3 seeds, and in held-out generated arenas too. Seed 3 is reported when it
+  finishes.
+- **LT fails** (seeds 1–2), so the kill is not met.
+- **Read with AR8c-x 8:** the accumulation comes from the learner and the channel at 7/8 fidelity. Random founders show
+  it too. Evolution with teaching kept it; evolution without teaching eroded it.
