@@ -1,0 +1,7 @@
+# runs8/w4l_E_s1 e 1000 world: -S 64 -regrow 16 -nact 10 -matter 1 -spawn 20 -mut 1024 -season 300 -view 1 -signals 1 -wall_decay 4 -m_cost 4 -m_give 0 -graze 1 -pass 1 -irr 8 -irr_decay 1 -own 2 -land 1 -farms 6 -farm_store 0 -farm_free 1 -irr_full 1 -farm_reset 0 -home_cue 1 -farm_code 1 -climate_ticks 1200
+champion agent_ticks 3848723 noop 0.007 fwd 0.209 left 0.190 right 0.002 eat 0.553 repro 0.033 attack 0.001 write 0.003 make 0.001 feed 0.002 kills/kt 0.00 births/kt 3.87 starved/kt 2.38 aged/kt 1.10 killed/kt 0.01 symbol 0.963 joint_harvests/kt 0.00 fed 8468 food 7234070 irr_own 11784 irr_other 0 irr_wild 43369 home 0.002
+random agent_ticks 118443 noop 0.085 fwd 0.147 left 0.115 right 0.078 eat 0.102 repro 0.103 attack 0.173 write 0.055 make 0.056 feed 0.086 kills/kt 2.05 births/kt 11.29 starved/kt 13.67 aged/kt 0.00 killed/kt 1.94 symbol 0.854 joint_harvests/kt 0.00 fed 60298 food 161509 irr_own 2191 irr_other 0 irr_wild 733 home 0.011
+wipe	0.5283	0.0117	2.42	0.5454	0.0176	2.57
+deaf	0.4284	0.0136	-5.25	0.3828	0.0257	-4.57
+== generality (e vs e-500)
+e	e_prev	solo_log_ratio	t	median	surviveA	surviveB	lshareA	lt	swap_recovery	swap_t
