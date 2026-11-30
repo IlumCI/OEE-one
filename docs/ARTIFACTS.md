@@ -1283,9 +1283,10 @@ in whole-era games, by the fidelity of teaching set at test time:
   - With greedy speech from tick 5,000, LT3's newborns at 7/8 fall from 6.2 to 4.6 tokens per opening in the last
     2,500 ticks, and its oldest agents from about 7.0 to 6.4.
   - Lineages know more than their sampled speech shows.
-- **Decomposition of the plateau at the evolved setting** (6.2 against the oracle's 3.0):
-  - about 1 token is lost in the channel (6.2 at 7/8, 5.0 at near-perfect copying);
-  - about 1.6 tokens is speaking noise;
-  - the rest is still unexplained, either incomplete knowledge or contention at artifacts.
+- **The plateau at the evolved setting (6.2, against the oracle's 3.0) has three parts.**
+  - The channel's loss and the speaking noise overlap rather than add. Greedy speech at 63/64 reaches 4.5 (added after
+    the results, exploratory; docs/results/ar8c/greedy_s1.txt), against 4.6 greedy at 7/8 and 5.0 sampled at 63/64.
+  - About 1.5 tokens above the oracle remain even then. For keys of 3 this means roughly 1 in 5 argmax tokens is
+    wrong: knowledge in each agent is incomplete.
 - **What the world runs out of:** not the law, but the fidelity of the channel and the precision of speech. Both are
   parameters of the agent, not of the world.
