@@ -1473,3 +1473,20 @@ w2b5_LT3_s2_change.txt, s2_x4.txt; summary: tools/w/ar8c_summary.py). Every seed
 
 - **G passes in 2 of 2 seeds, but its pre-registered reading stays corrected** (AR8c-x 8): it measures erosion by
   evolution without teaching, not construction by evolution with it.
+
+### AR8 (b) interim: L fails; LT3 seed 2 passes every criterion (2026-11-30 23:30 UTC; docs/results/ar8/; PFX=w2b5 tools/w/ar6_verdict.sh docs/results/ar8)
+
+| Run | freeze alone (t) | noteach alone (t) | vs E alone (t) | vs L alone (t) | Newborn tokens per opening (L's) |
+|---|---|---|---|---|---|
+| L s1 / s2 / s3 | +0.02 (0.93) / −0.10 (−1.94) / −0.05 (−3.23) | – | +0.00 (0.25) / +0.05 (1.14) / −0.02 (−0.29) | – | 58.0 / 40.2 / 40.5 |
+| LT s1 / s2 | −0.14 (−2.98) / −0.21 (−4.53) | −0.11 (−1.74) / −0.14 (−5.07) | +0.14 (2.43) / +0.05 (0.72) | +0.14 (2.46) / +0.01 (0.12) | 36.5 / 26.7 |
+| LT3 s1 / s2 | −1.08 (−3.92) / −1.15 (−3.38) | −0.96 (−3.56) / −0.88 (−4.76) | +0.17 (1.72) / +0.36 (3.52) | +0.16 (1.66) / +0.31 (3.85) | 14.8 / 17.1 |
+
+- **L fails** on its 3 seeds: freeze alone 1 of 3, beats E alone 0 of 3.
+- **LT3 seed 2 passes every criterion.**
+  - Teaching switched off costs fitness (t −4.76), and keeping only half costs it too (t −4.26).
+  - Alone, LT3 holds more biomass than L (t 3.85), than E (t 3.52) and than LT (t 3.75).
+  - Head to head it loses (0.40 against E and L): fights decide, as in AR5.
+- **LT3 so far:** noteach 2 of 2, newborns below L's 2 of 2, beats L alone 1 of 2. Seed 3 decides the last
+  criterion (about 06:00 UTC).
+- **LT** needs seed 3 to pass both noteach alone and beats L alone. Its seed 1 vs L value lies in the grey zone.
