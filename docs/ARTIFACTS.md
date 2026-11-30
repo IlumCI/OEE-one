@@ -1439,3 +1439,10 @@ Tokens per opening at ages 300+, the fast learner (L at 2^-3) against evolution 
 - The gain is learned within life. Newborns start level with E's or worse, and pass them as they age.
 - **Read with AR8c-x 8:** the learner is the designed part. The comparison shows that evolution keeps a fast learner
   useful; it does not show that evolution built the learning.
+
+**AR8c, LT seed 2 (2026-11-30 20:43 UTC; docs/results/ar8c/w2b5_LT_s2.txt).**
+- (T) D −0.07 [−0.35, 0.20] and (R) Q +0.19 [−0.18, 0.59]: both fail, in training and in generated arenas.
+- Over a whole era, taught newborns go from 32 to about 21 tokens per opening in the first 625 ticks, then stay flat.
+  Untaught newborns stay at about 33.
+- **The LT arm fails AR8c**, because it can no longer reach 2 of 3 seeds. At 1/2 fidelity knowledge takes one step
+  and stops, as in seed 1 and in the fidelity sweep.
