@@ -3,14 +3,14 @@
 #  L: freeze_solo t<-3 and vs_E_solo t>2. LT, LT3: noteach_solo t<-3, vs_L_solo t>2, newborn (age 0-99) tokens per
 #  opening below L's of the same seed. Kill: noteach_solo |t|<2 in every scored seed of LT and LT3.
 #  Extension: a grey t (freeze/noteach solo in [-3,-2], vs_E/vs_L solo in [2,3]) that decides the verdict.
-# Usage: tools/w/ar6_verdict.sh [DIR]
-d="${1:-docs/results/ar6}";tmp=$(mktemp)
+# Usage: [PFX=w2b0] tools/w/ar6_verdict.sh [DIR]   (PFX: run-name prefix of the score files, e.g. w2b5 for AR8)
+d="${1:-docs/results/ar6}";P="${PFX:-w2b0}";tmp=$(mktemp)
 nb(){ awk '$1=="knowledge"{for(i=3;i<=NF;++i)if($i~/^0:/){split($i,x,"[:/]");if(x[3]>0)printf "%.3f",x[2]/x[3]}}' "$1" 2>/dev/null; }
 tp(){ awk '$1=="knowledge"{for(i=3;i<NF;++i)if($i=="tokens_per_opening")print $(i+1)}' "$1" 2>/dev/null; }
 printf "| run | freeze solo (t) | noteach solo (t) | vs E solo (t) | vs L solo (t) | vs E h2h (t) | vs L h2h (t) | tokens/opening all (newborn) | max reseeds |\n|---|---|---|---|---|---|---|---|---|\n"
-for a in E L LT LT3;do for f in "$d"/w2b0_${a}_s*.txt;do [ -f "$f" ]||continue;s=${f##*_s};s=${s%.txt}
-  awk -v a=$a -v s=$s -v F="$tmp" -v nbn="$(nb "$f")" -v nbl="$(nb "$d/w2b0_L_s$s.txt")" -v tpa="$(tp "$f")" 'function c(k){return (k in V)?V[k]:"-"}function q(k){return (k in T)?T[k]:"-"}
-    NF>=5&&$1!="knowledge"&&$1!="=="{V[$1]=$3" ("$5")";T[$1]=$5}$1~/^w2b0_.*:[0-9]+:[0-9]+/{split($1,z,":");R=z[3]}
+for a in E L LT LT3;do for f in "$d"/${P}_${a}_s*.txt;do [ -f "$f" ]||continue;s=${f##*_s};s=${s%.txt}
+  awk -v a=$a -v s=$s -v P="$P" -v F="$tmp" -v nbn="$(nb "$f")" -v nbl="$(nb "$d/${P}_L_s$s.txt")" -v tpa="$(tp "$f")" 'function c(k){return (k in V)?V[k]:"-"}function q(k){return (k in T)?T[k]:"-"}
+    NF>=5&&$1!="knowledge"&&$1!="=="{V[$1]=$3" ("$5")";T[$1]=$5}$1~"^"P"_.*:[0-9]+:[0-9]+"{split($1,z,":");R=z[3]}
     END{printf "| %s s%s | %s | %s | %s | %s | %s | %s | %s (%s) | %s |\n",a,s,c("freeze_solo"),c("noteach_solo"),c("vs_E_solo"),c("vs_L_solo"),c("vs_E"),c("vs_L"),tpa,nbn,R
       printf "%s %s %s %s %s %s %s %s\n",a,s,q("freeze_solo"),q("noteach_solo"),q("vs_E_solo"),q("vs_L_solo"),nbn==""?"-":nbn,nbl==""?"-":nbl >> F}' "$f";done;done
 awk 'function g(x,lo,hi){return x!="-"&&x+0>=lo&&x+0<=hi}
