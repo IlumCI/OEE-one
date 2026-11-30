@@ -1514,6 +1514,19 @@ The learning arms also get freeze (solo) and the comparison against E of the sam
 - The run's own final world is reported alongside, not counted.
 - The verdict script is tools/w/w4h_verdict.sh.
 
+**W4h amendment 2 (2026-11-30 01:35 UTC, before any result at epoch 1,000; the owner's deadline is 2026-12-02 03:00 UTC):**
+- **Seed 3 is conditional.** Seed 3 of each arm (runs8/w4l_{L,LV,E}_s3) runs only if seeds 1–2 leave the verdict
+  open, that is, if exactly one of the two seeds passes in a learning arm.
+- **What the verdict can say without seed 3:**
+  - "pass", if both seeds pass in an arm;
+  - "not passed", if no arm can reach 2 of 3;
+  - not "kill", which needs every seed.
+- **The freed cores go to AR8** (docs/ARTIFACTS.md). This was chosen when the owner's decision timer expired with
+  the recommended choice applied.
+- **Seen before this amendment** (an interim, not a result), seed 1 at epoch 250:
+  - no-feed 0.53 (t +1.3) in L and 0.49 (t −0.5) in LV;
+  - feed on 0.6% and 1.0% of actions.
+
 ## 7. Implementation (planned files)
 
 - `src/w/world.{hpp,cpp}`: grid, resources, machines, agents, deterministic tick (counter RNG), copyable for forks.
