@@ -1167,8 +1167,10 @@ over 16 arenas × 2 games, training world, epoch 2,000:
 | L | 56.2 | 58.1 | 59.6 | 57.3 | 63.8 | 70.1 | 62.7 | 55.3 | 59.2 | 69.4 |
 | E | 44.7 | 45.7 | 42.1 | 47.2 | 46.3 | 47.6 | 48.0 | 55.6 | 45.2 | 56.0 |
 
-- **With teaching at 7/8 fidelity, knowledge keeps building for about 5,000 ticks** (about ten generations: lives
-  last at most 500 ticks).
+- **With teaching at 7/8 fidelity, knowledge keeps building for about 5,000 ticks.**
+  - That is at least 10 generations, since lives last at most 500 ticks.
+  - It is probably nearer 20. In whole-era games there are 4.5 births per thousand agent-ticks and about as many
+    deaths, so lives average about 220 ticks (measured 2026-11-30 17:58 UTC on the LT3 seed 1 champion).
   - Newborns go from 28 to about 6 tokens per opening.
   - That is close to the AR6 calibration's perfect individual memory over a whole life (5.8). Perfect lineage memory
     is 3.1; guessing is about 39.
