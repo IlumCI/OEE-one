@@ -1345,3 +1345,45 @@ E's (13.45 against 11.34) and learn past them. Seed 4 started at 18:33 UTC.
   - Same AR8c measure, intact against nobody teaches, plus a whole-era game.
   - Population size and births per thousand agent-ticks are reported with each, because a fast-breeding lineage gets
     more generations per tick.
+
+**AR8c-x 8, seed 1, and the follow-up (2026-11-30 19:00 UTC; docs/results/ar8c/evo_s1.txt, founders.txt; descriptive).**
+
+The LT3 lineage of seed 1 against epoch (late newborn tokens per opening, intact / nobody teaches):
+
+| Epoch | 0 (random founder) | 250 | 500 | 750 | 1,000 | 1,500 | 2,000 |
+|---|---|---|---|---|---|---|---|
+| Late newborns | 7.4 / 31.3 | 8.5 / 30.2 | 9.2 / 33.1 | 8.3 / 36.6 | 9.1 / 30.0 | 9.6 / 38.9 | 10.2 / 42.4 |
+| (T) D | −0.89 | −0.54 | −0.50 | −0.47 | −0.49 | −0.52 | −0.59 |
+| (R) Q | −0.58 | −0.32 | −0.56 | −0.96 | −0.65 | −1.05 | −0.90 |
+| Whole-era plateau | 5.5 | 6.4 | 7.1 | 6.4 | 6.4 | 6.7 | 6.2 |
+
+Random founders with teaching at 7/8 switched on (seeds 1–3; the founder of a seed is the same in every arm):
+
+| Seed | Late newborns, taught / nobody teaches | (T) D [95%] | (R) Q [95%] | Births per thousand agent-ticks | Agent-ticks |
+|---|---|---|---|---|---|
+| 1 | 7.4 / 31.3 | −0.89 [−1.14, −0.67], pass | −0.58 [−1.32, −0.25], pass | 8.8 | 1.72M |
+| 2 | 7.8 / 28.7 | −0.29 [−0.58, 0.01], fail | −0.83 [−1.17, −0.48], pass | 8.4 | 1.76M |
+| 3 | 9.1 / 29.5 | −0.30 [−0.65, 0.03], fail | −0.47 [−0.86, −0.21], pass | 7.6 | 1.59M |
+
+The evolved genomes for comparison:
+- LT3 seed 1 at epoch 2,000: 10.2, with 6.6 births and 2.08M agent-ticks.
+- L with teaching switched on: 23.4 (seed 1) and 14.7 (seed 2).
+
+- **Correction: accumulation is a property of the fast learner and the channel, not of evolution.**
+  - Random genomes, never evolved, accumulate as much as the evolved champion or more.
+  - They also breed faster, so they get more generations per tick.
+  - Evolution with teaching does not improve accumulation over 2,000 epochs. D and Q stay strong throughout, and the
+    plateau drifts from 5.5 to about 6.4.
+- **Correction to AR8c-x 4.**
+  - Criterion G passed in seed 1, but its pre-registered reading ("evolution with teaching built genomes that
+    accumulate") is not supported.
+  - G measures how much evolution *without* teaching erodes the capacity. L's champions with teaching switched on do
+    worse than their own random founders: 23.4 against 7.4 in seed 1, 14.7 against 7.8 in seed 2.
+  - Evolution with teaching keeps most of it.
+  - The same correction applies to AR8c-x 5's "the genome matters at every fidelity": the L genome lost compatibility
+    with the channel; the LT3 genome did not gain it.
+- **What evolution did instead was raise fitness.**
+  - The champion holds 20% more agent-ticks than its founder (2.08M against 1.72M).
+  - The gain comes mostly from food (eating is 0.29 of its actions against 0.18).
+  - It opens fewer artifacts per thousand agent-ticks (2.25 against 3.46).
+  - In this world food pays more reliably than knowledge, so selection does not push knowledge up.

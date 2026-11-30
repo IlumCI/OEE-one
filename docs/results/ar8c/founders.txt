@@ -1,0 +1,29 @@
+== seed 1 founder (epoch 0) + teaching 7/8
+  intact  newborn early 13.17(470) late 7.38(1668) | age400+ early 25.08(13) late 7.24(157)
+  intact newborn slope log(late/early) -0.579 [-0.687, -0.481]
+  noteach newborn early 22.99(198) late 31.30(134) | age400+ early 11.96(26) late 13.22(23)
+  noteach newborn slope 0.308 [0.089, 0.552]
+  (T) D -0.887 [-1.138, -0.671] PASS
+  (R) Q -0.583 [-1.322, -0.252] PASS (late taught newborns 7.38 vs late untaught 400+ 13.22)
+== seed 2 founder (epoch 0) + teaching 7/8
+  intact  newborn early 11.71(531) late 7.79(1557) | age400+ early 14.77(44) late 7.13(284)
+  intact newborn slope log(late/early) -0.407 [-0.581, -0.260]
+  noteach newborn early 32.42(142) late 28.72(148) | age400+ early 15.63(38) late 17.83(24)
+  noteach newborn slope -0.121 [-0.397, 0.127]
+  (T) D -0.286 [-0.579, 0.008] fail
+  (R) Q -0.828 [-1.172, -0.484] PASS (late taught newborns 7.79 vs late untaught 400+ 17.83)
+== seed 3 founder (epoch 0) + teaching 7/8
+  intact  newborn early 14.06(365) late 9.08(1068) | age400+ early 22.05(22) late 10.88(110)
+  intact newborn slope log(late/early) -0.437 [-0.666, -0.244]
+  noteach newborn early 33.86(110) late 29.53(135) | age400+ early 23.00(15) late 14.47(40)
+  noteach newborn slope -0.137 [-0.373, 0.101]
+  (T) D -0.300 [-0.647, 0.029] fail
+  (R) Q -0.466 [-0.857, -0.207] PASS (late taught newborns 9.08 vs late untaught 400+ 14.47)
+== w2b5_L_s2 (epoch 2000) + teaching 7/8
+  intact  newborn early 25.62(440) late 14.71(765) | age400+ early 30.77(44) late 12.81(414)
+  intact newborn slope log(late/early) -0.555 [-0.677, -0.426]
+  noteach newborn early 41.67(257) late 36.38(354) | age400+ early 23.00(60) late 28.80(133)
+  noteach newborn slope -0.136 [-0.329, 0.063]
+  (T) D -0.419 [-0.665, -0.206] PASS
+  (R) Q -0.672 [-0.879, -0.451] PASS (late taught newborns 14.71 vs late untaught 400+ 28.80)
+== population (16 arenas x 2, self-play, teaching 7/8): seed 1 founder 1.72M agent-ticks, births/kt 8.84, art openings/kt 3.46; seed 2 founder 1.76M, 8.40, 3.79; seed 3 founder 1.59M, 7.60, 2.61; LT3 s1 e2000 2.08M, 6.60, 2.25; LT3 s1 e2000 nobody teaches 1.65M, 7.41, 0.82; L s1 e2000 + teaching 2.07M, 5.76, 1.04
