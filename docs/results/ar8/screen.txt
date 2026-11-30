@@ -2,3 +2,4 @@
 w2b4_L_x3_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 8.8 / 12.7, ages 0-99 11.04 / 13.00, ages 300+ 6.75 / 12.04, ratio 300+ 0.56 PASS
 w2b4_L_x3_s2 vs w2b1_E_k2_s2 e400: tokens/opening all 8.2 / 12.2, ages 0-99 9.39 / 12.06, ages 300+ 7.04 / 12.36, ratio 300+ 0.57 PASS
 w2b4_L_x3_s3 vs w2b1_E_k2_s3 e400: tokens/opening all 11.0 / 12.3, ages 0-99 13.45 / 11.34, ages 300+ 8.88 / 13.03, ratio 300+ 0.68 PASS
+w2b4_L_x3_s4 vs w2b1_E_k2_s4 e400: tokens/opening all 6.7 / 8.7, ages 0-99 8.80 / 8.95, ages 300+ 5.35 / 8.60, ratio 300+ 0.62 PASS

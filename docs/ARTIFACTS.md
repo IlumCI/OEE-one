@@ -1421,3 +1421,21 @@ and the limit is the fixed learner and channel. The next step would be to make t
 7.4, worse.
 
 **Viability:** the guard (more than 10 reseeds in any 200 epochs) applies.
+
+### AR8 (a) replication verdict: confirmed (2026-11-30 20:04 UTC; docs/results/ar8/screen.txt)
+
+Tokens per opening at ages 300+, the fast learner (L at 2^-3) against evolution alone (E), keys of 2, epoch 400:
+
+| Seed | L / E (ratio) | Ages 0–99, L / E |
+|---|---|---|
+| 1 | 6.75 / 12.04 (0.56) | 11.04 / 13.00 |
+| 2 | 7.04 / 12.36 (0.57) | 9.39 / 12.06 |
+| 3 (replication) | 8.88 / 13.03 (0.68) | 13.45 / 11.34 |
+| 4 (replication) | 5.35 / 8.60 (0.62) | 8.80 / 8.95 |
+
+- **Both new seeds pass the bar of 0.7, so the result is confirmed (4 of 4 seeds).**
+- Agents of lineages evolved with the fast learner need 32–44% fewer tokens per opening by ages 300+ than lineages
+  of evolution alone.
+- The gain is learned within life. Newborns start level with E's or worse, and pass them as they age.
+- **Read with AR8c-x 8:** the learner is the designed part. The comparison shows that evolution keeps a fast learner
+  useful; it does not show that evolution built the learning.
