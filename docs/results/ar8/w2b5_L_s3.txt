@@ -2,3 +2,8 @@
 freeze	2000	0.6721	0.0608	2.83	8/16
 vs_E	runs8/w2b0_E_s3	0.8137	0.0542	5.78	15/16
 freeze_solo	2000	-0.0507	0.0157	-3.23	2/16
+vs_E_solo	runs8/w2b0_E_s3	-0.0180	0.0625	-0.29	7/16
+knowledge	2000	 symbol 0.873 art_tokens/kt 37.9 art_openings/kt 1.05 art_energy/kt 157.2 tokens_per_opening 36.2 0:33061/817/23960 100:19085/501/13804 200:12682/357/9133 300:8964/309/6272 400:6920/247/4776 old_era:0/0/0
+vs_own	1000	0.9621	0.0309	14.96	16/16
+w2b5_L_s3 vs w2b0_E_s3 e2000: tokens/opening all 36.2 / 74.2, ages 0-99 40.47 / 79.46, ages 300+ 28.57 / 62.03, ratio 300+ 0.46 PASS
+w2b5_L_s3:2000:1
