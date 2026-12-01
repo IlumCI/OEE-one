@@ -1,0 +1,4 @@
+./ck
+./exit_code
+./log.csv
+./stderr.txt
