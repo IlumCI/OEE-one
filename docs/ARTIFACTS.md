@@ -1748,3 +1748,22 @@ when L seed 5 freed a core, so that the extension finishes well before the 22:00
   identical logs, wall-time column excluded.
 - The run resumed at epoch 620 and lost no epochs. Its log records "# resumed at epoch 620, threads 2", and cmd.txt is
   unchanged.
+
+**AR8c-x 5–7 on seeds 4–6 (2026-12-01 15:37 UTC; docs/results/ar8c/{fidelity,greedy,slow}_s{4,5,6}.txt, summary.txt;
+descriptive).** The diagnosis of seeds 1–3 holds on seeds 4–6.
+
+Newborn tokens per opening in the last 2,500 ticks, at each fidelity set at test time:
+
+| Fidelity | Seeds 1–3 | Seeds 4–6 |
+|---|---|---|
+| 1/2 | 18.3–24.9 | 15.3–33.2 |
+| 3/4 | 8.7–13.7 | 9.5–13.4 |
+| 7/8 | 6.2–8.5 | 6.9–9.3 |
+| 15/16 | 5.4–7.1 | 5.9–6.9 |
+| 63/64 | 5.0–6.1 | 5.5–6.2 |
+
+- **Fidelity.** Knowledge rises with fidelity in every seed and levels near 5–6.5 tokens.
+- **Greedy speech at 7/8.** Tokens fall to 6.0, 6.9 and 7.7, from 6.9, 8.4 and 9.3.
+- **Slow learners at 2^-7.** Taught newborns end at 20.2, 23.2 and 35.4 tokens, against 35.5, 33.8 and 48.0 with
+  nobody teaching. Teaching makes up for slow learning in 6 of 6 seeds.
+- **Change of law.** Not measured on seeds 4–6: the from-scratch control was run only for seeds 1–3.
