@@ -1686,3 +1686,26 @@ fall from 41.9 to 9–10 tokens per opening; untaught newborns stay at 41–51.
   - so evolution with teaching kept the capacity to accumulate, but lowered it.
   - The founders' faster breeding (more generations per tick; AR8c-x 8) is one likely reason; it was not separated
     here.
+
+### Next step: data and literature (2026-12-01 12:35 UTC; not started before the deadline)
+
+- **Selection on fidelity in the data.**
+  - Halving fidelity (keephalf) costs an LT3 lineage fitness when it lives alone: log ratio −0.49, −0.42, −0.20 (t −2.2,
+    −4.3, −5.6).
+  - It costs nothing head to head: shares 0.50, 0.57, 0.61 (|t| ≤ 1.5); docs/results/ar8/w2b5_LT3_s{1,2,3}.txt.
+  - Fights decide multi-lineage games, so a heritable fidelity would meet weak selection in the current training.
+- **Literature (abstracts read 2026-12-01):**
+  - Le (2026), arXiv:2611.10986. Social learning is permissive, not instructive, for the evolution of plasticity:
+    only environmental change makes plasticity pay, and a social channel lowers the rate of change at which
+    selection turns. Here the law is redrawn every 10,000 ticks; the era length is the lever.
+  - Charterton, Borg and Ekart (2026), arXiv:2609.35018. Evolved plastic networks use social information only when
+    a simple cue does not suffice. A law no genome can inherit meets that condition.
+  - Winters and Charbonneau (2025), arXiv:2508.04828 (Phil. Trans. B). Open-ended cultural growth needs cultural
+    systems and their search spaces to co-evolve. A fixed table of keys caps what culture can hold, which matches
+    the plateau; a law that grows is the matching change.
+- **Design implied for the next experiment:**
+  - Make fidelity and the learning rates heritable.
+  - Select them where lineages also live apart (islands, or group-level competition), not only head to head.
+  - Vary the era length.
+  - Let the law grow.
+  - Kill criterion to be fixed before any run.
