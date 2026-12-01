@@ -1984,3 +1984,24 @@ assay measures the selection gradient on fidelity directly, with lineage and dri
   - Then repeat this assay as the screen: s ≥ +0.10 in 2 of 3 champions before any evolution run.
 - Side B equals side A in every arena: the mirrored game is an exact mirror, so each arena is one game. Pooling A and B,
   as written, leaves every ratio unchanged.
+
+### AR10-x2: does the gradient on fidelity follow the payoff for knowledge? (protocol fixed 2026-12-01 22:16 UTC, before the runs)
+
+AR10-x1 found the gradient small, with a sign that depends on the champion. The diagnosis is that the world pays the
+receiver of knowledge little. If that is right, raising the payoff for knowing the law should raise s in every champion.
+This is a test-time screen. It changes no training.
+
+- **Assay and subjects:** as AR10-x1 (v43, `-tk_evo 3`, AR10 champions of seeds 1–4 at epoch 1,000, 64 held-out arenas,
+  2,000 ticks, side A).
+- **Conditions:** energy per artifact opening `-art_pay` 300 and 600, against 150 as trained (the AR10-x1 numbers).
+  Nothing else changes.
+- **Statistic:** s = w(5,6)/w(1,2) − 1 with its 95% bootstrap interval over arenas, per seed and condition.
+- **Seeds 1–3 decide:**
+  - *Lever:* at art_pay 600, s ≥ +0.10 with the interval above 0 in 2 of 3, and s(600) > s(150) in 2 of 3.
+  - *No lever:* at art_pay 600, s < +0.05 in 2 of 3.
+  - *Inconclusive:* anything else.
+- **Reading, fixed now.**
+  - *Lever.* The payoff for knowledge sets the gradient on fidelity. The next AR10 run trains in a world whose payoff
+    passes this screen at s ≥ +0.10.
+  - *No lever.* Income is not what limits the return on received knowledge. Next, look at what does: how fast one life
+    learns the law (inherited knowledge saves only the first part of a life), and artifacts' availability.
