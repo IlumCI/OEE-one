@@ -1530,3 +1530,22 @@ w2b5_LT3_s2_change.txt, s2_x4.txt; summary: tools/w/ar8c_summary.py). Every seed
   - The capacity belongs to the learner and the channel: random founders show it too. Evolution with teaching kept
     it, and evolution without teaching eroded it.
 - **The replication on seeds 4–6 is running** (LT3 seed 4 started at 03:10 UTC).
+
+**AR8c-x 3–7, all three seeds** (2026-12-01 03:25 UTC; docs/results/ar8c/summary.txt, s{1,2,3}_x4.txt). Seed 3
+repeats every pattern:
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| Plateau by fidelity (1/2, 3/4, 7/8, 15/16, 63/64) | 18.3, 8.7, 6.2, 5.4, 5.0 | 24.9, 12.2, 8.0, 6.7, 5.8 | 23.4, 13.7, 8.5, 7.1, 6.1 |
+| Greedy speech at 7/8 (sampled) | 4.7 (6.2) | 6.2 (8.0) | 7.1 (8.5) |
+| Slow learner 2^-7, plateau: taught / nobody teaches | 25.9 / 46.3 | 24.7 / 43.5 | 23.5 / 41.6 |
+| Change of law, first 1,000 ticks: after / from scratch | 21.5 / 17.2 | 21.3 / 17.8 | 24.0 / 20.9 |
+| G (LT3 against L with teaching switched on) | −0.83, pass | −0.25, pass | −0.32, pass |
+
+- **The fidelity dose-response holds in 3 of 3 seeds.** The plateau falls steadily with fidelity and levels at about
+  5–6.
+- **Speaking noise accounts for 1.4–1.8 tokens of the plateau at 7/8.**
+- **Teaching roughly halves a slow learner's tokens over an era, in 3 of 3 seeds.**
+- **Inherited knowledge costs 15–25% in the first 1,000 ticks after a change of law, in 3 of 3 seeds.**
+- **G passes in 3 of 3 seeds, with its reading corrected** (AR8c-x 8): it measures how far evolution without teaching
+  eroded compatibility with the channel.
