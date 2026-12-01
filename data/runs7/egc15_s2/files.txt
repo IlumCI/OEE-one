@@ -1,0 +1,3 @@
+./ck
+./log.csv
+./stderr.txt
