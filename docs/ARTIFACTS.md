@@ -1657,3 +1657,12 @@ whole era, taught newborns fall from 25.0 to 7.8 tokens per opening; untaught ne
   - the fidelity sweep, greedy speech and slow learners;
   - runs8/ar8c_extra_456.sh (copy in tools/w/scorers/), one seed at a time, started only once a core is free;
   - outputs docs/results/ar8c/{fidelity,greedy,slow}_s{4,5,6}.txt.
+
+**AR8c replication, seed 6 (2026-12-01 12:20 UTC; docs/results/ar8c/w2b5_LT3_s6.txt).** (T) passes: D −0.85
+[−1.20, −0.54]. (R) fails in training-world arenas: Q −0.19 [−0.64, +0.26]. There, late taught newborns use 15.7 tokens per
+opening, against 18.9 for untaught agents aged 400+. Seed 6 runs a small population (552 late newborn openings,
+against about 1,450 in seed 5). In generated arenas both pass (D −0.79, Q −0.74). Over the whole era, taught newborns
+fall from 41.9 to 9–10 tokens per opening; untaught newborns stay at 41–51.
+- **Replication, final:** confirmed. Both criteria hold in seeds 4 and 5; seed 6 passes (T) only.
+- **AR8c over all six seeds,** training-world arenas: (T) holds in 6 of 6 and (R) in 5 of 6. Generated arenas: both
+  hold in 6 of 6.
