@@ -1,0 +1,10 @@
+./PAUSED
+./archive/egg_0.bin
+./archive/extinct_L0_e9.bin
+./archive/extinct_L1_e8.bin
+./archive/extinct_L2_e5.bin
+./archive/extinct_L3_e8.bin
+./ck.bin
+./cmd.txt
+./log.txt
+./stderr.txt
