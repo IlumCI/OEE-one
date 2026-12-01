@@ -1886,3 +1886,29 @@ are kept.
   runs_extra/brag-output.
 - **Not archived:** the CMake build trees, which can be rebuilt, and data/enwik8, a public dataset. The AR10 runs
   follow as snapshots: at epoch 1,000, and finally at the end of the session.
+
+### AR10 verdict: killed (2026-12-01 21:57 UTC; tools/w/ar10_verdict.sh 1000; docs/results/ar10/verdict_e1000.txt)
+
+| Seed | Mean fidelity allele A, epochs 901–1,000 | Mean marker B | Δ | Epochs 1–1,000: mean Δ; share of epochs with A > B |
+|---|---|---|---|---|
+| 1 | 3.22 | 5.65 | −2.43 | −0.13; 0.44 |
+| 2 | 2.04 | 5.43 | −3.40 | −1.46; 0.16 |
+| 3 | 1.54 | 2.10 | −0.56 | −1.07; 0.36 |
+| 4 (reported) | window incomplete at the verdict | | | +0.87; 0.75 (epochs 1–984) |
+
+- **Killed: Δ ≤ 0 in 3 of 3 seeds.** Given a heritable channel, selection in this world did not raise teaching fidelity
+  above a neutral marker that shares its genealogy. Over the whole run, fidelity sat below the marker in all 3 deciding
+  seeds.
+- **Why, as far as measured.**
+  - The populations are small (57–110 agents at epoch 1,000) and nearly clonal: one family sweeps, and both alleles
+    take that family's values.
+  - Both alleles swing by 2–4 steps within a few hundred epochs, so selection on fidelity, if any, is weaker than
+    drift.
+  - This fits AR8 (b): halving fidelity costs a lineage fitness alone but not head to head, and the training world is
+    head to head.
+  - It also fits Le (2026): a social channel permits plasticity but does not by itself select for it.
+- **What it does not show.** It does not show that higher fidelity is selected against. The marker's lead comes from
+  drift toward the top of the range, and A's lower values may be chance.
+- **A sharper test needs:** larger populations, or many replicate populations, and selection where lineages also live
+  apart (islands).
+- The runs continue toward epoch 2,000 for the record, descriptive only. Their state is on run-data.

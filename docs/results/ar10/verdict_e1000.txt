@@ -1,0 +1,9 @@
+seed 1: epochs 901-1000 mean A 3.220, mean B 5.652, delta -2.432
+seed 2: epochs 901-1000 mean A 2.037, mean B 5.432, delta -3.395
+seed 3: epochs 901-1000 mean A 1.542, mean B 2.102, delta -0.560
+seed 4: at epoch 985, window 901-1000 not complete
+verdict at 1000: KILL (3 of 3 seeds delta <= 0)
+seed 1 epochs 1-1000: mean delta -0.13, share of epochs with A > B 0.44
+seed 2 epochs 1-1000: mean delta -1.46, share of epochs with A > B 0.16
+seed 3 epochs 1-1000: mean delta -1.07, share of epochs with A > B 0.36
+seed 4 epochs 1-985: mean delta 0.87, share of epochs with A > B 0.75
