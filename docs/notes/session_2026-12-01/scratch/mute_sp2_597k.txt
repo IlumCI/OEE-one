@@ -1,0 +1,8 @@
+births     heard  48324.250 muted  48416.000 diff -91.750 se 179.037 t -0.51 wins 5/12
+pop        heard    422.333 muted    418.000 diff +4.333 se 3.333 t +1.30 wins 6/12
+reproduce  heard      0.686 muted      0.688 diff -0.001 se 0.001 t -0.96 wins 5/12
+attack     heard      0.736 muted      0.735 diff +0.001 se 0.001 t +1.19 wins 6/12
+move       heard      0.017 muted      0.017 diff +0.000 se 0.001 t +0.24 wins 5/12
+turn       heard      0.673 muted      0.673 diff -0.000 se 0.002 t -0.10 wins 6/12
+bond       heard      0.738 muted      0.736 diff +0.001 se 0.001 t +0.98 wins 6/12
+signal     heard      0.020 muted      0.020 diff -0.000 se 0.001 t -0.23 wins 6/12

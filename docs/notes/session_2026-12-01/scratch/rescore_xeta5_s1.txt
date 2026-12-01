@@ -1,0 +1,1 @@
+w2b2_L_xeta5_s1 vs w2b1_E_k2_s1 e400: tokens/opening all 8.6 / 12.7, ages 0-99 10.66 / 13.00, ages 300+ 6.37 / 12.04, ratio 300+ 0.53 PASS

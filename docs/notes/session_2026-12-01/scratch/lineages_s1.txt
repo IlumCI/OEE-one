@@ -1,0 +1,17 @@
+ck.17408 epoch 17408: ]=74 78399 (59.8%) selfrep 98%; std 52218 (39.8%) selfrep 98%; ]=74 ,=228 218 (0.2%) selfrep 98%
+ck.18432 epoch 18432: ]=74 86380 (65.9%) selfrep 98%; std 44049 (33.6%) selfrep 98%; ]=74 ,=228 612 (0.5%) selfrep 97%
+ck.19456 epoch 19456: ]=74 86854 (66.3%) selfrep 97%; std 44040 (33.6%) selfrep 98%; <=63 119 (0.1%) selfrep 96%
+ck.20480 epoch 20480: ]=74 91918 (70.1%) selfrep 97%; std 38881 (29.7%) selfrep 97%; ]=74 <=93 79 (0.1%) selfrep 99%
+ck.21504 epoch 21504: ]=74 90762 (69.2%) selfrep 96%; std 40232 (30.7%) selfrep 98%; ]=74 }=161 62 (0.0%) selfrep 97%
+ck.22528 epoch 22528: ]=74 98874 (75.4%) selfrep 97%; std 32183 (24.6%) selfrep 96%; ]=74 <=132 6 (0.0%) selfrep 100%
+ck.23552 epoch 23552: ]=74 108660 (82.9%) selfrep 95%; std 21976 (16.8%) selfrep 93%; ]=74 -=157 306 (0.2%) selfrep 95%
+ck.24576 epoch 24576: ]=74 107251 (81.8%) selfrep 90%; std 21456 (16.4%) selfrep 85%; ]=74 ,=24 1207 (0.9%) selfrep 87%
+ck.25600 epoch 25600: ]=74 103846 (79.2%) selfrep 87%; std 23903 (18.2%) selfrep 88%; ]=74 ,=24 1847 (1.4%) selfrep 89%
+ck.26624 epoch 26624: ]=74 104409 (79.7%) selfrep 86%; std 23063 (17.6%) selfrep 86%; ]=74 ,=24 2177 (1.7%) selfrep 87%
+ck.27648 epoch 27648: ]=74 94788 (72.3%) selfrep 87%; std 34093 (26.0%) selfrep 88%; ]=74 ,=24 2099 (1.6%) selfrep 87%
+ck.28672 epoch 28672: ]=74 82608 (63.0%) selfrep 86%; std 47042 (35.9%) selfrep 83%; ]=74 ,=24 1342 (1.0%) selfrep 85%
+ck.29696 epoch 29696: ]=74 95444 (72.8%) selfrep 89%; std 33733 (25.7%) selfrep 84%; ]=74 ,=24 1033 (0.8%) selfrep 87%
+ck.30720 epoch 30720: ]=74 103652 (79.1%) selfrep 89%; std 25680 (19.6%) selfrep 88%; ]=74 ,=24 806 (0.6%) selfrep 87%
+ck.31744 epoch 31744: ]=74 106808 (81.5%) selfrep 89%; std 21705 (16.6%) selfrep 92%; +=98 1264 (1.0%) selfrep 88%
+ck.32768 epoch 32768: ]=74 101660 (77.6%) selfrep 92%; std 27906 (21.3%) selfrep 92%; <=216 1210 (0.9%) selfrep 93%
+ck epoch 32769: ]=74 101667 (77.6%) selfrep 93%; std 27873 (21.3%) selfrep 93%; <=216 1206 (0.9%) selfrep 92%

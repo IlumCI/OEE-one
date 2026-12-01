@@ -1,0 +1,5 @@
+{
+ "description": "World v1 runs status every 20 min (dead-run, viability and disk checks)",
+ "timeout_ms": 1800000,
+ "command": "cd /home/user/OEE-one && while true; do a=$(df -BM --output=avail / | tail -1 | tr -dc 0-9); if [ \"$a\" -lt 800 ]; then pkill -f supervise_runs; pkill -f oee_w; echo \"disk guard tripped at ${a}M\"; fi; wl=\"\"; for d in runs8/w1* runs8/w2* runs8/w3* runs8/w4*; do [ -f $d/log.txt ] && [ -f $d/cmd.txt ] || continue; alive=0; for p in $(pgrep -f '[.][.]/oee_w_v'); do [ \"$(readlink /proc/$p/cwd)\" = \"$PWD/$d\" ] && alive=1; done; last=$(tail -n 1 $d/log.txt); ep=$(echo \"$last\" | awk '{print $1}'); tot=$(grep -o -- '-epochs [0-9]*' $d/cmd.txt | head -1 | awk '{print $2}'); [ \"$ep\" = \"$tot\" ] && continue; [ -f $d/PAUSED ] && continue; st=\"$ep\"; [ $alive = 0 ] && st=\"DEAD $st\"; wl=\"$wl $(basename $d | sed 's/_hist//; s/_s/s/'):$st\"; done; v=$(tools/w/viab.sh runs8/w3a_* runs8/w3b_* runs8/w3c* runs8/w4* 2>/dev/null | grep NONVIABLE | tr '\\n' ' '); echo \"W (running):$wl | ${v:+GUARD $v| }sup $(pgrep -fc 'supervise_runs.sh') | $(uptime -p) disk ${a}M mem $(free -g | awk '/Mem/{print $7}')G\"; sleep 1200; done"
+}

@@ -1,0 +1,7 @@
+seed 1000	swap 0	shareA 0.0000	ishareA 0.1150	biomass 0 13479	count 0 64
+seed 1000	swap 1	shareA 1.0000	ishareA 0.8850	biomass 13479 0	count 64 0
+seed 1001	swap 0	shareA 1.0000	ishareA 0.8895	biomass 17621 0	count 63 0
+seed 1001	swap 1	shareA 0.0000	ishareA 0.1105	biomass 0 17621	count 0 63
+mean_shareA 0.5000
+mean_ishareA 0.5000	se 0.0000	t 0.00	wins 0/2
+mean_lshareA 0.5000	se 0.0000	t 0.00	wins 0/2	after tick 500

@@ -1,0 +1,3 @@
+seed 1000	soloA 44349907	soloB 35667712	log_ratio 0.2179	countA 64	countB 64
+seed 1001	soloA 39386281	soloB 35741355	log_ratio 0.0971	countA 64	countB 64
+solo_log_ratio 0.1575	se 0.0604	t 2.61	wins 2/2	median 0.1575	surviveA 2/2	surviveB 2/2	meanA 41868094	meanB 35704534	after tick 500

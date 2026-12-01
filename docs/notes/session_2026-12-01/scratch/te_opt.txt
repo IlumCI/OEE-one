@@ -1,0 +1,13 @@
+seed 1000	swap 0	shareA 0.4670	ishareA 0.4525	biomass 15728 17951	count 63 63
+seed 1000	swap 1	shareA 0.5330	ishareA 0.5475	biomass 17951 15728	count 63 63
+seed 1001	swap 0	shareA 0.0863	ishareA 0.3218	biomass 2434 25755	count 17 64
+seed 1001	swap 1	shareA 0.9137	ishareA 0.6782	biomass 25755 2434	count 64 17
+seed 1002	swap 0	shareA 0.5340	ishareA 0.5223	biomass 13937 12163	count 61 61
+seed 1002	swap 1	shareA 0.4660	ishareA 0.4777	biomass 12163 13937	count 61 61
+seed 1003	swap 0	shareA 0.8319	ishareA 0.7253	biomass 15162 3063	count 62 15
+seed 1003	swap 1	shareA 0.1681	ishareA 0.2747	biomass 3063 15162	count 15 62
+stats A agent_ticks 802975 noop 0.008 fwd 0.161 left 0.457 right 0.005 eat 0.209 repro 0.025 attack 0.135 kills/kt 2.74 births/kt 6.42 starved/kt 2.52 aged/kt 0.81 killed/kt 2.74 symbol 0.865 joint_harvests/kt 0.00 art_tokens/kt 47.4 art_openings/kt 11.04 art_resets/kt 31.8 art_energy/kt 1655.3 tokens_per_opening 4.3 art_by_age(tokens/openings/resets) 0:14187/3459/9374 100:7918/1812/5349 200:5261/1133/3606 300:3824/884/2593 400:2980/674/2031 old_era:3857/899/2562
+stats B agent_ticks 802975 noop 0.008 fwd 0.161 left 0.457 right 0.005 eat 0.209 repro 0.025 attack 0.135 kills/kt 2.74 births/kt 6.42 starved/kt 2.52 aged/kt 0.81 killed/kt 2.74 symbol 0.865 joint_harvests/kt 0.00 art_tokens/kt 47.4 art_openings/kt 11.04 art_resets/kt 31.8 art_energy/kt 1655.3 tokens_per_opening 4.3 art_by_age(tokens/openings/resets) 0:14187/3459/9374 100:7918/1812/5349 200:5261/1133/3606 300:3824/884/2593 400:2980/674/2031 old_era:3857/899/2562
+mean_shareA 0.5000
+mean_ishareA 0.5000	se 0.0000	t 0.00	wins 0/4
+mean_lshareA 0.5000	se 0.0000	t 0.00	wins 0/4	after tick 500

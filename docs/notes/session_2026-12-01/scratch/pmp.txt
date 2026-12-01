@@ -1,0 +1,411 @@
+#0  0x000055cf1c520f40 in oee::evo::gemm(signed char const*, int, signed char const*, int*, int, int, int, int, bool) ()
+#1  0x000055cf1c5161b5 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#2  0x000055cf1c516d56 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#3  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#4  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#5  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c512a03 in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5141ab in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5141d1 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c50a13b in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c50a192 in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5159cf in oee::evo::(anonymous namespace)::Fwd::ln(oee::evo::Vec const&, signed char const*, signed char*) ()
+#1  0x000055cf1c516b72 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c512a80 in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5037e7 in oee::w::World::observe(int, signed char*) const ()
+#1  0x000055cf1c4ec534 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5141b1 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c514189 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c521077 in oee::evo::gemm(signed char const*, int, signed char const*, int*, int, int, int, int, bool) ()
+#1  0x000055cf1c5161b5 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#2  0x000055cf1c516f27 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#3  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#4  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#5  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c512a69 in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c513d01 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5168f9 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#1  0x000055cf1c516f27 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c502f52 in oee::w::World::observe(int, signed char*) const ()
+#1  0x000055cf1c4ec534 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c509d6d in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c512a6e in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5131bb in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c502f4f in oee::w::World::observe(int, signed char*) const ()
+#1  0x000055cf1c4ec534 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5168f9 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#1  0x000055cf1c516b93 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5140f1 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5168f3 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#1  0x000055cf1c516f06 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5168ff in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#1  0x000055cf1c516d56 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5168ed in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#1  0x000055cf1c516f06 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#2  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#3  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#4  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#5  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c509f2b in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c520f50 in oee::evo::gemm(signed char const*, int, signed char const*, int*, int, int, int, int, bool) ()
+#1  0x000055cf1c5161b5 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#2  0x000055cf1c516f06 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#3  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#4  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#5  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c514199 in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5171e1 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#1  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#2  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#3  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#4  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#5  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c502f9b in oee::w::World::observe(int, signed char*) const ()
+#1  0x000055cf1c4ec534 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5124e1 in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c508996 in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c51407a in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c509f2b in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c50374c in oee::w::World::observe(int, signed char*) const ()
+#1  0x000055cf1c4ec534 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5215c3 in oee::evo::gemm(signed char const*, int, signed char const*, int*, int, int, int, int, bool) ()
+#1  0x000055cf1c5161b5 in oee::evo::(anonymous namespace)::Fwd::mm(oee::evo::Mat const&, signed char const*, signed char*, int*) ()
+#2  0x000055cf1c516f06 in oee::evo::(anonymous namespace)::Fwd::step(unsigned char const*, signed char const*, int const*, int) ()
+#3  0x000055cf1c519453 in oee::evo::Stepper::step(signed char const*, int const*, int) ()
+#4  0x000055cf1c4eca88 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#5  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c513cef in oee::w::Life::learn8(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char const*, int, int, long) ()
+#1  0x000055cf1c4edc5c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c5132d9 in oee::w::Life::apply(oee::w::LifeCfg const&, unsigned int, int, signed char const*, signed char const*, signed char*) const ()
+#1  0x000055cf1c4ef144 in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+#0  0x000055cf1c50898d in oee::w::World::tick(signed char const* const*, std::vector<int, std::allocator<int> >&) ()
+#1  0x000055cf1c4ed39c in (anonymous namespace)::run_worlds(std::vector<oee::w::World, std::allocator<oee::w::World> >&, oee::evo::Rows&, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const&, int, int, std::vector<std::vector<long, std::allocator<long> >, std::allocator<std::vector<long, std::allocator<long> > > >*, std::vector<char, std::allocator<char> > const*, std::vector<oee::evo::Stepper*, std::allocator<oee::evo::Stepper*> > const*, int, (anonymous namespace)::Probe*, std::vector<(anonymous namespace)::Norm const*, std::allocator<(anonymous namespace)::Norm const*> > const*, std::vector<long, std::allocator<long> >*, std::vector<oee::w::LifeCfg, std::allocator<oee::w::LifeCfg> > const*, oee::w::Life*) ()
+#2  0x000055cf1c4f0b90 in main::{lambda(int)#1}::operator()(int) const ()
+#3  0x000055cf1c4f2d7b in std::thread::_State_impl<std::thread::_Invoker<std::tuple<main::{lambda()#1}> > >::_M_run() ()
+#4  0x00007f26a92ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007f26a8e9cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007f26a8e9e883 in __pthread_clockjoin_ex (threadid=139804018734784, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007f26a92ece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000055cf1c4dcaf4 in main ()
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--
+--

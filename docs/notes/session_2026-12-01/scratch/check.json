@@ -1,0 +1,844 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/OEE-one/brag-output/composition/compositions/now.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-erupt\" is 0.19s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-cut1\" is 0.15s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.15s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-n1\" is 0.06s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-n2\" is 0.06s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-n3\" is 0.06s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-n4\" is 0.06s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-n5\" is 0.06s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-cut2\" is 0.15s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.15s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-cut3\" is 0.19s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-grow\" is 0.55s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.55s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "24",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.333,
+        "selector": "#o-wrap",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -269.09,
+          "top": -151.36,
+          "right": 2189.09,
+          "bottom": 1231.36,
+          "width": 2458.18,
+          "height": 1382.72
+        },
+        "containerSelector": "#origin > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 269.09,
+          "right": 269.09,
+          "top": 151.36,
+          "bottom": 151.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/origin.html",
+        "bbox": {
+          "x": -269.09,
+          "y": -151.36,
+          "width": 2458.18,
+          "height": 1382.72
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 1.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 4,
+        "selector": "#l-wrap",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -301.06,
+          "top": -169.34,
+          "right": 2221.06,
+          "bottom": 1249.34,
+          "width": 2522.11,
+          "height": 1418.69
+        },
+        "containerSelector": "#lineage > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 301.06,
+          "right": 301.06,
+          "top": 169.34,
+          "bottom": 169.34
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/lineage.html",
+        "bbox": {
+          "x": -301.06,
+          "y": -169.34,
+          "width": 2522.11,
+          "height": 1418.69
+        },
+        "firstSeen": 4,
+        "lastSeen": 6.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          4,
+          6.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 9.333,
+        "selector": "#r-wrap",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -262.85,
+          "top": -147.85,
+          "right": 2182.85,
+          "bottom": 1227.85,
+          "width": 2445.7,
+          "height": 1375.7
+        },
+        "containerSelector": "#reproduced > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 262.85,
+          "right": 262.85,
+          "top": 147.85,
+          "bottom": 147.85
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/reproduced.html",
+        "bbox": {
+          "x": -262.85,
+          "y": -147.85,
+          "width": 2445.7,
+          "height": 1375.7
+        },
+        "firstSeen": 9.333,
+        "lastSeen": 9.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12,
+        "selector": "#n-wrap",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -8.26,
+          "top": -4.64,
+          "right": 1928.26,
+          "bottom": 1084.64,
+          "width": 1936.51,
+          "height": 1089.29
+        },
+        "containerSelector": "#nations > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 8.26,
+          "right": 8.26,
+          "top": 4.64,
+          "bottom": 4.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/nations.html",
+        "bbox": {
+          "x": -8.26,
+          "y": -4.64,
+          "width": 1936.51,
+          "height": 1089.29
+        },
+        "firstSeen": 12,
+        "lastSeen": 14.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          12,
+          14.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 17.333,
+        "selector": "#w-wrap",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 300,
+          "top": 0,
+          "right": 2220,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "containerSelector": "#now > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 300
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/now.html",
+        "bbox": {
+          "x": 300,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "firstSeen": 17.333,
+        "lastSeen": 17.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.333
+        ]
+      }
+    ],
+    "duration": 24,
+    "samples": [
+      1.333,
+      4,
+      6.667,
+      9.333,
+      12,
+      14.667,
+      17.333,
+      20,
+      22.667
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 5,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 22,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.333,
+      6.667,
+      12,
+      17.333,
+      22.667
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Channon\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Channon",
+        "selector": "#l-r1 > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/lineage.html",
+        "bbox": {
+          "x": 1446.54,
+          "y": 318,
+          "width": 148.46,
+          "height": 31
+        },
+        "time": 3.625,
+        "times": [
+          3.625,
+          4.25,
+          4.75,
+          5.25,
+          5.875
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 3.875,
+        "elements": [
+          {
+            "selector": "#l-r1 > small:nth-of-type(1)",
+            "text": "Channon",
+            "fontPx": 24,
+            "time": 3.625,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#l-r2 > small:nth-of-type(1)",
+            "text": "Soros & Stanley",
+            "fontPx": 24,
+            "time": 4.25,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#l-r3 > small:nth-of-type(1)",
+            "text": "Sayama",
+            "fontPx": 24,
+            "time": 4.75,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#l-r4 > small:nth-of-type(1)",
+            "text": "Agüera y Arcas et al.",
+            "fontPx": 24,
+            "time": 5.25,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#l-r5 > small:nth-of-type(1)",
+            "text": "Moreno & Ofria",
+            "fontPx": 24,
+            "time": 5.875,
+            "seconds": 1.625
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Live run today\" renders at 22 px for 4.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Live run today",
+        "selector": "#n-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/nations.html",
+        "bbox": {
+          "x": 78.69,
+          "y": 71.39,
+          "width": 285.25,
+          "height": 29
+        },
+        "time": 11.625,
+        "times": [
+          11.625
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 4,
+        "elements": [
+          {
+            "selector": "#n-tag",
+            "text": "Live run today",
+            "fontPx": 22,
+            "time": 11.625,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Grows every 500k steps\" renders at 24 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Grows every 500k steps",
+        "selector": "#w-t3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/now.html",
+        "bbox": {
+          "x": 100.39,
+          "y": 642.8,
+          "width": 448.92,
+          "height": 31
+        },
+        "time": 17,
+        "times": [
+          17
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 3,
+        "elements": [
+          {
+            "selector": "#w-t3",
+            "text": "Grows every 500k steps",
+            "fontPx": 24,
+            "time": 17,
+            "seconds": 3
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"next\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "next",
+        "selector": "#g-r0 > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/goal.html",
+        "bbox": {
+          "x": 918.45,
+          "y": 228,
+          "width": 72,
+          "height": 26
+        },
+        "time": 20.125,
+        "times": [
+          20.125,
+          20.25,
+          20.25,
+          20.375,
+          20.375,
+          20.5
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 3.875,
+        "elements": [
+          {
+            "selector": "#g-r0 > em:nth-of-type(1)",
+            "text": "next",
+            "fontPx": 20,
+            "time": 20.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#g-r1 > em:nth-of-type(1)",
+            "text": "built",
+            "fontPx": 20,
+            "time": 20.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#g-r2 > em:nth-of-type(1)",
+            "text": "built",
+            "fontPx": 20,
+            "time": 20.25,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#g-r3 > em:nth-of-type(1)",
+            "text": "built",
+            "fontPx": 20,
+            "time": 20.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#g-r4 > em:nth-of-type(1)",
+            "text": "testing",
+            "fontPx": 20,
+            "time": 20.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#g-r5 > em:nth-of-type(1)",
+            "text": "next",
+            "fontPx": 20,
+            "time": 20.5,
+            "seconds": 3.5
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"OEE·ONE\" (2 words) is on screen 1.04 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "OEE·ONE",
+        "selector": "#g-mark",
+        "dataAttributes": {},
+        "sourceFile": "compositions/goal.html",
+        "bbox": {
+          "x": 1130.77,
+          "y": 755.16,
+          "width": 446.28999999999996,
+          "height": 85.38999999999999
+        },
+        "time": 22.969,
+        "words": 2,
+        "seconds": 1.035,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 22.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23,
+            "opacity": 0.79,
+            "heightPx": 85
+          },
+          {
+            "time": 23.125,
+            "opacity": 0.98,
+            "heightPx": 84
+          },
+          {
+            "time": 23.25,
+            "opacity": 1,
+            "heightPx": 84
+          },
+          {
+            "time": 23.375,
+            "opacity": 1,
+            "heightPx": 84
+          },
+          {
+            "time": 23.5,
+            "opacity": 1,
+            "heightPx": 84
+          },
+          {
+            "time": 23.625,
+            "opacity": 1,
+            "heightPx": 84
+          },
+          {
+            "time": 23.75,
+            "opacity": 1,
+            "heightPx": 84
+          },
+          {
+            "time": 23.875,
+            "opacity": 1,
+            "heightPx": 84
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 192
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "cached": {
+    "at": "2026-11-22T19:21:26.690Z"
+  },
+  "_meta": {
+    "version": "0.9.81",
+    "latestVersion": "0.9.81",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-22T19:16:34.855Z",
+    "skillsOutdated": 0,
+    "skillsMissing": 2
+  }
+}
