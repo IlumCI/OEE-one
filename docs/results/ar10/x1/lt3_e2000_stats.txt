@@ -1,0 +1,6 @@
+lt3_s1_e2000.txt arenas 64 newborns 52555 sideB==sideA True | w(a) 1:0.867 2:0.910 3:0.914 4:0.894 5:0.889 6:0.889 | s +0.001 [-0.038, +0.043] | slope +0.0009 [-0.0074, +0.0094] | neutral
+lt3_s2_e2000.txt arenas 64 newborns 49687 sideB==sideA True | w(a) 1:0.868 2:0.918 3:0.918 4:0.865 5:0.891 6:0.883 | s -0.007 [-0.038, +0.026] | slope -0.0017 [-0.0088, +0.0054] | neutral
+lt3_s3_e2000.txt arenas 64 newborns 52644 sideB==sideA True | w(a) 1:0.842 2:0.916 3:0.947 4:0.886 5:0.875 6:0.881 | s -0.001 [-0.031, +0.031] | slope +0.0004 [-0.0065, +0.0074] | neutral
+lt3_s4_e2000.txt arenas 64 newborns 57591 sideB==sideA True | w(a) 1:0.925 2:0.920 3:0.931 4:0.906 5:0.867 6:0.877 | s -0.055 [-0.088, -0.020] | slope -0.0121 [-0.0189, -0.0051] | against
+lt3_s5_e2000.txt arenas 64 newborns 69352 sideB==sideA True | w(a) 1:0.893 2:0.930 3:0.903 4:0.920 5:0.921 6:0.916 | s +0.008 [-0.024, +0.041] | slope +0.0030 [-0.0039, +0.0100] | neutral
+lt3_s6_e2000.txt arenas 64 newborns 48859 sideB==sideA True | w(a) 1:0.848 2:0.883 3:0.882 4:0.925 5:0.887 6:0.949 | s +0.061 [+0.015, +0.107] | slope +0.0159 [+0.0067, +0.0248] | selected

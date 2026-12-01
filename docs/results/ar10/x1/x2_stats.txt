@@ -1,0 +1,12 @@
+s1_e1000.txt arenas 64 newborns 54467 sideB==sideA True | w(a) 1:0.845 2:0.876 3:0.902 4:0.918 5:0.921 6:0.890 | s +0.052 [+0.013, +0.096] | slope +0.0107 [+0.0028, +0.0187] | selected
+s2_e1000.txt arenas 64 newborns 54567 sideB==sideA True | w(a) 1:0.940 2:0.920 3:0.880 4:0.871 5:0.896 6:0.875 | s -0.048 [-0.079, -0.015] | slope -0.0117 [-0.0193, -0.0038] | neutral
+s3_e1000.txt arenas 64 newborns 49829 sideB==sideA True | w(a) 1:0.936 2:0.863 3:0.871 4:0.888 5:0.834 6:0.866 | s -0.055 [-0.099, -0.009] | slope -0.0119 [-0.0220, -0.0021] | against
+s4_e1000.txt arenas 64 newborns 88801 sideB==sideA True | w(a) 1:0.923 2:0.951 3:0.919 4:0.951 5:0.915 6:0.932 | s -0.015 [-0.046, +0.017] | slope -0.0009 [-0.0078, +0.0061] | neutral
+s1_e1000_pay300.txt arenas 64 newborns 77954 sideB==sideA True | w(a) 1:0.923 2:0.976 3:0.916 4:0.891 5:0.923 6:0.890 | s -0.045 [-0.079, -0.008] | slope -0.0098 [-0.0178, -0.0016] | neutral
+s2_e1000_pay300.txt arenas 64 newborns 57076 sideB==sideA True | w(a) 1:0.961 2:0.910 3:0.891 4:0.882 5:0.884 6:0.888 | s -0.053 [-0.087, -0.016] | slope -0.0129 [-0.0211, -0.0046] | against
+s3_e1000_pay300.txt arenas 64 newborns 56776 sideB==sideA True | w(a) 1:0.939 2:0.923 3:0.890 4:0.881 5:0.844 6:0.869 | s -0.080 [-0.116, -0.043] | slope -0.0170 [-0.0257, -0.0085] | against
+s4_e1000_pay300.txt arenas 64 newborns 105302 sideB==sideA True | w(a) 1:1.007 2:0.949 3:0.909 4:0.934 5:0.911 6:0.922 | s -0.063 [-0.094, -0.030] | slope -0.0147 [-0.0223, -0.0069] | against
+s1_e1000_pay600.txt arenas 64 newborns 85939 sideB==sideA True | w(a) 1:0.951 2:0.933 3:0.934 4:0.947 5:0.885 6:0.911 | s -0.047 [-0.080, -0.013] | slope -0.0095 [-0.0180, -0.0011] | neutral
+s2_e1000_pay600.txt arenas 64 newborns 61822 sideB==sideA True | w(a) 1:0.983 2:0.944 3:0.901 4:0.901 5:0.868 6:0.855 | s -0.106 [-0.138, -0.074] | slope -0.0249 [-0.0332, -0.0167] | against
+s3_e1000_pay600.txt arenas 64 newborns 65301 sideB==sideA True | w(a) 1:1.013 2:0.938 3:0.894 4:0.884 5:0.862 6:0.852 | s -0.121 [-0.151, -0.088] | slope -0.0297 [-0.0372, -0.0216] | against
+s4_e1000_pay600.txt arenas 64 newborns 103290 sideB==sideA True | w(a) 1:1.060 2:0.988 3:0.917 4:0.909 5:0.874 6:0.857 | s -0.155 [-0.185, -0.125] | slope -0.0390 [-0.0473, -0.0312] | against

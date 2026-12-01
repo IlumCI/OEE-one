@@ -2005,3 +2005,27 @@ This is a test-time screen. It changes no training.
     passes this screen at s ≥ +0.10.
   - *No lever.* Income is not what limits the return on received knowledge. Next, look at what does: how fast one life
     learns the law (inherited knowledge saves only the first part of a life), and artifacts' availability.
+
+### AR10-x2 verdict: no lever, and the gradient turns against fidelity (2026-12-01 22:23 UTC; docs/results/ar10/x1/x2_stats.txt)
+
+| Seed | s at art_pay 150 (AR10-x1) | at 300 | at 600 |
+|---|---|---|---|
+| 1 | +0.052 [+0.013, +0.096] | −0.045 [−0.079, −0.008] | −0.047 [−0.080, −0.013] |
+| 2 | −0.048 [−0.079, −0.015] | −0.053 [−0.087, −0.016] | −0.106 [−0.138, −0.074] |
+| 3 | −0.055 [−0.099, −0.009] | −0.080 [−0.116, −0.043] | −0.121 [−0.151, −0.088] |
+| 4 (reported) | −0.015 [−0.046, +0.017] | −0.063 [−0.094, −0.030] | −0.155 [−0.185, −0.125] |
+
+- **No lever:** at art_pay 600, s < +0.05 in 3 of 3 deciding seeds.
+- **Beyond the rule:**
+  - s falls from art_pay 150 to 600 in 4 of 4 seeds. Seed 1 is flat between 300 and 600.
+  - At 600 the interval lies below 0 in 4 of 4.
+  - Paying more for knowing the law selects against newborns that keep their parent's learned state.
+- **The AR10-x1 diagnosis is refuted by its own test.** "The world pays the receiver of knowledge little" is not the
+  cause. Per the reading fixed in advance, income is not what limits the return on received knowledge.
+- **What it points to:** the copied plastic state costs the receiver something, and the cost grows with the stakes.
+  Untested candidates:
+  - The parent's learned state carries the parent's behaviour as well as the law. One example is a pull toward
+    artifacts or fights that a young agent cannot afford.
+  - Larger rewards push the parent's weights toward their limits, leaving a newborn less room to learn its own
+    situation.
+- AR10-x3 measures where the cost falls.
