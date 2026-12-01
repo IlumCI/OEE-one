@@ -1592,3 +1592,14 @@ repeats every pattern:
   - The whole-era plateaus nearly match (5.2–5.7 against 5.0–5.3): evolution changed knowledge little either way.
 - **In this world individual learning is already strong.** Untaught agents aged 400+ reach about 7 tokens per opening,
   so teaching adds less than in the AR6 world (seed 1: D +0.05, Q −0.07).
+
+**Incident, 2026-12-01 05:20 UTC (no results lost).**
+- **What happened.** An upload of the finished AR8 runs to branch run-data (tools/storage/archive_runs.sh, `KEEP=1`,
+  1.5 GB) filled the disk with its temporary copy. The monitor's disk guard then killed every run.
+- **Effects.**
+  - Checkpoints are written to a temporary file and renamed, so every ck.bin stayed valid.
+  - Runs resumed at 05:32 UTC, bit-exact, losing at most 10 epochs each.
+  - Two zero-byte archive genomes (LT3 seed 4 epoch 650, LT3 seed 5 epoch 200) were deleted; the runs write them again
+    when they pass those epochs. Leftover ck.bin.tmp files were deleted.
+  - Six fresh starts made by the queue while the disk was full (L and LT seeds 4–6) were reset.
+- **The upload is not retried while runs need the disk.**
