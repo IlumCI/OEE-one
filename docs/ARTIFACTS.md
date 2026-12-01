@@ -2029,3 +2029,25 @@ This is a test-time screen. It changes no training.
   - Larger rewards push the parent's weights toward their limits, leaving a newborn less room to learn its own
     situation.
 - AR10-x3 measures where the cost falls.
+
+### AR10-x3: where does the cost of fidelity fall? (protocol fixed 2026-12-01, before the runs; time in the commit)
+
+This is a descriptive probe of the AR10-x2 reversal.
+
+- **Assay:** AR10-x1 with probe counters (v44). Per drawn fidelity a, it counts agent-ticks, actions, deaths by cause,
+  age at death, and artifact tokens, openings and resets by speakers aged under 100 and 100+.
+  - v44 prints byte-identical output to v43 without the assay.
+  - With the assay, v44 matches v43 apart from the added field (checked on seed 1, arena 1005, art_pay 150 and 600).
+- **Subjects:** AR10 champions, seeds 1–4, epoch 1,000, art_pay 150 and 600. 64 held-out arenas, 2,000 ticks, side A.
+- **Decomposition:** w(a) = L(a) × b(a), where L is agent-ticks per individual and b is births per agent-tick.
+  - Each is reported for high (a = 5, 6) over low (a = 1, 2) as a ratio with a 95% bootstrap interval over arenas.
+  - Also reported this way: the eat and attack shares of actions, starvation and killing deaths per individual, and
+    tokens per opening by speakers under 100 and 100+.
+- **Predictions:**
+  - *Pull:* the copied state carries a costly behaviour. High a eats less or attacks more, or dies more by starvation
+    or killing, and more so at art_pay 600.
+  - *Room:* the copied state leaves less room to learn. High a has fewer tokens per opening young but not old: its
+    old-to-young ratio is higher than low a's.
+  - *Neither:* the cost sits in b, with no difference in actions or deaths.
+- **Reading:** a candidate is supported if its predicted differences hold, with the interval excluding 1, in 3 of 4
+  seeds at art_pay 600. Descriptive, not a verdict.

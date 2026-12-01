@@ -165,6 +165,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
   if(p.farms>0&&p.land&&!lown.empty()&&t%std::max(1,p.farm_every)==0)homestead();
   if(track&&p.matter&&p.irr>0&&ilin.size()!=(std::size_t)N){ilin.assign(N,-1);if(mfd.size()!=(std::size_t)N)mfd.assign(N,-1);}
   if(track)for(int s:order){const int k=ag[s].lineage;++stat[(std::size_t)k*32+act[s]];++stat[(std::size_t)k*32+22];if(ag[s].sig>0)++stat[(std::size_t)k*32+21];
+    if(!tkx.empty()&&ag[s].tka>0){long* x=&tkx[((std::size_t)k*16+ag[s].tka)*24];if(act[s]>=0&&act[s]<8)++x[act[s]];++x[8];}  // AR10-x3
     if(!lown.empty()){const int c=ag[s].y*p.L+ag[s].x;if(lown[c]==k&&irl[c]>0)++stat[(std::size_t)k*32+29];}}
   std::vector<std::pair<int,int>> neat;  // W3.3: (node cell, eater slot) this tick
   auto giv=[&](Agent& a,int s,int fc){const int q=occ[fc];  // IN1: energy to the kin agent in front
@@ -196,7 +197,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
         break;
       case 6:{const int q=occ[fc];a.energy-=p.atk_cost;
         if(q>=0&&ag[q].alive){Agent& v=ag[q];const int take=std::min(v.energy,p.atk_take);v.energy-=take;a.energy=std::min(p.ecap,a.energy+take);if(probe)peff[s]=(std::int16_t)take;
-          if(v.energy<=0){v.alive=false;occ[fc]=-1;if(probe)pdie[q]=3;if(track){++stat[(std::size_t)a.lineage*32+16];++stat[(std::size_t)v.lineage*32+20];}}}
+          if(v.energy<=0){v.alive=false;occ[fc]=-1;if(probe)pdie[q]=3;if(track){++stat[(std::size_t)a.lineage*32+16];++stat[(std::size_t)v.lineage*32+20];}if(!tkx.empty()&&v.tka>0){long* x=&tkx[((std::size_t)v.lineage*16+v.tka)*24];++x[11];x[12]+=v.age;}}}
         break;}
       case 7:if(p.matter){if(mat[fc]==1){tape[(std::size_t)fc*16+a.wpos]=kCode[code[s]];a.wpos=(a.wpos+1)&15;if(probe)peff[s]=1;}a.energy-=p.wr_cost;}  // write
         else if(p.give)giv(a,s,fc);break;  // IN1 without matter: give
@@ -232,16 +233,16 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
       if(!is_art(fc)||arest[fc]>0||heard[fc])continue;heard[fc]=1;if((artmute>>a.lineage)&1u)continue;
       if(((artmemo|artmemol)>>a.lineage)&1u){int key[3],k=1;art_key(aglyph[fc],era,key,k);std::int8_t* m=mrow(s)+2*(3*aglyph[fc]+aprog[fc]);  // the memory learns the outcome
         if(a.sig==key[aprog[fc]])m[0]=(std::int8_t)a.sig;else{if(m[0]==a.sig)m[1]=0;m[0]=0;m[1]|=(std::int8_t)(1<<a.sig);}}
-      int key[3],k=1;art_key(aglyph[fc],era,key,k);const std::size_t ls=(std::size_t)a.lineage*4;if(track)++astat[ls];
+      int key[3],k=1;art_key(aglyph[fc],era,key,k);const std::size_t ls=(std::size_t)a.lineage*4;if(track)++astat[ls];long* tx=!tkx.empty()&&a.tka>0?&tkx[((std::size_t)a.lineage*16+a.tka)*24]:nullptr;if(tx)++tx[a.age<100?13:15];
       std::size_t lb=0;if(track){if(aage.size()!=(std::size_t)p.K*18)aage.assign((std::size_t)p.K*18,0);const long born=(long)t-a.age;
         const int bin=p.art_era>0&&born<er*(long)p.art_era?5:std::min(4,a.age/100);lb=(std::size_t)a.lineage*18+3*bin;++aage[lb];}
       std::size_t lp=0;const bool ph=track&&art_ph!=0;if(ph){if(aph.size()!=(std::size_t)p.K*96)aph.assign((std::size_t)p.K*96,0);const long te=art_ph>0&&p.art_era>0?(long)t-er*(long)p.art_era:(long)t;
         lp=(std::size_t)a.lineage*96+6*std::min(15L,te/std::abs(art_ph))+2*(a.age<100?0:a.age<400?1:2);++aph[lp];}
-      if(a.sig==key[aprog[fc]]){if(++aprog[fc]>=k){a.energy=std::min(p.ecap,a.energy+p.art_pay);aprog[fc]=0;arest[fc]=(std::int16_t)p.art_rest;if(track){++astat[ls+1];astat[ls+3]+=p.art_pay;++aage[lb+1];}if(ph)++aph[lp+1];}}
-      else{aprog[fc]=0;arest[fc]=(std::int16_t)p.art_lock;if(track){++astat[ls+2];++aage[lb+2];}}}
+      if(a.sig==key[aprog[fc]]){if(++aprog[fc]>=k){a.energy=std::min(p.ecap,a.energy+p.art_pay);aprog[fc]=0;arest[fc]=(std::int16_t)p.art_rest;if(track){++astat[ls+1];astat[ls+3]+=p.art_pay;++aage[lb+1];}if(tx)++tx[a.age<100?14:16];if(ph)++aph[lp+1];}}
+      else{aprog[fc]=0;arest[fc]=(std::int16_t)p.art_lock;if(track){++astat[ls+2];++aage[lb+2];}if(tx)++tx[a.age<100?17:18];}}
     for(auto& r:arest)if(r>0)--r;}
   for(int s=0;s<p.K*p.S;++s){Agent& a=ag[s];if(!a.alive)continue;a.energy-=p.base+(a.sig>0?p.sig_cost:0);++a.age;
-    if(a.energy<=0||a.age>p.max_age){a.alive=false;occ[a.y*p.L+a.x]=-1;if(track)++stat[(std::size_t)a.lineage*32+(a.energy<=0?18:19)];if(probe)pdie[s]=a.energy<=0?1:2;}}
+    if(a.energy<=0||a.age>p.max_age){a.alive=false;occ[a.y*p.L+a.x]=-1;if(track)++stat[(std::size_t)a.lineage*32+(a.energy<=0?18:19)];if(!tkx.empty()&&a.tka>0){long* x=&tkx[((std::size_t)a.lineage*16+a.tka)*24];++x[a.energy<=0?9:10];x[12]+=a.age;}if(probe)pdie[s]=a.energy<=0?1:2;}}
   if(p.matter)run_machines();
   if(p.matter&&p.irr>0&&t%std::max(1,p.irr_decay)==std::max(1,p.irr_decay)-1)for(int c=0;c<N;++c)if(irl[c]&&!--irl[c]&&!lown.empty())lown[c]=-1;  // irrigation decays; land lapses at 0
   if(p.matter&&p.wall_decay>0)for(int c=0;c<N;++c)if(mat[c]==2&&(int)(mix(mix(p.seed^0xe40dULL)+((std::uint64_t)t<<24)+c)&0xffff)<p.wall_decay)mat[c]=0;  // erosion

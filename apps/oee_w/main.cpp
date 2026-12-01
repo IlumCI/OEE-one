@@ -204,7 +204,7 @@ void run_worlds(std::vector<w::World>& ws,evo::Rows& rows,const std::vector<evo:
           auto mut=[&](int x,std::uint64_t h){x=x?x:c.tk0;if((int)(h&255)<c.tkmu)x+=((h>>8)&1)?1:-1;return std::clamp(x,1,c.tkmax);};
           nb.tka=mut(pa.tka,h0);nb.tkb=mut(pa.tkb,mixu(h0^0xb0bULL));tkp=c.tkevo==1?nb.tka:c.tkeep;
           if(c.tkevo==3){nb.tka=1+(int)((h0>>16)%(std::uint64_t)c.tkmax);tkp=nb.tka;  // AR10-x1 assay: fidelity drawn at birth, unlinked from the parent, and expressed
-            if(ws[i].track){auto& T=ws[i].tkst;if(T.empty())T.assign((std::size_t)K*32,0);++T[(std::size_t)k*32+nb.tka];if(pa.tka>0)++T[(std::size_t)k*32+16+pa.tka];}}}
+            if(ws[i].track){auto& T=ws[i].tkst;if(T.empty()){T.assign((std::size_t)K*32,0);ws[i].tkx.assign((std::size_t)K*16*24,0);}++T[(std::size_t)k*32+nb.tka];if(pa.tka>0)++T[(std::size_t)k*32+16+pa.tka];}}}
         if(lf){const int rd=(k*nw+i)*S+s;lf->reset(rd);
           if(lrn&&(*lc)[k].teach&&bi<ws[i].parents.size()){const int K2=(*lc)[k].tk;int nm=0,rs[24],ag[24];
             if(K2>0){const w::Agent& nb0=ws[i].ag[(std::size_t)b];const int Lw=ws[i].p.L;  // SL2: the K2 oldest kin within two cells (nearest first on ties)
@@ -368,7 +368,7 @@ int main(int argc,char** argv){
 
       const w::World& Z=one[0];const int a=sw,b=1-sw;  // lineage slots of A and B
       ba[gi]=Z.biomass(a);bb[gi]=Z.biomass(b);na[gi]=Z.count(a);nb[gi]=Z.count(b);
-      if(stats){gst[gi].assign(394,0);if(!Z.tkst.empty())for(int j=0;j<32;++j){gst[gi][330+j]=Z.tkst[(std::size_t)a*32+j];gst[gi][362+j]=Z.tkst[(std::size_t)b*32+j];}if(!Z.aph.empty())for(int j=0;j<96;++j){gst[gi][138+j]=Z.aph[(std::size_t)a*96+j];gst[gi][234+j]=Z.aph[(std::size_t)b*96+j];}if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
+      if(stats){gst[gi].assign(1162,0);if(!Z.tkx.empty())for(int j=0;j<384;++j){gst[gi][394+j]=Z.tkx[(std::size_t)a*384+j];gst[gi][778+j]=Z.tkx[(std::size_t)b*384+j];}if(!Z.tkst.empty())for(int j=0;j<32;++j){gst[gi][330+j]=Z.tkst[(std::size_t)a*32+j];gst[gi][362+j]=Z.tkst[(std::size_t)b*32+j];}if(!Z.aph.empty())for(int j=0;j<96;++j){gst[gi][138+j]=Z.aph[(std::size_t)a*96+j];gst[gi][234+j]=Z.aph[(std::size_t)b*96+j];}if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
         if(!Z.kage.empty())for(int j=0;j<12;++j){gst[gi][114+j]=Z.kage[(std::size_t)a*12+j];gst[gi][126+j]=Z.kage[(std::size_t)b*12+j];}if(!Z.aage.empty())for(int j=0;j<18;++j){gst[gi][72+j]=Z.aage[(std::size_t)a*18+j];gst[gi][90+j]=Z.aage[(std::size_t)b*18+j];}for(int j=0;j<32;++j){gst[gi][j]=Z.stat[(std::size_t)a*32+j];gst[gi][32+j]=Z.stat[(std::size_t)b*32+j];}
         if(!Z.astat.empty())for(int j=0;j<4;++j){gst[gi][64+j]=Z.astat[(std::size_t)a*4+j];gst[gi][68+j]=Z.astat[(std::size_t)b*4+j];}}
       fs[gi]=ba[gi]+bb[gi]>0?(double)ba[gi]/(ba[gi]+bb[gi]):0.5;is[gi]=ig[a][0]+ig[b][0]>0?(double)ig[a][0]/(ig[a][0]+ig[b][0]):0.5;};
@@ -413,7 +413,10 @@ int main(int argc,char** argv){
           if(art_ph!=0){long ph[96]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<96;++j)ph[j]+=gst[gi][138+96*g+j];  // AR8c: by tick in era x age 0-99/100-399/400+
             std::printf(" art_by_phase(tick:tokens/openings@age0-99,100-399,400+)");for(int b=0;b<16;++b){if(!(ph[6*b]+ph[6*b+2]+ph[6*b+4]))continue;std::printf(" %d:%ld/%ld,%ld/%ld,%ld/%ld",b*std::abs(art_ph),ph[6*b],ph[6*b+1],ph[6*b+2],ph[6*b+3],ph[6*b+4],ph[6*b+5]);}}}
         if(lcfg.tkevo==3){long t[32]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<32;++j)t[j]+=gst[gi][330+32*g+j];  // AR10-x1: newborns by drawn fidelity / births by the parent's fidelity
-          std::printf(" tk_assay(fid:born/kids)");for(int f=1;f<=lcfg.tkmax;++f)std::printf(" %d:%ld/%ld",f,t[f],t[16+f]);}
+          std::printf(" tk_assay(fid:born/kids)");for(int f=1;f<=lcfg.tkmax;++f)std::printf(" %d:%ld/%ld",f,t[f],t[16+f]);
+          long x[384]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<384;++j)x[j]+=gst[gi][394+384*g+j];  // AR10-x3: by fidelity, see World::tkx
+          std::printf(" tk_probe(fid:ticks,noop,fwd,left,right,eat,repro,attack,starved,aged,killed,agesum,tokY,openY,tokO,openO,resY,resO)");
+          for(int f=1;f<=lcfg.tkmax;++f){const long* q=x+24*f;std::printf(" %d:%ld",f,q[8]);for(int j=0;j<7;++j)std::printf(",%ld",q[j]);for(int j=9;j<19;++j)std::printf(",%ld",q[j]);}}
         std::printf("\n");}}
     if(curve>0){std::printf("curve");for(int c=0;c<nc;++c){double m=0;for(int gi=0;gi<G;++gi)m+=cv[gi][c];std::printf(" %d:%.3f",(c+1)*curve,m/G);}std::printf("\n");}
     std::printf("mean_shareA %.4f\n",sf/G);
