@@ -2325,3 +2325,32 @@ Ratios are high (a = 5, 6) over low (a = 1, 2), with 95% bootstrap intervals ove
     channel, not to AR10's champions.
   - *Not confirmed:* at these champions' payoff and base fidelity the habit cost is too small to show. This would be
     consistent with AR10-x1's LT3 extension, neutral in 4 of 6.
+
+### AR10-x7 verdict: unclear (2026-12-01 23:38 UTC; docs/results/ar10/x1/x7_stats.txt, x7_verdict.txt)
+
+Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excludes 1.
+
+| LT3 seed | law only: s [95%] | habits only: s [95%] | repro share K / B | eat share K / B | futile share of eats K / B |
+|---|---|---|---|---|---|
+| 1 | +0.044 [+0.005, +0.084] | +0.000 [-0.036, +0.036] | 1.012 / 0.926* | 1.003 / 1.128* | 1.002 / 1.070* |
+| 2 | +0.024 [-0.011, +0.058] | -0.010 [-0.043, +0.025] | 1.001 / 0.888* | 0.996 / 1.135* | 0.999 / 1.073* |
+| 3 | +0.028 [-0.015, +0.076] | -0.031 [-0.059, -0.002] | 1.007 / 0.935* | 0.996 / 1.130* | 1.006 / 1.053* |
+| 4 | +0.006 [-0.026, +0.039] | -0.033 [-0.066, +0.001] | 0.989 / 0.927* | 1.001 / 1.060* | 0.996 / 1.026* |
+| 5 | +0.019 [-0.022, +0.061] | -0.018 [-0.049, +0.015] | 0.996 / 0.941* | 0.987* / 1.137* | 1.003 / 1.079* |
+| 6 | +0.000 [-0.039, +0.041] | +0.080 [+0.039, +0.122] | 1.010 / 0.939* | 0.997 / 1.200* | 1.000 / 1.105* |
+
+- **Unclear as pre-registered.** The split is confirmed in 1 of 6 seeds (seed 3) and refuted in 1 of 6 (seed 6).
+- **The behaviour of copied habits is the same in 6 of 6 seeds:**
+  - repro share 0.89–0.94;
+  - eat share 1.06–1.20;
+  - futile share of eats 1.03–1.11.
+  - Copying more of the law changes none of these (0.99–1.01).
+- **Its cost in offspring is small and inconsistent** at these champions' trained payoff. s for habits ranges from
+  −0.033 to +0.080. s for the law ranges from 0.000 to +0.044, with the interval above 0 in 1 of 6.
+- **Reading, as fixed: not confirmed.** At the culture champions' payoff and base fidelity, the cost of stale habits is
+  too small to show. This is consistent with AR10-x1's LT3 extension.
+- **Taken with AR10-x4 and x6:**
+  - Copied habits are always stale.
+  - Whether staleness costs offspring depends on the stakes and on the champion: it costs at art_pay 600 in 4 of 4
+    AR10 champions, and in 3 of 4 at their trained payoff.
+  - The law is always free to copy, with a small gain at best.
