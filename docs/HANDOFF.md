@@ -21,8 +21,8 @@ Nothing lives only in the container any more.
 | Working notes, drafts and chart sources from the session | docs/notes/session_2026-12-01/ |
 | Run directories (logs, checkpoints, genomes) | branch run-data, data/<runs dir>/<run>/ (xz tar parts + SHA256SUMS + files.txt) |
 | Binaries used for the runs | run-data data/runs8/_bin/ (oee_w_v1 … v42); the commit of each is in the run's cmd.txt comment |
-| The session's scratch space (old checkpoints, source drops, papers) | run-data data/scratch/ (chunks sp_NN) |
-| Old build outputs and reports | run-data data/build_extra/ |
+| The session's scratch space (old checkpoints, source drops, papers) | run-data data/runs_scratch/sp_01 … sp_07 |
+| Old report folders from build/ and the launch-video project | run-data data/runs_extra/build_reports, data/runs_extra/brag-output |
 
 Restore any run with `tools/storage/restore_run.sh runs8/w2b5_LT3_s1` (or any data/ path). It fetches only that
 run's parts.
