@@ -38,6 +38,17 @@
 ./oee_w_v41
 ./oee_w_v41.commit
 ./oee_w_v42
+./oee_w_v42.commit
+./oee_w_v43
+./oee_w_v43.commit
+./oee_w_v44
+./oee_w_v44.commit
+./oee_w_v45
+./oee_w_v45.commit
+./oee_w_v46
+./oee_w_v46.commit
+./oee_w_v47
+./oee_w_v47.commit
 ./oee_w_v5
 ./oee_w_v6
 ./oee_w_v7
