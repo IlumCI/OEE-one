@@ -1,0 +1,29 @@
+== w2b6_LT3_s1 (-S 64 -regrow 8 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 300 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 3 -life_teach 1 -life_tkeep 3)
+(K) champion e1000 vs founder e0: late newborn tokens/opening 6.73 vs 5.78, G 0.152 [0.015, 0.286] fail
+(F) champion vs founder solo: log ratio 0.1899 (se 1.4478, t 0.13, wins 11/16)
+== w2b6_LT3_s1_e1000 (descriptive)
+  intact  newborn early 9.85(771) late 6.73(2364) | age400+ early 7.97(86) late 6.32(745)
+  intact newborn slope log(late/early) -0.382 [-0.514, -0.289]
+  noteach newborn early 23.72(131) late 15.47(131) | age400+ early 7.36(97) late 7.18(39)
+  noteach newborn slope -0.427 [-0.896, -0.077]
+  (T) D 0.045 [-0.345, 0.507] fail
+  (R) Q -0.065 [-0.771, 0.248] fail (late taught newborns 6.73 vs late untaught 400+ 7.18)
+== whole era
+tick	champion:newborn	champion:400+	founder:newborn	founder:400+
+0	16.07(747)	7.59(69)	13.67(883)	6.53(34)
+625	7.94(1451)	6.80(293)	6.45(1976)	7.64(89)
+1250	6.85(1957)	6.28(590)	5.87(2454)	6.36(326)
+1875	6.23(2062)	6.06(822)	5.53(2741)	6.05(512)
+2500	6.17(2231)	5.73(971)	5.50(2717)	5.91(564)
+3125	5.90(2392)	5.93(989)	5.45(2743)	5.74(570)
+3750	5.70(2375)	5.68(1139)	5.26(2756)	5.69(696)
+4375	5.55(2365)	5.53(1229)	5.07(2958)	5.28(798)
+5000	5.56(2505)	5.71(1181)	5.12(2885)	5.26(811)
+5625	5.29(2428)	5.49(1309)	4.98(2871)	4.96(925)
+6250	5.28(2514)	5.17(1406)	5.04(2854)	5.31(814)
+6875	5.27(2515)	5.46(1319)	5.00(2836)	5.15(877)
+7500	5.13(2487)	5.63(1343)	5.03(2862)	5.26(867)
+8125	5.30(2470)	5.41(1304)	5.06(2834)	5.26(881)
+8750	5.21(2520)	5.26(1310)	5.16(2805)	5.00(925)
+9375	5.27(2486)	5.41(1376)	5.03(2839)	5.03(956)
+w2b6_LT3_s1:1000:4
