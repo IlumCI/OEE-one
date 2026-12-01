@@ -101,7 +101,8 @@ struct WParams{
   int art_e0=0;    // tournaments only (not saved): the arena's laws start at era art_e0 (analysis of genetic tracking)  // AR6: 1 gives every key exactly art_kmax tokens (0: lengths 1..3 drawn 4:2:1, capped by art_kmax)
 };
 
-struct Agent{int x=0,y=0,dir=0,energy=0,age=0,lineage=0;bool alive=false;std::uint64_t id=0;int sig=0,wpos=0;};
+struct Agent{int x=0,y=0,dir=0,energy=0,age=0,lineage=0;bool alive=false;std::uint64_t id=0;int sig=0,wpos=0;
+  int tka=0,tkb=0;};  // AR10: heritable fidelity allele and a neutral marker allele (0: a founder, read as LifeCfg::tk0)
 
 // W3 machine instruction bytes (BFF core plus world operations); every other byte does nothing
 extern const std::uint8_t kCode[16];
