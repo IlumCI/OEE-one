@@ -1573,3 +1573,22 @@ repeats every pattern:
   - They live better alone than learning-only and evolution-only lineages, and lose that when teaching is switched
     off.
   - Head to head, fights still decide in some seeds (seed 2 loses 0.40); seeds 1 and 3 win 0.73–0.96.
+
+### AR9 interim: cannot pass (2026-12-01 04:50 UTC; docs/results/ar9/w2b6_LT3_s{1,2}.txt)
+
+| Seed | (K) late newborns, champion / founder; G [95%] | (F) champion against founder alone | Whole-era newborn plateau, champion / founder | Reseeds by epoch 1,000 |
+|---|---|---|---|---|
+| 1 | 6.73 / 5.78; +0.15 [+0.02, +0.29], fail | +0.19 (t 0.13), fail | 5.2 / 5.0 | 6 |
+| 2 | 7.01 / 6.10; +0.14 [+0.06, +0.25], fail | +1.88 (t 2.91), pass | 5.7 / 5.3 | 0 |
+
+- **(K) fails in 2 of 2 seeds, so AR9 cannot pass.**
+  - Even where knowledge pays, the evolved champion's newborns hold no more of the law than its random founder's.
+  - They hold slightly less.
+  - Seed 3 (about 06:45 UTC) decides whether the kill is met.
+- **Evolution itself works there (seed 2):** the champion holds e^1.88, about 6.5 times, its founder's biomass alone.
+- **A confound in (K), noted after the results.**
+  - The fitter champion fills its world with more agents, which crowd the artifacts.
+  - That raises tokens per opening whatever an agent knows, and (K) cannot separate the two.
+  - The whole-era plateaus nearly match (5.2–5.7 against 5.0–5.3): evolution changed knowledge little either way.
+- **In this world individual learning is already strong.** Untaught agents aged 400+ reach about 7 tokens per opening,
+  so teaching adds less than in the AR6 world (seed 1: D +0.05, Q −0.07).
