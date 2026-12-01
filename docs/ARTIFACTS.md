@@ -1769,3 +1769,34 @@ Newborn tokens per opening in the last 2,500 ticks, at each fidelity set at test
 - **Change of law.** Not measured on seeds 4–6: the from-scratch control was run only for seeds 1–3.
 - 17:04 UTC: L seed 6, the same way, with 2 threads (checked from epoch 1,560; resumed at epoch 1,570). It goes to 4
   threads when LT seed 6 ends (runs8/boost.log).
+
+### AR8 (b) extension verdict (2026-12-01 17:35 UTC; docs/results/ar8/w2b5_{L,LT,LT3}_s{1..6}.txt, verdict_6seeds.txt)
+
+All nine extension runs finished by 17:28 UTC, before the 22:00 cut-off, and every one was scored.
+
+| Seed | LT noteach alone (t) | LT vs L alone (t) | LT newborns / L's | LT3 noteach alone (t) | LT3 vs L alone (t) | LT3 newborns / L's |
+|---|---|---|---|---|---|---|
+| 1 | −1.74 | +2.46 | 36.5 / 58.0 | −3.56 | +1.66 | 14.8 / 58.0 |
+| 2 | −5.07 | +0.12 | 26.7 / 40.2 | −4.76 | +3.85 | 17.1 / 40.2 |
+| 3 | −3.97 | +3.29 | 24.7 / 40.5 | −3.77 | +5.20 | 17.7 / 40.5 |
+| 4 | −5.31 | −3.54 | 24.1 / 25.2 | −3.04 | −0.43 | 12.9 / 25.2 |
+| 5 | −2.77 | −1.21 | 33.8 / 32.6 | −4.71 | +2.81 | 16.6 / 32.6 |
+| 6 | −2.13 | +1.88 | 32.4 / 48.1 | −3.86 | +0.48 | 24.3 / 48.1 |
+
+- **LT: fail.** At six seeds the bar is 4 of 6 for each criterion:
+  - noteach alone holds in 3 of 6;
+  - beats L alone holds in 2 of 6;
+  - newborns below L's hold in 5 of 6.
+  - Half-fidelity teaching is used in some seeds, but its lineages do not reliably live better than learning-only ones.
+- **LT3: the pre-registered verdict (pass, seeds 1–3) stands.** The protocol fixed that seeds 4–6 are only reported
+  for LT3, as it was not in the grey zone.
+- **LT3 over six seeds:**
+  - teaching is used in 6 of 6 seeds (noteach alone t from −3.04 to −4.76);
+  - newborns know more than L's in 6 of 6;
+  - LT3 beats L alone in only 3 of 6 (seeds 2, 3 and 5), and in 1 of the 3 new seeds;
+  - head to head, it beats L in 5 of 6.
+- **Reading.**
+  - Robust: teaching at 7/8 is used, so switching it off costs the lineage fitness alone in every seed.
+  - Not robust: that LT3 lineages live better alone than learning-only lineages.
+  - The earlier one-line summary "culture pays in fitness" should be read with this.
+- **L: fail.** This is the seeds 1–3 verdict; on seeds 4–6, freeze alone t < −3 holds in 1 of 3.
