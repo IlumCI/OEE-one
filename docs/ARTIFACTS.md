@@ -1868,3 +1868,8 @@ to branch run-data filled the disk again. The disk guard stopped it at 394 MB fr
     evolved mean.
 - **What a pass would mean, and would not.** A pass means that, given a heritable channel, selection raises its
   fidelity from 1/2. It does not mean evolution invented the channel; that is a later step.
+- **Later, 18:35 UTC: the rest of runs8 is uploaded too.** The 125 older folders went up with the fixed tool, with
+  local copies kept:
+  - w1k, w1l, w2a5–w2a9, w2ar, w2b1–w2b4 and w4l runs;
+  - calibration folders.
+  - Every runs8 folder is now on run-data (tip a70b874, checked by name), except the AR10 runs, which are running.
