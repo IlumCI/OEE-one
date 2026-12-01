@@ -1724,3 +1724,19 @@ knowledge line, so without L files that criterion could not count for seeds 4–
 - It does not beat L alone: −0.10 (t −3.54). L lives better alone in this seed.
 - Head to head it beats L, 0.97 (t 62.1).
 - Newborns: 24.1 tokens per opening (ages 0–99). L's comparison follows when L seed 4 is scored.
+
+**AR8 (b) extension, seed 4 complete (2026-12-01 13:40 UTC; docs/results/ar8/w2b5_{L,LT,LT3}_s4.txt).**
+- **LT seed 4:**
+  - noteach alone t −5.31: pass;
+  - against L alone t −3.54: fail;
+  - newborns 24.1 tokens per opening, against L's 25.2: pass (narrowly).
+- **LT over seeds 1–4:** noteach 3, beats L alone 2, newborns below L 4.
+  - The verdict is taken at 6 seeds, with a bar of 4 for each criterion.
+  - Beats L alone therefore needs seeds 5 and 6 both to pass.
+- **LT3 seed 4, reported only:**
+  - noteach alone t −3.04;
+  - against L alone t −0.43;
+  - newborns 12.9 against L's 25.2;
+  - keephalf head to head 0.57 (t 1.45).
+  - LT3's verdict stays the pre-registered one from seeds 1–3 (pass). tools/w/ar6_verdict.sh counts every seed on
+    disk, so its LT3 line over 4–6 seeds is not the verdict.
