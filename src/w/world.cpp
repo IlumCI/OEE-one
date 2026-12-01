@@ -165,7 +165,7 @@ void World::tick(const std::int8_t* const* logits,std::vector<int>& born){
   if(p.farms>0&&p.land&&!lown.empty()&&t%std::max(1,p.farm_every)==0)homestead();
   if(track&&p.matter&&p.irr>0&&ilin.size()!=(std::size_t)N){ilin.assign(N,-1);if(mfd.size()!=(std::size_t)N)mfd.assign(N,-1);}
   if(track)for(int s:order){const int k=ag[s].lineage;++stat[(std::size_t)k*32+act[s]];++stat[(std::size_t)k*32+22];if(ag[s].sig>0)++stat[(std::size_t)k*32+21];
-    if(!tkx.empty()&&ag[s].tka>0){long* x=&tkx[((std::size_t)k*16+ag[s].tka)*24];if(act[s]>=0&&act[s]<8)++x[act[s]];++x[8];}  // AR10-x3
+    if(!tkx.empty()&&ag[s].tka>0){long* x=&tkx[((std::size_t)k*16+ag[s].tka)*24];if(act[s]>=0&&act[s]<8)++x[act[s]];++x[8];if(futile(s,act[s])){++x[19];if(act[s]==4)++x[20];}}  // AR10-x3 (x6: futile actions 19, futile eats 20)
     if(!lown.empty()){const int c=ag[s].y*p.L+ag[s].x;if(lown[c]==k&&irl[c]>0)++stat[(std::size_t)k*32+29];}}
   std::vector<std::pair<int,int>> neat;  // W3.3: (node cell, eater slot) this tick
   auto giv=[&](Agent& a,int s,int fc){const int q=occ[fc];  // IN1: energy to the kin agent in front

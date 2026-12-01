@@ -417,8 +417,8 @@ int main(int argc,char** argv){
         if(lcfg.tkevo==3){long t[32]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<32;++j)t[j]+=gst[gi][330+32*g+j];  // AR10-x1: newborns by drawn fidelity / births by the parent's fidelity
           std::printf(" tk_assay(fid:born/kids)");for(int f=1;f<=lcfg.tkmax;++f)std::printf(" %d:%ld/%ld",f,t[f],t[16+f]);
           long x[384]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<384;++j)x[j]+=gst[gi][394+384*g+j];  // AR10-x3: by fidelity, see World::tkx
-          std::printf(" tk_probe(fid:ticks,noop,fwd,left,right,eat,repro,attack,starved,aged,killed,agesum,tokY,openY,tokO,openO,resY,resO)");
-          for(int f=1;f<=lcfg.tkmax;++f){const long* q=x+24*f;std::printf(" %d:%ld",f,q[8]);for(int j=0;j<7;++j)std::printf(",%ld",q[j]);for(int j=9;j<19;++j)std::printf(",%ld",q[j]);}}
+          std::printf(" tk_probe(fid:ticks,noop,fwd,left,right,eat,repro,attack,starved,aged,killed,agesum,tokY,openY,tokO,openO,resY,resO,futile,futeat)");
+          for(int f=1;f<=lcfg.tkmax;++f){const long* q=x+24*f;std::printf(" %d:%ld",f,q[8]);for(int j=0;j<7;++j)std::printf(",%ld",q[j]);for(int j=9;j<21;++j)std::printf(",%ld",q[j]);}}
         std::printf("\n");}}
     if(curve>0){std::printf("curve");for(int c=0;c<nc;++c){double m=0;for(int gi=0;gi<G;++gi)m+=cv[gi][c];std::printf(" %d:%.3f",(c+1)*curve,m/G);}std::printf("\n");}
     std::printf("mean_shareA %.4f\n",sf/G);

@@ -165,7 +165,7 @@ struct World{
   // know more than one born early (knowledge carried across generations). art_ph < 0: bins of -art_ph ticks of game time
   // (across eras: what happens when the law changes)
   std::vector<long> aph;int art_ph=0;
-  std::vector<long> tkx;  // AR10-x3 probe (with tkst): per lineage x fidelity 24 slots: actions 0-7, agent-ticks 8, starved 9, aged 10, killed 11, age sum at death 12, art tokens/openings/resets young (<100) 13/14/17, old 15/16/18
+  std::vector<long> tkx;  // AR10-x3 probe (with tkst): per lineage x fidelity 24 slots: actions 0-7, agent-ticks 8, starved 9, aged 10, killed 11, age sum at death 12, art tokens/openings/resets young (<100) 13/14/17, old 15/16/18, futile actions 19, futile eats 20 (AR10-x6)
   std::vector<long> tkst;  // AR10-x1 assay (-tk_evo 3, track only, not saved): per lineage [1..16] newborns by drawn fidelity, [17..32] births by the parent's
   // AR1 per cell (with p.art; saved): artifact glyph (-1 none), lock progress, rest ticks left; astat (analysis, track):
   // per lineage tokens spoken to artifacts, openings, resets, energy gained

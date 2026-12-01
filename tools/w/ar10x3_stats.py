@@ -4,13 +4,13 @@
 # (a=5,6) over low (a=1,2): ratios of pooled measures with a 95% bootstrap interval over arenas (10,000, fixed seed).
 # Usage: tools/w/ar10x3_stats.py FILE...
 import sys,random
-C=['born','kids','ticks','noop','fwd','left','right','eat','repro','attack','starved','aged','killed','agesum','tokY','openY','tokO','openO','resY','resO']
+C=['born','kids','ticks','noop','fwd','left','right','eat','repro','attack','starved','aged','killed','agesum','tokY','openY','tokO','openO','resY','resO','futile','futeat']
 def ld(p):
   D={}
   for l in open(p):
     f=l.split()
-    if len(f)!=22:continue
-    D.setdefault(int(f[0]),{})[int(f[1])]=dict(zip(C,map(int,f[2:])))
+    if len(f) not in (22,24):continue  # 24 with v46's futile counters (AR10-x6)
+    D.setdefault(int(f[0]),{})[int(f[1])]=dict(zip(C,list(map(int,f[2:]))+[0,0]))
   return D
 def sm(D,ar,fs):
   t=dict.fromkeys(C,0)
@@ -29,7 +29,8 @@ M=[('w offspring/individual',lambda t:dv(t['kids'],t['born'])),('L agent-ticks/i
    ('tokens/1000 agent-ticks',lambda t:1e3*dv(t['tokY']+t['tokO'],t['ticks'])),
    ('tokens/opening <100',lambda t:dv(t['tokY'],t['openY'])),('tokens/opening 100+',lambda t:dv(t['tokO'],t['openO'])),
    ('openings/individual',lambda t:dv(t['openY']+t['openO'],t['born'])),
-   ('old/young tokens per opening',lambda t:dv(dv(t['tokO'],t['openO']),dv(t['tokY'],t['openY'])))]
+   ('old/young tokens per opening',lambda t:dv(dv(t['tokO'],t['openO']),dv(t['tokY'],t['openY']))),
+   ('futile action share',lambda t:dv(t['futile'],t['ticks'])),('futile share of eats',lambda t:dv(t['futeat'],t['eat']))]
 for p in sys.argv[1:]:
   D=ld(p);ar=sorted(D);rg=random.Random(12345);bs=[[] for _ in M]
   for _ in range(10000):

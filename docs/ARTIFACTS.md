@@ -2192,3 +2192,53 @@ cause.
   - *Remedy:* the next evolution run (AR11) uses a learner that counts births and keeps a single heritable fidelity.
   - *Mechanism not supported:* the cost is in the habits but not from this reward term. AR11 then separates the
     fidelities instead.
+
+### AR10-x5 verdict: mechanism not supported, no remedy (2026-12-01 23:13 UTC; docs/results/ar10/x1/x5_stats.txt, x5_verdict.txt)
+
+s values with 95% intervals; the repro-share ratio is high over low, and * marks an interval that excludes 1.
+
+| Seed, art_pay | habits only, energy reward (x4) | habits only, births kept (x5) | full, energy reward (x3) | full, births kept (x5) | repro share ratio, habits: x4 / x5 |
+|---|---|---|---|---|---|
+| 1, 150 | +0.013 [-0.022, +0.048] | +0.015 [-0.023, +0.058] | +0.052 [+0.013, +0.096] | +0.007 [-0.035, +0.052] | 0.969* / 0.969* |
+| 2, 150 | -0.063 [-0.096, -0.028] | -0.054 [-0.095, -0.010] | -0.048 [-0.079, -0.015] | -0.047 [-0.086, -0.005] | 0.892* / 0.894* |
+| 3, 150 | -0.045 [-0.082, -0.008] | -0.020 [-0.065, +0.025] | -0.055 [-0.099, -0.009] | -0.032 [-0.072, +0.007] | 0.908* / 0.931* |
+| 4, 150 | -0.070 [-0.099, -0.039] | -0.011 [-0.041, +0.021] | -0.015 [-0.046, +0.017] | +0.004 [-0.028, +0.037] | 0.914* / 0.935* |
+| 1, 600 | -0.080 [-0.114, -0.046] | -0.061 [-0.094, -0.027] | -0.047 [-0.080, -0.013] | -0.030 [-0.070, +0.009] | 0.940* / 0.986 |
+| 2, 600 | -0.067 [-0.098, -0.033] | -0.074 [-0.114, -0.035] | -0.106 [-0.138, -0.074] | -0.070 [-0.109, -0.027] | 0.917* / 1.064* |
+| 3, 600 | -0.115 [-0.155, -0.072] | -0.066 [-0.100, -0.029] | -0.121 [-0.151, -0.088] | -0.048 [-0.087, -0.005] | 0.907* / 1.058* |
+| 4, 600 | -0.134 [-0.166, -0.101] | -0.117 [-0.146, -0.087] | -0.155 [-0.185, -0.125] | -0.114 [-0.143, -0.083] | 0.897* / 1.019 |
+
+- **Mechanism, as pre-registered: not supported (0 of 3).** At art_pay 600, s_B rose by +0.019, −0.007 and +0.049 in
+  seeds 1–3, against the +0.05 required. Seed 3 misses by 0.001.
+- **Remedy: no (0 of 3).** Full fidelity stays selected against when births count as kept: s_F at art_pay 600 is
+  −0.030, −0.070, −0.048 and −0.114.
+- **What the reward change did do:**
+  - It removed the shift from reproducing that copied habits carry. Arm B's repro-share ratio at art_pay 600 went from
+    0.91–0.94 to 0.99–1.06.
+  - But the offspring cost stayed. High habit fidelity still eats more (1.04–1.08) and starves more (1.02–1.05,
+    interval above 1 in 3 of 4). It lives shorter (0.95–0.99) and has fewer births per tick (0.93–0.96).
+- **Reading, as fixed before the runs:** the cost is in the habits, but not from this reward term. AR11 separates the
+  fidelities.
+- **Open question, which AR10-x6 measures:** why copied habits cost a newborn energy. The candidate is that they are
+  stale: a newborn acts on its parent's contingencies, for example eating where the parent fed, and these misfire in its
+  own situation.
+
+### AR10-x6: are copied habits stale? (protocol fixed 2026-12-01, before the runs; commit time below)
+
+- **Assay:** v46, which adds two counters by fidelity to v45. Futile actions are actions that would have no effect in
+  the current state (World::futile). Futile eats are eats that would take nothing.
+  - Without the assay, v46 prints the same as v45.
+  - With the assay, it matches v45 apart from the two added fields (checked on seed 1, arena 1005).
+- **Subjects:** AR10 champions, seeds 1–4, epoch 1,000. 64 held-out arenas, 2,000 ticks, side A.
+- **Conditions:**
+  - arm B (`-tk_split 2`) at art_pay 600, with the energy reward;
+  - arm B at art_pay 600 with births kept (`-life_repro 1`);
+  - full fidelity at art_pay 150, as trained.
+- **Statistic:** the futile share of eats and the futile share of all actions, high (5, 6) over low (1, 2), with a
+  95% bootstrap interval over arenas.
+- **Stale habits supported if** the futile share of eats is higher at high fidelity, with the interval above 1, in 3 of
+  4 seeds in both arm-B conditions. Otherwise not supported.
+- **Reading, fixed now.**
+  - *Supported:* copied action synapses carry the parent's contingencies, which misfire in a newborn's situation. The
+    channel should carry knowledge, not habits. AR11 separates them, and a habit fidelity is expected to fall.
+  - *Not supported:* the energy cost of copied habits is not from futile eating; it is unexplained here.
