@@ -93,8 +93,16 @@ Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Res
     eating.
   - Cause, as far as tested: the learner's reward is its own energy, and reproduction is not plastic and spends
     energy.
-- **x5.** Does a learner whose reward counts a birth's energy as kept (`-life_repro 1`, test time) remove the habit
-  cost? The verdict is in docs/ARTIFACTS.md.
+- **x5 (not supported).** A learner whose reward counts a birth's energy as kept (`-life_repro 1`, test time) loses
+  the habits' pull away from reproducing, but the cost of copied habits remains.
+- **x6 (stale habits supported, 4 of 4).** Copied habits raise the futile share of eats by 3–6% and of all actions by
+  3–7%. A newborn acts on its parent's contingencies.
+- **AR11 (running since 23:22 UTC on 12-01, runs8/w2b8_HF2_s1..4, v47, `-tk_evo 4`).** Separate heritable fidelities
+  for habits (H, log column 15) and the law (K, column 19), with the marker B (column 16).
+  - Verdict: `tools/w/ar11_verdict.sh 1000`, then 2000.
+  - To resume, restore the runs from run-data, then
+    `setsid nohup tools/w/queue.sh 4 runs8/w2b8_HF2_s* >> runs8/queue.log 2>&1 &`.
+  - The binary is runs8/oee_w_v47 (run-data data/runs8/_bin), or a build of commit 8bc420f.
 - **Binaries:** runs8/oee_w_v43 (assay), v44 (probe counters) and v45 (`-tk_split`). Each prints the same as its
   predecessor for every existing mode (checked byte for byte). They are in runs8/_bin with their .commit files, uploaded
   at the end of the session.
