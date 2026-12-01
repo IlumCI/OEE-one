@@ -2308,3 +2308,20 @@ Ratios are high (a = 5, 6) over low (a = 1, 2), with 95% bootstrap intervals ove
   more, lives shorter and leaves fewer young (AR10-x3, x5).
 - **Reading, as fixed:** the channel should carry knowledge, not habits. AR11, already running, separates the two
   fidelities. Its habit fidelity should fall.
+
+### AR10-x7: does the split hold in the AR8c culture champions? (protocol fixed 2026-12-01, before the runs; commit time below)
+
+- **Assay:** AR10-x4's split (v46, `-tk_evo 3 -tk_split 1|2`) on the LT3 champions of AR8c (runs8/w2b5_LT3_s1..6,
+  epoch 2,000).
+  - They play in their training world (tools/w/wflags.sh: payoff 150).
+  - The part whose fidelity is not drawn keeps their trained 7/8.
+  - 64 held-out arenas, 2,000 ticks, side A.
+- **All six seeds decide:**
+  - *split confirmed:* s_B < 0 with the interval below 0, and s_K ≥ s_B + 0.05, in 4 of 6;
+  - *refuted:* s_K ≤ s_B in 4 of 6;
+  - *unclear:* otherwise.
+- **Reading, fixed now.**
+  - *Confirmed:* the decomposition holds in champions trained at a fixed 7/8 fidelity. The habit cost belongs to the
+    channel, not to AR10's champions.
+  - *Not confirmed:* at these champions' payoff and base fidelity the habit cost is too small to show. This would be
+    consistent with AR10-x1's LT3 extension, neutral in 4 of 6.
