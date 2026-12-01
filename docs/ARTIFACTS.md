@@ -2278,3 +2278,33 @@ single heritable allele sees their sum and did not rise in AR10. AR11 gives each
     was descriptive only. Its runs stay resumable from run-data.
   - This session stops the AR11 runs at about 02:10 UTC and uploads them to run-data.
   - The next session restores them, resumes them bit-exactly, and runs `tools/w/ar11_verdict.sh 1000`, then 2000.
+
+### AR10-x6 result: copied habits are stale (2026-12-01 23:25 UTC; docs/results/ar10/x1/x6_stats.txt)
+
+Ratios are high (a = 5, 6) over low (a = 1, 2), with 95% bootstrap intervals over 64 arenas.
+
+| Seed | Condition | futile share of eats | futile share of actions | eat share | w (offspring) |
+|---|---|---|---|---|---|
+| 1 | habits only, art_pay 600 | 1.058 [1.046, 1.071] | 1.046 [1.037, 1.056] | 1.090 [1.073, 1.106] | 0.920 [0.886, 0.954] |
+| 2 | habits only, art_pay 600 | 1.046 [1.034, 1.058] | 1.039 [1.027, 1.051] | 1.073 [1.055, 1.091] | 0.933 [0.902, 0.967] |
+| 3 | habits only, art_pay 600 | 1.031 [1.022, 1.041] | 1.049 [1.037, 1.060] | 1.084 [1.067, 1.100] | 0.885 [0.845, 0.928] |
+| 4 | habits only, art_pay 600 | 1.048 [1.039, 1.058] | 1.034 [1.027, 1.042] | 1.058 [1.042, 1.074] | 0.866 [0.834, 0.899] |
+| 1 | habits only, art_pay 600, births kept | 1.053 [1.042, 1.065] | 1.039 [1.030, 1.048] | 1.077 [1.062, 1.091] | 0.939 [0.906, 0.973] |
+| 2 | habits only, art_pay 600, births kept | 1.033 [1.022, 1.044] | 1.045 [1.034, 1.056] | 1.047 [1.031, 1.063] | 0.926 [0.886, 0.965] |
+| 3 | habits only, art_pay 600, births kept | 1.046 [1.036, 1.056] | 1.065 [1.054, 1.076] | 1.068 [1.050, 1.086] | 0.934 [0.900, 0.971] |
+| 4 | habits only, art_pay 600, births kept | 1.032 [1.022, 1.042] | 1.039 [1.032, 1.047] | 1.036 [1.019, 1.053] | 0.883 [0.854, 0.913] |
+| 1 | full fidelity, art_pay 150 | 1.063 [1.052, 1.073] | 1.054 [1.046, 1.063] | 1.093 [1.085, 1.101] | 1.052 [1.013, 1.096] |
+| 2 | full fidelity, art_pay 150 | 1.038 [1.028, 1.048] | 1.041 [1.032, 1.050] | 1.071 [1.060, 1.083] | 0.952 [0.921, 0.985] |
+| 3 | full fidelity, art_pay 150 | 1.039 [1.029, 1.049] | 1.071 [1.060, 1.082] | 1.078 [1.066, 1.091] | 0.945 [0.901, 0.991] |
+| 4 | full fidelity, art_pay 150 | 1.044 [1.034, 1.055] | 1.038 [1.031, 1.045] | 1.055 [1.045, 1.065] | 0.985 [0.954, 1.017] |
+
+- **Stale habits supported.**
+  - At high habit fidelity, the futile share of eats is higher, with the interval above 1, in 4 of 4 seeds with the
+    energy reward and 4 of 4 with births kept.
+  - The futile share of all actions is higher in 12 of 12 seed × condition cases (1.03–1.07).
+  - The same holds for full fidelity at the trained payoff.
+- **What copied habits do.** A newborn that keeps more of its parent's action synapses acts on its parent's
+  contingencies. It eats more often and more often where there is nothing to take, and wastes energy. It then starves
+  more, lives shorter and leaves fewer young (AR10-x3, x5).
+- **Reading, as fixed:** the channel should carry knowledge, not habits. AR11, already running, separates the two
+  fidelities. Its habit fidelity should fall.
