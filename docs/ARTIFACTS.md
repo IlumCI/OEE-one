@@ -1952,3 +1952,35 @@ assay measures the selection gradient on fidelity directly, with lineage and dri
     that N·s ≫ 1.
 - **Reported, not deciding, if time allows.** The same assay on the AR8c LT3 champions (seeds 1–6, epoch 2,000), and
   on AR10 seeds 1–3 with 6,000-tick games.
+
+### AR10-x1 verdict: mixed (2026-12-01 22:12 UTC; tools/w/ar10x1_stats.py; docs/results/ar10/x1/verdict.txt)
+
+| Seed | Newborns | w(1) … w(6): offspring per individual by drawn fidelity | s = w(5,6)/w(1,2) − 1 [95%] | Slope of w on a [95%] | Outcome |
+|---|---|---|---|---|---|
+| 1 | 54,467 | 0.845 0.876 0.902 0.918 0.921 0.890 | +0.052 [+0.013, +0.096] | +0.011 [+0.003, +0.019] | selected |
+| 2 | 54,567 | 0.940 0.920 0.880 0.871 0.896 0.875 | −0.048 [−0.079, −0.015] | −0.012 [−0.019, −0.004] | neutral (misses −0.05) |
+| 3 | 49,829 | 0.936 0.863 0.871 0.888 0.834 0.866 | −0.055 [−0.099, −0.009] | −0.012 [−0.022, −0.002] | against |
+| 4 (reported) | 88,801 | 0.923 0.951 0.919 0.951 0.915 0.932 | −0.015 [−0.046, +0.017] | −0.001 [−0.008, +0.006] | neutral |
+
+- **Mixed: selected in seed 1, neutral in seed 2, against in seed 3.** No outcome reaches 2 of 3.
+- **No reading was fixed in advance for a mixed verdict.** What the data show is this:
+  - The gradient on fidelity is small in every seed: |s| ≤ 0.10 at the 95% bounds.
+  - Its sign depends on the champion: up in seed 1, down in seeds 2 and 3, flat in seed 4.
+  - A newborn that keeps 63/64 of its parent's learned synapses, instead of 1/2, knows the law several times better. In
+    the AR8c sweep that is 23 → 5.7 tokens per opening. In the smoke-test game, random fidelity gave 12.7 tokens per
+    opening, against 24.7 when every newborn kept 1/2.
+  - That newborn has at most about 10% more or fewer offspring, and which way it goes depends on the champion.
+- **What this says about AR10.**
+  - Fidelity did not rise because the world pays the receiver of knowledge little and inconsistently in offspring.
+  - In small, near-clonal populations, a gradient of a few percent whose sign changes as the genome evolves cannot
+    drive a trait up.
+  - The neutral marker took the same drift without any gradient.
+- **What the world runs out of.** It is not the capacity to carry knowledge: knowledge is carried (AR8c). It is the
+  reproductive return on received knowledge. Before any new heritable parameter (rates, islands), the next step is on
+  the world:
+  - make knowing the law decide offspring for the individual who knows it;
+  - for example, artifact energy as a larger share of income;
+  - or a law that changes within a life, so that a newborn's inherited knowledge is worth more than its own guessing.
+  - Then repeat this assay as the screen: s ≥ +0.10 in 2 of 3 champions before any evolution run.
+- Side B equals side A in every arena: the mirrored game is an exact mirror, so each arena is one game. Pooling A and B,
+  as written, leaves every ratio unchanged.
