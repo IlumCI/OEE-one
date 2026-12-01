@@ -1630,3 +1630,11 @@ zero-size files, temporary checkpoints). Run data is not uploaded from this cont
 (T) D −0.54 [−0.81, −0.32] and (R) Q −0.49 [−0.85, −0.13]. Late taught newborns use 8.9 tokens per opening, against
 14.6 for untaught agents aged 400+. Generated arenas pass too (D −0.83, Q −0.53). One of the three new seeds has
 passed; confirmation needs 2 of 3, and seeds 5 and 6 finish at about 12:00–12:30 UTC.
+
+**AR8c replication, seed 5, and verdict: confirmed (2026-12-01 12:10 UTC; docs/results/ar8c/w2b5_LT3_s5.txt).**
+Seed 5 passes both criteria: (T) D −0.59 [−0.79, −0.41] and (R) Q −0.57 [−0.69, −0.44]. Late taught newborns use 12.3
+tokens per opening, against 21.6 for untaught agents aged 400+. Generated arenas pass too (D −0.54, Q −0.72). Over the
+whole era, taught newborns fall from 25.0 to 7.8 tokens per opening; untaught newborns stay at 28–35.
+- **Verdict: confirmed.** (T) and (R) hold in seeds 4 and 5, so in 2 of the 3 new seeds: the rule fixed on 2026-11-30
+  at 17:18 UTC. Seed 6 cannot change the verdict. It finishes at about 12:15 UTC and is reported either way.
+- With seeds 1–3, AR8c holds on 5 of 5 scored seeds, in training-world and generated arenas.
