@@ -71,6 +71,23 @@ incidents of 2026-12-01.
   3. Run `setsid nohup tools/w/queue.sh 4 runs8/w2b7_HF_s* >> runs8/queue.log 2>&1 &`. Each run continues from
      its ck.bin.
 
+## After the AR10 kill: the fidelity assays (AR10-x1 to x3, 2026-12-01 22:08–23:00 UTC)
+
+Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Results are in docs/results/ar10/x1/.
+
+- **The assay.** `-tk_evo 3` (v43 and later, tournaments only): every newborn draws its fidelity at random and
+  expresses it. Offspring are counted by fidelity, and since fidelity is randomised, the comparison is causal.
+  - `tools/w/ar10x1.sh BIN RUN EPOCH` runs 64 held-out arenas. Set `X="-art_pay 600"` to change the world at test
+    time and `TICKS=6000` for longer games.
+  - `tools/w/ar10x1_stats.py FILE...` computes s with its bootstrap interval.
+  - `tools/w/ar10x3.sh` and `tools/w/ar10x3_stats.py` (v44) add counts by fidelity: actions, deaths, lifespan, and
+    artifact tokens and openings by age.
+- **x1 (mixed).** The gradient on fidelity is small (|s| ≤ 0.1), and its sign depends on the champion.
+- **x2 (no lever).** Raising the energy per opening turns the gradient against fidelity in every champion.
+- **x3 (descriptive).** Where the cost falls; see docs/ARTIFACTS.md.
+- **Binaries:** runs8/oee_w_v43 (assay) and v44 (assay with probe counters). Both print the same as v42 for every
+  existing mode (checked byte for byte). They are archived with the runs8 binaries.
+
 ## Paused work that can be resumed
 
 - **runs3:** Geb L80 scale runs, paused at checkpoints (CLAUDE.md, Long runs).
