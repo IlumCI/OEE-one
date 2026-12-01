@@ -1985,7 +1985,7 @@ assay measures the selection gradient on fidelity directly, with lineage and dri
 - Side B equals side A in every arena: the mirrored game is an exact mirror, so each arena is one game. Pooling A and B,
   as written, leaves every ratio unchanged.
 
-### AR10-x2: does the gradient on fidelity follow the payoff for knowledge? (protocol fixed 2026-12-01 22:16 UTC, before the runs)
+### AR10-x2: does the gradient on fidelity follow the payoff for knowledge? (protocol fixed 2026-12-01 22:13 UTC in commit ca6b81d, before the runs)
 
 AR10-x1 found the gradient small, with a sign that depends on the champion. The diagnosis is that the world pays the
 receiver of knowledge little. If that is right, raising the payoff for knowing the law should raise s in every champion.
