@@ -1653,3 +1653,7 @@ whole era, taught newborns fall from 25.0 to 7.8 tokens per opening; untaught ne
   - If the champion is better (G's interval entirely below 0) in at least 2 of 3, the correction is weakened:
     evolution improved the capacity in those seeds, and the report says so.
 - **Output:** docs/results/ar8c/founders_s456.txt. It runs at nice 5 beside the extension runs (minutes of compute).
+- **Also queued (descriptive, same scripts):** AR8c-x 5–7 on LT3 seeds 4–6:
+  - the fidelity sweep, greedy speech and slow learners;
+  - runs8/ar8c_extra_456.sh, one seed at a time, started only once a core is free;
+  - outputs docs/results/ar8c/{fidelity,greedy,slow}_s{4,5,6}.txt.
