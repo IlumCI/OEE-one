@@ -31,7 +31,9 @@ def ci(f):
   for _ in range(2000):
     s=[rng.randrange(16) for _ in range(16)];x=f(s)
     if x==x:v.append(x)
+  if not v:return float('nan'),float('nan'),0  # no data (e.g. the untaught population died out)
   v.sort();return v[int(0.025*len(v))],v[int(0.975*len(v))-1],len(v)
+vd=lambda x,hi:"n/a (no data)" if x!=x or hi!=hi else("PASS" if hi<0 else "fail")
 def show(nm,a):
   r=[]
   for w,c in ((E,0),(L,0),(E,2),(L,2)):
@@ -43,5 +45,5 @@ print("  intact newborn slope log(late/early) %.3f [%.3f, %.3f]"%(s,lo,hi))
 if N:
   print("  "+show("noteach",N))
   sn=slope(N,ks);lo,hi,m=ci(lambda q:slope(N,q));print("  noteach newborn slope %.3f [%.3f, %.3f]"%(sn,lo,hi))
-  D=s-sn;lo,hi,m=ci(lambda q:slope(A,q)-slope(N,q));print("  (T) D %.3f [%.3f, %.3f] %s"%(D,lo,hi,"PASS" if hi<0 else "fail"))
-  Q=qv(A,N,ks);lo,hi,m=ci(lambda q:qv(A,N,q));print("  (R) Q %.3f [%.3f, %.3f] %s (late taught newborns %.2f vs late untaught 400+ %.2f)"%(Q,lo,hi,"PASS" if hi<0 else "fail",tpo(A,ks,L,0)[0],tpo(N,ks,L,2)[0]))
+  D=s-sn;lo,hi,m=ci(lambda q:slope(A,q)-slope(N,q));print("  (T) D %.3f [%.3f, %.3f] %s"%(D,lo,hi,vd(D,hi)))
+  Q=qv(A,N,ks);lo,hi,m=ci(lambda q:qv(A,N,q));print("  (R) Q %.3f [%.3f, %.3f] %s (late taught newborns %.2f vs late untaught 400+ %.2f)"%(Q,lo,hi,vd(Q,hi),tpo(A,ks,L,0)[0],tpo(N,ks,L,2)[0]))
