@@ -1638,3 +1638,18 @@ whole era, taught newborns fall from 25.0 to 7.8 tokens per opening; untaught ne
 - **Verdict: confirmed.** (T) and (R) hold in seeds 4 and 5, so in 2 of the 3 new seeds: the rule fixed on 2026-11-30
   at 17:18 UTC. Seed 6 cannot change the verdict. It finishes at about 12:15 UTC and is reported either way.
 - With seeds 1–3, AR8c holds on 5 of 5 scored seeds, in training-world and generated arenas.
+
+### AR8c-x 9: random founders on the replication seeds (protocol fixed 2026-12-01 12:12 UTC, before running; descriptive with a stated reading)
+
+- **Why.** The correction in AR8c-x 8 says random founders accumulate as well as the evolved champions. It is the main
+  caveat on AR8c and rests on seeds 1–3, so it is checked on seeds 4–6.
+- **Test.** The epoch-0 genome (the random founder) of LT3 seeds 4–6, with the LT3 flags (teaching at 7/8).
+  - It is measured by AR8c's (T) and (R) on the same 16 training-world arenas, intact against nobody teaches.
+  - G = log(late newborn tokens per opening of the champion at epoch 2,000 / of the founder), with a 95% bootstrap
+    interval over arenas (tools/w/ar8c_g.py; its PASS label means the champion is better).
+- **Reading, fixed now:**
+  - The correction holds on the new seeds if, in at least 2 of 3, the founder's newborns accumulate ((R) passes) and
+    the champion is not better than the founder (G's interval is not entirely below 0).
+  - If the champion is better (G's interval entirely below 0) in at least 2 of 3, the correction is weakened:
+    evolution improved the capacity in those seeds, and the report says so.
+- **Output:** docs/results/ar8c/founders_s456.txt. It runs at nice 5 beside the extension runs (minutes of compute).
