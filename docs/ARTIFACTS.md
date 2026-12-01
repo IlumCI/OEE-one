@@ -1625,3 +1625,8 @@ repeats every pattern:
 on branch run-data used a blob-less clone. Its commit fetched archived blobs on demand and filled the disk for a
 few seconds. The clone was deleted at once; no run was writing, and none was affected (checked: logs, stderr,
 zero-size files, temporary checkpoints). Run data is not uploaded from this container while runs need the disk.
+
+**AR8c replication, seed 4 (2026-12-01 09:46 UTC; docs/results/ar8c/w2b5_LT3_s4.txt).** It passes both criteria:
+(T) D −0.54 [−0.81, −0.32] and (R) Q −0.49 [−0.85, −0.13]. Late taught newborns use 8.9 tokens per opening, against
+14.6 for untaught agents aged 400+. Generated arenas pass too (D −0.83, Q −0.53). One of the three new seeds has
+passed; confirmation needs 2 of 3, and seeds 5 and 6 finish at about 12:00–12:30 UTC.
