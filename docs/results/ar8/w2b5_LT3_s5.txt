@@ -1,1 +1,11 @@
 == runs8/w2b5_LT3_s5 (-S 64 -regrow 16 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 3 -life_teach 1 -life_tkeep 3)
+keephalf	2000	0.4929	0.0661	-0.11	8/16
+keephalf_solo	2000	-0.1797	0.0501	-3.59	3/16
+noteach	2000	0.4585	0.0496	-0.84	8/16
+noteach_solo	2000	-0.4541	0.0964	-4.71	0/16
+freeze	2000	0.3480	0.0664	-2.29	5/16
+freeze_solo	2000	-0.6745	0.1502	-4.49	0/16
+vs_E	-life_b	
+vs_E_solo	-life_b	
+vs_L	runs8/w2b5_L_s5	0.9455	0.0309	14.44	16/16
+vs_L_solo	runs8/w2b5_L_s5	0.2402	0.0856	2.81	12/16
