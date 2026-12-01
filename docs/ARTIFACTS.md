@@ -1800,3 +1800,16 @@ All nine extension runs finished by 17:28 UTC, before the 22:00 cut-off, and eve
   - Not robust: that LT3 lineages live better alone than learning-only lineages.
   - The earlier one-line summary "culture pays in fitness" should be read with this.
 - **L: fail.** This is the seeds 1–3 verdict; on seeds 4–6, freeze alone t < −3 holds in 1 of 3.
+
+**Incident and fix, 2026-12-01 17:35 UTC (no effect on runs; none was running).** The upload of the AR run folders
+to branch run-data filled the disk again. The disk guard stopped it at 394 MB free, and the scratch copy was deleted.
+- **Cause, now identified.** archive_runs.sh committed with the porcelain `git commit` inside its blob-less clone.
+  The commit's tree step checks that every object in the index exists, so it downloaded every archived blob on the
+  branch. This was also the cause at 07:15.
+- **Fix in tools/storage/archive_runs.sh.**
+  - The clone's promisor setting is removed after the trees-only fetch, so a missing blob is an error, never a
+    download.
+  - The commit is made with `git write-tree --missing-ok` and `git commit-tree`.
+  - The push uses no thin pack.
+- **Test.** runs8/w2b6_LT3_s1 was uploaded with the fix: disk use flat, and the branch tip went from 360 to 363
+  files, with every earlier file kept.
