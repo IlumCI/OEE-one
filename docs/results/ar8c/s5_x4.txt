@@ -1,0 +1,8 @@
+G s5 (LT3 vs L+teach): late newborn tokens/opening 12.29 vs 12.79, G -0.040 [-0.200, 0.103] fail
+== w2b5_L_s5 + teaching 7/8 at test time
+  intact  newborn early 22.37(430) late 12.79(908) | age400+ early 17.71(83) late 11.43(420)
+  intact newborn slope log(late/early) -0.559 [-0.685, -0.452]
+  noteach newborn early 30.66(316) late 34.91(316) | age400+ early 24.38(56) late 22.30(154)
+  noteach newborn slope 0.130 [-0.009, 0.240]
+  (T) D -0.689 [-0.844, -0.510] PASS
+  (R) Q -0.556 [-0.836, -0.299] PASS (late taught newborns 12.79 vs late untaught 400+ 22.30)

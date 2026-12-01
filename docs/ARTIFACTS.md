@@ -1740,3 +1740,11 @@ knowledge line, so without L files that criterion could not count for seeds 4–
   - keephalf head to head 0.57 (t 1.45).
   - LT3's verdict stays the pre-registered one from seeds 1–3 (pass). tools/w/ar6_verdict.sh counts every seed on
     disk, so its LT3 line over 4–6 seeds is not the verdict.
+
+**Operations, 2026-12-01 15:14 UTC (no effect on results).** LT seed 6 was restarted from its checkpoint with 2 threads
+when L seed 5 freed a core, so that the extension finishes well before the 22:00 cut-off.
+- Resume is bit-exact at any thread count (docs/WORLD.md; tests/w).
+- tools/w/boost.sh checked this first on scratch copies of the epoch-610 checkpoint: 3 epochs with 1 and 2 threads gave
+  identical logs, wall-time column excluded.
+- The run resumed at epoch 620 and lost no epochs. Its log records "# resumed at epoch 620, threads 2", and cmd.txt is
+  unchanged.
