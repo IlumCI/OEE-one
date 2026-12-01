@@ -20,3 +20,13 @@ At the trigger:
    and copy the PNGs from the tool-results folder to docs/report/; link them in the markdown.
 5. docs/HANDOFF.md: fill "State at the handoff" (AR10 epochs, Δ, snapshot path, what is still running).
 6. Commit and push; reply to the owner with a few lines and the link.
+
+Update 2026-12-01 23:50 UTC (after AR10-x1..x7 and the start of AR11):
+- Done before the trigger: AR10 snapshot + final state + binaries v1-v47 on run-data (tip 45d6155); PNGs in
+  docs/report/ (ar8c_era, ar8c_fidelity, ar10_alleles, ar10x_forest, ar10x4_split); export pipeline
+  docs/notes/session_2026-12-01/report_export.py (reads the last export's base64 from the session transcript).
+- At the trigger: date chip 2026-12-02; status table from scratch/status_table.md (AR11 row filled); export ->
+  docs/REPORT_2026-12-02.md; commit.
+- At ~01:50: stop AR11 at checkpoints (no PAUSED file: the next session resumes it), upload runs8/w2b8_HF2_s1..4 with
+  KEEP=1 ANY=1, check names on run-data, AR11 interim chart (charts/ar11_chart.py), HANDOFF AR11_STATE, re-export,
+  commit, reply to the owner with the link.
