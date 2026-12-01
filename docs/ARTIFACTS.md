@@ -1767,3 +1767,5 @@ Newborn tokens per opening in the last 2,500 ticks, at each fidelity set at test
 - **Slow learners at 2^-7.** Taught newborns end at 20.2, 23.2 and 35.4 tokens, against 35.5, 33.8 and 48.0 with
   nobody teaching. Teaching makes up for slow learning in 6 of 6 seeds.
 - **Change of law.** Not measured on seeds 4–6: the from-scratch control was run only for seeds 1–3.
+- 17:04 UTC: L seed 6, the same way, with 2 threads (checked from epoch 1,560; resumed at epoch 1,570). It goes to 4
+  threads when LT seed 6 ends (runs8/boost.log).
