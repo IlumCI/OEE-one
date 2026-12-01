@@ -2309,7 +2309,7 @@ Ratios are high (a = 5, 6) over low (a = 1, 2), with 95% bootstrap intervals ove
 - **Reading, as fixed:** the channel should carry knowledge, not habits. AR11, already running, separates the two
   fidelities. Its habit fidelity should fall.
 
-### AR10-x7: does the split hold in the AR8c culture champions? (protocol fixed 2026-12-01, before the runs; commit time below)
+### AR10-x7: does the split hold in the AR8c culture champions? (protocol fixed 2026-12-01 23:28 UTC in commit c5a9e33, before the runs)
 
 - **Assay:** AR10-x4's split (v46, `-tk_evo 3 -tk_split 1|2`) on the LT3 champions of AR8c (runs8/w2b5_LT3_s1..6,
   epoch 2,000).
