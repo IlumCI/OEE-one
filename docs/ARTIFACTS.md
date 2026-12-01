@@ -1813,3 +1813,16 @@ to branch run-data filled the disk again. The disk guard stopped it at 394 MB fr
   - The push uses no thin pack.
 - **Test.** runs8/w2b6_LT3_s1 was uploaded with the fix: disk use flat, and the branch tip went from 360 to 363
   files, with every earlier file kept.
+
+**Upload done, and one more disk incident (2026-12-01 17:58 UTC).**
+- **Upload.** All 33 run folders behind this report are on branch run-data (tip a000adb, 466 files), with their
+  local copies kept:
+  - runs8/w2b5_{L,LT,LT3}_s{1..6};
+  - runs8/w2b6_LT3_s{1,2,3};
+  - runs8/w2b0_{E,L,LT,LT3}_s{1,2,3}.
+  - Restore any of them with tools/storage/restore_run.sh.
+- **Incident.** Checking the upload afterwards, `git ls-tree -l` in a blob-less clone read blob sizes and so
+  downloaded the archived blobs. It filled the disk for under a minute before it was stopped.
+  - No run was active, and nothing else was affected.
+  - Rule added to CLAUDE.md: in a blob-less clone of run-data, read only names and trees, never blob sizes or
+    contents.

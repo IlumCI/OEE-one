@@ -62,5 +62,8 @@
 - Finished runs are archived to branch `run-data` automatically by the supervisor (AUTO_ARCHIVE=1;
   tools/storage/archive_runs.sh, log in <runs>/archive.log; a run followed by an unfinished yoked run waits)
   and replaced by a stub (finished, exit_code, ARCHIVED). KEEP=1 uploads a copy without removing. Restore before analysis or resume: tools/storage/restore_run.sh RUNDIR.
+- In a blob-less clone of run-data read names and trees only (ls-tree without -l, rev-parse); anything that reads a blob
+  (ls-tree -l, show, diff, porcelain commit) downloads the archive and fills the disk. archive_runs.sh commits with
+  write-tree --missing-ok and no promisor remote for this reason.
 - presence of finished runs may be packed (presence.xz, tools/storage/pack_runs.sh); analysis reads both,
   unpack before resuming.
