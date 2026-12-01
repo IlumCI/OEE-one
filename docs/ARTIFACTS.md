@@ -2087,7 +2087,7 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
   - That push crowds out reproduction, which a learner rewarded by energy never favours.
   - Copying more of the parent's state copies the law, which pays, and the push, which costs.
 
-### AR10-x4: does the cost sit in the copied behaviour and the benefit in the copied knowledge? (protocol fixed 2026-12-01, before the runs; time in the commit)
+### AR10-x4: does the cost sit in the copied behaviour and the benefit in the copied knowledge? (protocol fixed 2026-12-01 22:37 UTC in commit 6c5f578, before the runs)
 
 - **Assay:** AR10-x3 (v45, `-tk_evo 3`, with the probe counters) plus `-tk_split`. Without `-tk_split`, v45 prints
   the same as v44 (checked on seed 1, arena 1005, art_pay 150 and 600).
