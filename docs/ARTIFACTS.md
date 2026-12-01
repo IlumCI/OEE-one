@@ -1826,3 +1826,45 @@ to branch run-data filled the disk again. The disk guard stopped it at 394 MB fr
   - No run was active, and nothing else was affected.
   - Rule added to CLAUDE.md: in a blob-less clone of run-data, read only names and trees, never blob sizes or
     contents.
+
+### AR10: does teaching fidelity evolve when it is heritable? (protocol fixed 2026-12-01 18:27 UTC, before any run)
+
+- **Question.** AR9 and AR8c-x 8–9 found that evolution did not build the capacity for culture: teaching fidelity was
+  fixed by design. Here fidelity is heritable. Does selection in the world raise it?
+- **Prediction from current work.**
+  - Montrey and Shultz (2020, arXiv:2010.02439): high-fidelity social learning evolves when traits are complex,
+    individual learning is cheap and abundant, and the problem is hard. All three hold here: a law of 8 keys of 3
+    tokens, and the fast learner.
+  - Le (2026, arXiv:2611.10986): only environmental change makes plasticity pay; a social channel only permits it.
+    Here the law changes every 10,000 ticks, which is 50 epochs.
+- **Design (runs8/oee_w_v42, commit 0cb318f; existing modes unchanged).**
+  - Every agent carries two alleles in 1..6: a fidelity allele A and a neutral marker B.
+  - A newborn inherits both from its parent. Each mutates by ±1 with probability 8/256 per birth, independently,
+    and is kept in 1..6.
+  - A sets how much of its parent's learned synapses the newborn keeps: 1 − 2^−A (1/2 at A = 1, 7/8 at A = 3,
+    63/64 at A = 6). B does nothing.
+  - Founders carry A = B = 1, teaching at 1/2: the LT setting.
+  - World: LT's training world (w2b5_LT flags) plus `-tk_evo 1 -tk_mu 8 -tk0 1 -tk_max 6`; 2,000 epochs.
+  - Runs: seeds 1–4, runs8/w2b7_HF_s{1..4}.
+  - Selection acts only through survival and reproduction in the persistent training world. The ES evolves the
+    networks as before.
+- **Control: the marker.**
+  - B shares A's genealogy and its mutation opportunities exactly. Its mean is therefore what A's mean would be
+    without selection: drift plus the upward drift at the floor of 1.
+  - Δ = mean(A) − mean(B) over living agents; log columns 15 and 16, with counts in 17 and 18.
+- **Checks before launch.**
+  - Existing modes are byte-identical to v41: training log and checkpoint, and two tournament modes.
+  - With -tk_evo 1, 12 epochs straight, 10 epochs plus a resume to 12, and 2 threads give identical logs and
+    checkpoints.
+- **Criteria.** The decision uses seeds 1–3; seed 4 is reported.
+  - Statistic: Δ averaged over the log lines of epochs 901–1,000.
+  - **Pass** if Δ ≥ +0.5 in at least 2 of 3 seeds: selection raised fidelity beyond drift.
+  - **Kill** if Δ ≤ 0 in at least 2 of 3 seeds.
+  - **Otherwise**, the same rule on epochs 1,901–2,000 decides, with no further extension.
+- **Reported, descriptive:**
+  - A and B by epoch;
+  - population and fitness;
+  - AR8c knowledge measures of the epoch-1,000 and epoch-2,000 champions, with fidelity set at test time to the
+    evolved mean.
+- **What a pass would mean, and would not.** A pass means that, given a heritable channel, selection raises its
+  fidelity from 1/2. It does not mean evolution invented the channel; that is a later step.
