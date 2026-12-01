@@ -2120,3 +2120,48 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
   - At the end of the file, bash read the edited bytes and printed a syntax error. That is the content of
     docs/results/ar10/x1/lt3_*.err and *_t6000.err.
   - Every output file is complete (64 arenas × 12 lines), and the statistics read all 64 arenas.
+
+### AR10-x4 verdict: split confirmed (2026-12-01 22:53 UTC; docs/results/ar10/x1/x4_stats.txt, x4_verdict.txt)
+
+Arm K draws fidelity for the symbol head (knowledge of the law). Arm B draws it for the action synapses (learned habits).
+Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excludes 1.
+
+| Seed, art_pay | arm K: s [95%] | arm B: s [95%] | repro share K / B | eat share K / B | openings K / B |
+|---|---|---|---|---|---|
+| 1, 150 | +0.036 [+0.000, +0.074] | +0.013 [-0.022, +0.048] | 1.014 / 0.969* | 0.997 / 1.104* | 1.105* / 1.051 |
+| 2, 150 | +0.027 [-0.005, +0.060] | -0.063 [-0.096, -0.028] | 0.997 / 0.892* | 1.000 / 1.076* | 1.058 / 1.086* |
+| 3, 150 | +0.006 [-0.043, +0.056] | -0.045 [-0.082, -0.008] | 1.006 / 0.908* | 1.000 / 1.077* | 1.061 / 1.098* |
+| 4, 150 | +0.068 [+0.029, +0.107] | -0.070 [-0.099, -0.039] | 1.019* / 0.914* | 1.000 / 1.072* | 1.136* / 1.040 |
+| 1, 600 | -0.007 [-0.042, +0.030] | -0.080 [-0.114, -0.046] | 1.002 / 0.940* | 1.003 / 1.090* | 1.030 / 1.016 |
+| 2, 600 | +0.033 [-0.006, +0.072] | -0.067 [-0.098, -0.033] | 0.995 / 0.917* | 1.002 / 1.073* | 1.091* / 1.051 |
+| 3, 600 | +0.022 [-0.020, +0.066] | -0.115 [-0.155, -0.072] | 1.009 / 0.907* | 0.993 / 1.084* | 1.009 / 1.010 |
+| 4, 600 | +0.019 [-0.013, +0.050] | -0.134 [-0.166, -0.101] | 1.008 / 0.897* | 1.004 / 1.058* | 1.033 / 0.994 |
+
+- **Confirmed in 3 of 3 deciding seeds at art_pay 600:** s_B < 0 with its interval below 0, and s_K ≥ s_B + 0.05.
+  Seed 4 agrees.
+- **Arm K: fidelity on knowledge only.**
+  - s is −0.007 to +0.068. Its interval includes 0 in 6 of 8 and lies above 0 in 2 (seed 4 at 150; seed 1 at 150 is
+    borderline).
+  - Repro share and eat share are unchanged (0.99–1.02), and openings are higher (1.01–1.14).
+  - Copied knowledge is used and costs nothing. It pays little in offspring.
+- **Arm B: fidelity on habits only.**
+  - s is −0.134 to +0.013. Its interval lies below 0 in 7 of 8, and the cost is larger at art_pay 600 in 4 of 4.
+  - Repro share is lower (0.89–0.97) and eat share higher (1.06–1.10) in 8 of 8.
+  - The AR10-x3 pattern sits entirely in the copied action synapses.
+- **Reading, as fixed before the runs.**
+  - One fidelity carries two things: knowledge that pays little, and a learned bias toward eating over reproducing
+    that costs offspring.
+  - A single heritable fidelity allele sees their sum, which is near zero or negative. A higher payoff makes the
+    learner's energy rewards larger, which strengthens the bias and drives the sum further down.
+  - This is why AR10's allele did not rise.
+- **Why the bias arises.** This is inferred from the learner's definition and is consistent with x2–x4.
+  - The learner's reward is the agent's own energy change, and reproduction is not plastic.
+  - So lifetime learning reinforces energy-gaining actions at reproduction's expense.
+  - The learner's objective (energy) is not evolution's (offspring). Teaching then passes the mismatch on with the
+    knowledge.
+- **What follows for the design:**
+  - transmit knowledge and habits with separate heritable fidelities (AR11, below);
+  - or give the learner a reward that counts offspring, evolved or built in (LL2's evolved reward is the existing
+    mechanism).
+- Montrey and Shultz (2020, arXiv:2010.02439) find that high-fidelity transmission evolves when copying is cheap and
+  the copied trait is adaptive. Here, part of what is copied is maladaptive.
