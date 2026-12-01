@@ -1,0 +1,8 @@
+./PAUSED
+./archive/egg_0.bin
+./archive/egg_25.bin
+./archive/egg_50.bin
+./ck.bin
+./cmd.txt
+./log.txt
+./stderr.txt
