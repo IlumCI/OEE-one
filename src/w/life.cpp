@@ -15,6 +15,9 @@ void Life::reset(int r){const std::size_t n=(std::size_t)nl*J;std::fill(W.begin(
 void Life::inherit(int rd,int rs,int keep){const std::size_t n=(std::size_t)nl*J;
   for(std::size_t i=0;i<n;++i){const std::int32_t w=W[rs*n+i];W[rd*n+i]=keep<=1?w>>1:w-(w>>keep);e[rd*n+i]=0;}b[rd]=b[rs];
   if(nc){for(int j=0;j<nc;++j){const std::int32_t w=C[(std::size_t)rs*nc+j];C[(std::size_t)rd*nc+j]=keep<=1?w>>1:w-(w>>keep);}hp[rd]=0;}}  // TD: the critic is taught alike
+void Life::inherit2(int rd,int rs,int ka,int ks){const std::size_t n=(std::size_t)nl*J,na_=(std::size_t)na*J;
+  for(std::size_t i=0;i<n;++i){const std::int32_t w=W[rs*n+i];const int k=i<na_?ka:ks;W[rd*n+i]=k<=1?w>>1:w-(w>>k);e[rd*n+i]=0;}b[rd]=b[rs];
+  if(nc){for(int j=0;j<nc;++j){const std::int32_t w=C[(std::size_t)rs*nc+j];C[(std::size_t)rd*nc+j]=ka<=1?w>>1:w-(w>>ka);}hp[rd]=0;}}
 void Life::inherit_mean(int rd,const int* rs,int n,int keep){const std::size_t m=(std::size_t)nl*J;std::int64_t bs=0;
   for(std::size_t i=0;i<m;++i){std::int64_t s=0;for(int q=0;q<n;++q)s+=W[(std::size_t)rs[q]*m+i];const std::int32_t w=(std::int32_t)(s/n);W[(std::size_t)rd*m+i]=keep<=1?w>>1:w-(w>>keep);e[(std::size_t)rd*m+i]=0;}
   for(int q=0;q<n;++q)bs+=b[rs[q]];b[rd]=(std::int32_t)(bs/n);

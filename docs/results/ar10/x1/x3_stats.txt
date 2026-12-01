@@ -1,0 +1,136 @@
+x3_s1_pay150.txt (64 arenas)
+  w offspring/individual         low    0.8603 high    0.9052 ratio 1.052 [1.013, 1.096] *
+  L agent-ticks/individual       low  152.3167 high  157.7265 ratio 1.036 [1.013, 1.059] *
+  b births/1000 agent-ticks      low    5.6483 high    5.7391 ratio 1.016 [0.987, 1.049]  
+  eat share                      low    0.2705 high    0.2956 ratio 1.093 [1.085, 1.101] *
+  attack share                   low    0.0939 high    0.0930 ratio 0.990 [0.956, 1.025]  
+  repro share                    low    0.0529 high    0.0511 ratio 0.967 [0.947, 0.987] *
+  fwd share                      low    0.3351 high    0.3221 ratio 0.961 [0.953, 0.969] *
+  starved/individual             low    0.4760 high    0.4588 ratio 0.964 [0.947, 0.981] *
+  killed/individual              low    0.3441 high    0.3445 ratio 1.001 [0.974, 1.029]  
+  aged/individual                low    0.1042 high    0.1130 ratio 1.084 [1.013, 1.164] *
+  mean age at death              low  148.8717 high  154.4022 ratio 1.037 [1.012, 1.063] *
+  tokens/1000 agent-ticks        low   36.4340 high   37.1772 ratio 1.020 [1.006, 1.035] *
+  tokens/opening <100            low   17.5380 high   14.8996 ratio 0.850 [0.807, 0.893] *
+  tokens/opening 100+            low   14.4618 high   13.0128 ratio 0.900 [0.859, 0.947] *
+  openings/individual            low    0.3550 high    0.4267 ratio 1.202 [1.142, 1.261] *
+  old/young tokens per opening   low    0.8246 high    0.8734 ratio 1.059 [0.992, 1.137]  
+x3_s2_pay150.txt (64 arenas)
+  w offspring/individual         low    0.9301 high    0.8856 ratio 0.952 [0.921, 0.985] *
+  L agent-ticks/individual       low  162.6091 high  165.6158 ratio 1.018 [1.000, 1.037]  
+  b births/1000 agent-ticks      low    5.7198 high    5.3473 ratio 0.935 [0.908, 0.962] *
+  eat share                      low    0.3303 high    0.3540 ratio 1.071 [1.060, 1.083] *
+  attack share                   low    0.1184 high    0.1110 ratio 0.937 [0.914, 0.960] *
+  repro share                    low    0.0782 high    0.0709 ratio 0.907 [0.892, 0.923] *
+  fwd share                      low    0.2702 high    0.2764 ratio 1.023 [1.009, 1.037] *
+  starved/individual             low    0.4741 high    0.4641 ratio 0.979 [0.957, 1.002]  
+  killed/individual              low    0.3493 high    0.3453 ratio 0.989 [0.962, 1.016]  
+  aged/individual                low    0.1024 high    0.1136 ratio 1.109 [1.045, 1.178] *
+  mean age at death              low  160.5310 high  163.3788 ratio 1.018 [0.999, 1.037]  
+  tokens/1000 agent-ticks        low   31.0322 high   32.0280 ratio 1.032 [1.015, 1.049] *
+  tokens/opening <100            low   18.7343 high   17.1126 ratio 0.913 [0.865, 0.966] *
+  tokens/opening 100+            low   16.0595 high   14.6711 ratio 0.914 [0.862, 0.971] *
+  openings/individual            low    0.2979 high    0.3430 ratio 1.151 [1.079, 1.224] *
+  old/young tokens per opening   low    0.8572 high    0.8573 ratio 1.000 [0.928, 1.081]  
+x3_s3_pay150.txt (64 arenas)
+  w offspring/individual         low    0.8992 high    0.8501 ratio 0.945 [0.901, 0.991] *
+  L agent-ticks/individual       low  167.7860 high  170.0675 ratio 1.014 [0.990, 1.037]  
+  b births/1000 agent-ticks      low    5.3593 high    4.9986 ratio 0.933 [0.901, 0.966] *
+  eat share                      low    0.3852 high    0.4153 ratio 1.078 [1.066, 1.091] *
+  attack share                   low    0.0886 high    0.0856 ratio 0.966 [0.935, 1.000] *
+  repro share                    low    0.0469 high    0.0426 ratio 0.909 [0.893, 0.925] *
+  fwd share                      low    0.2800 high    0.2726 ratio 0.974 [0.962, 0.986] *
+  starved/individual             low    0.4602 high    0.4581 ratio 0.995 [0.968, 1.023]  
+  killed/individual              low    0.3195 high    0.3155 ratio 0.988 [0.954, 1.025]  
+  aged/individual                low    0.1401 high    0.1436 ratio 1.025 [0.976, 1.076]  
+  mean age at death              low  164.4165 high  167.1224 ratio 1.016 [0.991, 1.041]  
+  tokens/1000 agent-ticks        low   38.8307 high   39.5513 ratio 1.019 [1.004, 1.033] *
+  tokens/opening <100            low   24.0054 high   20.7138 ratio 0.863 [0.803, 0.925] *
+  tokens/opening 100+            low   19.5700 high   16.9684 ratio 0.867 [0.813, 0.921] *
+  openings/individual            low    0.3101 high    0.3702 ratio 1.194 [1.116, 1.276] *
+  old/young tokens per opening   low    0.8152 high    0.8192 ratio 1.005 [0.921, 1.093]  
+x3_s4_pay150.txt (64 arenas)
+  w offspring/individual         low    0.9369 high    0.9232 ratio 0.985 [0.954, 1.017]  
+  L agent-ticks/individual       low  126.6019 high  129.9382 ratio 1.026 [1.009, 1.045] *
+  b births/1000 agent-ticks      low    7.4005 high    7.1047 ratio 0.960 [0.939, 0.980] *
+  eat share                      low    0.2859 high    0.3016 ratio 1.055 [1.045, 1.065] *
+  attack share                   low    0.1218 high    0.1240 ratio 1.018 [0.999, 1.037]  
+  repro share                    low    0.0709 high    0.0662 ratio 0.935 [0.923, 0.946] *
+  fwd share                      low    0.2551 high    0.2551 ratio 1.000 [0.991, 1.010]  
+  starved/individual             low    0.4742 high    0.4610 ratio 0.972 [0.957, 0.987] *
+  killed/individual              low    0.4133 high    0.4170 ratio 1.009 [0.990, 1.028]  
+  aged/individual                low    0.0426 high    0.0485 ratio 1.138 [1.059, 1.232] *
+  mean age at death              low  125.2485 high  128.4688 ratio 1.026 [1.006, 1.046] *
+  tokens/1000 agent-ticks        low   45.1100 high   46.0088 ratio 1.020 [1.006, 1.034] *
+  tokens/opening <100            low   11.6068 high   10.2972 ratio 0.887 [0.858, 0.918] *
+  tokens/opening 100+            low   10.0549 high    8.9341 ratio 0.889 [0.857, 0.921] *
+  openings/individual            low    0.5298 high    0.6259 ratio 1.181 [1.133, 1.233] *
+  old/young tokens per opening   low    0.8663 high    0.8676 ratio 1.002 [0.959, 1.044]  
+x3_s1_pay600.txt (64 arenas)
+  w offspring/individual         low    0.9420 high    0.8977 ratio 0.953 [0.920, 0.987] *
+  L agent-ticks/individual       low  136.7389 high  135.2784 ratio 0.989 [0.970, 1.008]  
+  b births/1000 agent-ticks      low    6.8887 high    6.6360 ratio 0.963 [0.938, 0.990] *
+  eat share                      low    0.2068 high    0.2252 ratio 1.089 [1.074, 1.105] *
+  attack share                   low    0.1906 high    0.1875 ratio 0.984 [0.963, 1.006]  
+  repro share                    low    0.0589 high    0.0566 ratio 0.961 [0.944, 0.978] *
+  fwd share                      low    0.2854 high    0.2795 ratio 0.979 [0.969, 0.990] *
+  starved/individual             low    0.3819 high    0.3893 ratio 1.020 [1.000, 1.038] *
+  killed/individual              low    0.4492 high    0.4474 ratio 0.996 [0.982, 1.010]  
+  aged/individual                low    0.0911 high    0.0905 ratio 0.994 [0.948, 1.042]  
+  mean age at death              low  133.4118 high  131.8243 ratio 0.988 [0.968, 1.007]  
+  tokens/1000 agent-ticks        low   34.3764 high   35.4045 ratio 1.030 [1.014, 1.046] *
+  tokens/opening <100            low   12.1260 high   11.1990 ratio 0.924 [0.890, 0.958] *
+  tokens/opening 100+            low   10.4012 high    9.8556 ratio 0.948 [0.913, 0.983] *
+  openings/individual            low    0.4227 high    0.4595 ratio 1.087 [1.037, 1.137] *
+  old/young tokens per opening   low    0.8578 high    0.8800 ratio 1.026 [0.980, 1.074]  
+x3_s2_pay600.txt (64 arenas)
+  w offspring/individual         low    0.9635 high    0.8614 ratio 0.894 [0.862, 0.926] *
+  L agent-ticks/individual       low  156.8356 high  154.9537 ratio 0.988 [0.969, 1.007]  
+  b births/1000 agent-ticks      low    6.1435 high    5.5591 ratio 0.905 [0.879, 0.932] *
+  eat share                      low    0.3042 high    0.3261 ratio 1.072 [1.056, 1.088] *
+  attack share                   low    0.1453 high    0.1392 ratio 0.959 [0.934, 0.983] *
+  repro share                    low    0.0683 high    0.0619 ratio 0.906 [0.889, 0.924] *
+  fwd share                      low    0.2628 high    0.2608 ratio 0.992 [0.974, 1.010]  
+  starved/individual             low    0.4227 high    0.4281 ratio 1.013 [0.992, 1.033]  
+  killed/individual              low    0.3977 high    0.3921 ratio 0.986 [0.965, 1.008]  
+  aged/individual                low    0.1069 high    0.1085 ratio 1.014 [0.953, 1.076]  
+  mean age at death              low  154.1342 high  152.5288 ratio 0.990 [0.968, 1.011]  
+  tokens/1000 agent-ticks        low   31.0300 high   31.9029 ratio 1.028 [1.006, 1.050] *
+  tokens/opening <100            low   19.0891 high   17.3656 ratio 0.910 [0.850, 0.973] *
+  tokens/opening 100+            low   14.9599 high   14.2130 ratio 0.950 [0.892, 1.012]  
+  openings/individual            low    0.2999 high    0.3248 ratio 1.083 [1.007, 1.165] *
+  old/young tokens per opening   low    0.7837 high    0.8185 ratio 1.044 [0.964, 1.132]  
+x3_s3_pay600.txt (64 arenas)
+  w offspring/individual         low    0.9753 high    0.8571 ratio 0.879 [0.849, 0.912] *
+  L agent-ticks/individual       low  153.1571 high  148.3721 ratio 0.969 [0.950, 0.988] *
+  b births/1000 agent-ticks      low    6.3681 high    5.7769 ratio 0.907 [0.881, 0.936] *
+  eat share                      low    0.3209 high    0.3425 ratio 1.067 [1.049, 1.086] *
+  attack share                   low    0.1476 high    0.1428 ratio 0.968 [0.943, 0.995] *
+  repro share                    low    0.0557 high    0.0506 ratio 0.908 [0.892, 0.925] *
+  fwd share                      low    0.2608 high    0.2479 ratio 0.951 [0.933, 0.969] *
+  starved/individual             low    0.4041 high    0.4127 ratio 1.021 [1.000, 1.044]  
+  killed/individual              low    0.3952 high    0.3942 ratio 0.998 [0.972, 1.025]  
+  aged/individual                low    0.1225 high    0.1171 ratio 0.956 [0.909, 1.010]  
+  mean age at death              low  150.0804 high  145.5820 ratio 0.970 [0.949, 0.992] *
+  tokens/1000 agent-ticks        low   37.1412 high   37.3129 ratio 1.005 [0.985, 1.024]  
+  tokens/opening <100            low   17.0189 high   15.6557 ratio 0.920 [0.873, 0.968] *
+  tokens/opening 100+            low   13.5487 high   12.4957 ratio 0.922 [0.866, 0.983] *
+  openings/individual            low    0.3861 high    0.4072 ratio 1.055 [0.986, 1.127]  
+  old/young tokens per opening   low    0.7961 high    0.7982 ratio 1.003 [0.932, 1.078]  
+x3_s4_pay600.txt (64 arenas)
+  w offspring/individual         low    1.0242 high    0.8656 ratio 0.845 [0.815, 0.875] *
+  L agent-ticks/individual       low  143.5221 high  138.7183 ratio 0.967 [0.952, 0.981] *
+  b births/1000 agent-ticks      low    7.1361 high    6.2396 ratio 0.874 [0.852, 0.896] *
+  eat share                      low    0.2328 high    0.2432 ratio 1.045 [1.028, 1.061] *
+  attack share                   low    0.1752 high    0.1757 ratio 1.003 [0.985, 1.021]  
+  repro share                    low    0.0885 high    0.0795 ratio 0.898 [0.886, 0.911] *
+  fwd share                      low    0.2253 high    0.2264 ratio 1.005 [0.993, 1.017]  
+  starved/individual             low    0.4228 high    0.4390 ratio 1.038 [1.024, 1.053] *
+  killed/individual              low    0.4032 high    0.3917 ratio 0.971 [0.955, 0.988] *
+  aged/individual                low    0.0959 high    0.0932 ratio 0.971 [0.932, 1.012]  
+  mean age at death              low  141.0285 high  135.9856 ratio 0.964 [0.949, 0.980] *
+  tokens/1000 agent-ticks        low   39.9565 high   40.2184 ratio 1.007 [0.994, 1.019]  
+  tokens/opening <100            low   10.5523 high    9.8925 ratio 0.937 [0.904, 0.972] *
+  tokens/opening 100+            low    8.7845 high    8.2691 ratio 0.941 [0.908, 0.978] *
+  openings/individual            low    0.6041 high    0.6251 ratio 1.035 [0.992, 1.077]  
+  old/young tokens per opening   low    0.8325 high    0.8359 ratio 1.004 [0.960, 1.050]  

@@ -2053,3 +2053,59 @@ This is a descriptive probe of the AR10-x2 reversal.
   seeds at art_pay 600. Descriptive, not a verdict.
 - **Seen before the commit:** the equivalence games (seed 1, arena 1005) and one driver check (seed 1, arena 1000,
   art_pay 150). Both arenas are among the 64.
+
+### AR10-x3 result: none of the pre-specified patterns; high fidelity knows more but reproduces less (2026-12-01 22:34 UTC; docs/results/ar10/x1/x3_stats.txt)
+
+Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excludes 1.
+
+| Seed, art_pay | w | L | b | repro share | eat share | openings | tokens/opening <100 | starved |
+|---|---|---|---|---|---|---|---|---|
+| 1, 150 | 1.052* | 1.036* | 1.016 | 0.967* | 1.093* | 1.202* | 0.850* | 0.964* |
+| 2, 150 | 0.952* | 1.018 | 0.935* | 0.907* | 1.071* | 1.151* | 0.913* | 0.979 |
+| 3, 150 | 0.945* | 1.014 | 0.933* | 0.909* | 1.078* | 1.194* | 0.863* | 0.995 |
+| 4, 150 | 0.985 | 1.026* | 0.960* | 0.935* | 1.055* | 1.181* | 0.887* | 0.972* |
+| 1, 600 | 0.953* | 0.989 | 0.963* | 0.961* | 1.089* | 1.087* | 0.924* | 1.020 |
+| 2, 600 | 0.894* | 0.988 | 0.905* | 0.906* | 1.072* | 1.083* | 0.910* | 1.013 |
+| 3, 600 | 0.879* | 0.969* | 0.907* | 0.908* | 1.067* | 1.055 | 0.920* | 1.021 |
+| 4, 600 | 0.845* | 0.967* | 0.874* | 0.898* | 1.045* | 1.035 | 0.937* | 1.038* |
+
+- **Pull** (eats less or attacks more, or dies more by starvation or killing) is not supported. High fidelity eats more in
+  8 of 8, attacks no more, and starves more in only 1 of 4 seeds at art_pay 600 by the printed bounds (2 of 4 by the
+  unrounded ones).
+- **Room** (old-to-young ratio of tokens per opening) is not supported. The interval includes 1 in 8 of 8.
+- **Neither** as written is not supported, because the actions do differ.
+- **What the data show (not pre-registered).**
+  - High-fidelity agents know more: more openings per individual in 6 of 8, and fewer tokens per opening when young
+    in 8 of 8.
+  - They choose to reproduce less often (8 of 8: 3–10% fewer) and eat more (8 of 8: 5–9% more).
+  - The cost falls on births per agent-tick (7 of 8), not on lifespan. Lifespan is equal or longer at the trained
+    payoff and 3% shorter in 2 of 4 seeds at 600.
+- **Mechanism, a hypothesis that AR10-x4 tests.**
+  - The plastic layer has two parts. The symbol head is which token to speak at an artifact: the law. The action
+    synapses bias moving, eating and attacking. Reproduction is not plastic.
+  - The learner's reward is the agent's own energy change, so its learned state pushes toward energy-gaining actions.
+  - That push crowds out reproduction, which a learner rewarded by energy never favours.
+  - Copying more of the parent's state copies the law, which pays, and the push, which costs.
+
+### AR10-x4: does the cost sit in the copied behaviour and the benefit in the copied knowledge? (protocol fixed 2026-12-01, before the runs; time in the commit)
+
+- **Assay:** AR10-x3 (v45, `-tk_evo 3`, with the probe counters) plus `-tk_split`. Without `-tk_split`, v45 prints
+  the same as v44 (checked on seed 1, arena 1005, art_pay 150 and 600).
+  - *Arm K* (`-tk_split 1`): the drawn fidelity applies to the symbol head only. The action synapses keep 1/2, the
+    trained base.
+  - *Arm B* (`-tk_split 2`): the drawn fidelity applies to the action synapses only. The symbol head keeps 1/2.
+- **Subjects:** AR10 champions, seeds 1–4, epoch 1,000, art_pay 150 and 600. 64 held-out arenas, 2,000 ticks, side A.
+- **Statistic:** s per arm, as in AR10-x1. Also reported: the AR10-x3 ratios (repro share, eat share, openings).
+- **Seeds 1–3 decide, at art_pay 600:**
+  - *split confirmed:* s_B < 0 with the interval below 0, and s_K ≥ s_B + 0.05, in 2 of 3;
+  - *refuted:* s_K ≤ s_B in 2 of 3;
+  - *unclear:* otherwise.
+- **Expected if confirmed:** repro share lower at high fidelity in arm B but not in arm K. Openings higher at high
+  fidelity in arm K.
+- **Reading, fixed now.**
+  - *Confirmed.* One fidelity carries two things: knowledge that pays, and a behavioural bias that costs. Selection on
+    a single fidelity allele sees their sum, and a higher payoff drives the sum below zero. Fidelity can then evolve
+    only if the two travel separately (one fidelity allele per part), or if the learner's reward stops pulling
+    behaviour away from reproduction.
+  - *Refuted.* The cost is not in the copied action synapses. Look next at the copied baseline and at what the symbol
+    head does besides naming the law.

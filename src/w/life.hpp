@@ -25,6 +25,7 @@ struct LifeCfg{
   int tkmu=8;    // AR10: mutation chance per birth and allele, in 1/256 (step +-1, kept in 1..tkmax)
   int tk0=1;     // AR10: the founders' allele
   int tkmax=6;   // AR10: the largest allele (6: keep 63/64)
+  int tksplit=0; // AR10-x4 (with tkevo 3): 1: the drawn fidelity applies to the symbol head only, 2: to the action synapses only (the other part keeps tkeep)
   int tk=0;      // SL2: the newborn is taught by the mean of tk kin within two cells (0: its parent only)
   int tksel=0;   // SL2 models: 0 the oldest kin, 1 the kin with the most energy (nearest first on ties)
   int obs=0;     // SL1 O: each tick an agent also learns, at half rate, from its nearest kin neighbour's action and reward
@@ -61,6 +62,7 @@ struct Life{
   void copy_row(int rd,const Life& src,int rs);  // row rd of this = row rs of src (same D, na)
   void inherit(int rd,int rs,int keep=1);        // SL1 V: row rd (a newborn) = 1 - 2^-keep of the synapses of row rs (its parent)
   void inherit_mean(int rd,const int* rs,int n,int keep=1);  // SL2: the same from the mean of rows rs[0..n-1] (n 1: inherit)
+  void inherit2(int rd,int rs,int ka,int ks);   // AR10-x4: inherit with keep ka for the action synapses, ks for the symbol head
   // adds the plastic contribution to the logits l of row r, given its features h (D int8) and raw inputs x (nx int8)
   void apply(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,const std::int8_t* x,std::int8_t* l) const;
   void apply(const LifeCfg& c,std::uint32_t msk,int r,const std::int8_t* h,std::int8_t* l) const{apply(c,msk,r,h,nullptr,l);}
