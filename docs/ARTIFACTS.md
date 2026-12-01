@@ -1490,3 +1490,22 @@ w2b5_LT3_s2_change.txt, s2_x4.txt; summary: tools/w/ar8c_summary.py). Every seed
 - **LT3 so far:** noteach 2 of 2, newborns below L's 2 of 2, beats L alone 1 of 2. Seed 3 decides the last
   criterion (about 06:00 UTC).
 - **LT** needs seed 3 to pass both noteach alone and beats L alone. Its seed 1 vs L value lies in the grey zone.
+
+**AR8 (b), LT seed 3 (2026-12-01 01:44 UTC; docs/results/ar8/w2b5_LT_s3.txt): provisional pass; extension to 6 seeds.**
+- **Seed 3 passes every LT criterion:**
+  - noteach alone −0.21 (t −3.97);
+  - beats L alone +0.26 (t 3.29), and E alone +0.24 (t 4.09);
+  - newborns at 24.7 tokens per opening against L's 40.5.
+- **Head to head it loses badly to L** (0.11, t −8.06): fights decide.
+- **LT over seeds 1–3:**
+  - noteach alone 2 of 3, beats L alone 2 of 3, newborns below L's 3 of 3: a provisional pass;
+  - but seed 1's beats-L value (t 2.46) is in the grey zone and decides the verdict.
+- **The AR6 extension rule applies:** seeds 4–6.
+  - LT seeds 4–6 (runs8/w2b5_LT_s{4,5,6}) were created and queued with L seeds 4–6 (already queued), after the LT3
+    replication.
+  - Scorer: runs8/ar8_score_ext.sh. There are no E runs for seeds 4–6, so the vs E rows are empty; they are not LT
+    criteria.
+  - The replication cut-off applies: runs not finished by 2026-12-01 22:00 UTC are reported as incomplete, and the LT
+    verdict then stays provisional.
+- **Note:** LT fails AR8c, so its knowledge does not accumulate, yet its lineages live better alone than L's.
+  Half-fidelity teaching gives newborns a head start (one step), and that alone pays.
