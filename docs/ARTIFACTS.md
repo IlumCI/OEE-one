@@ -1603,3 +1603,20 @@ repeats every pattern:
     when they pass those epochs. Leftover ck.bin.tmp files were deleted.
   - Six fresh starts made by the queue while the disk was full (L and LT seeds 4–6) were reset.
 - **The upload is not retried while runs need the disk.**
+
+### AR9 verdict: killed (2026-12-01 06:30 UTC; docs/results/ar9/w2b6_LT3_s{1,2,3}.txt)
+
+| Seed | (K) late newborns, champion / founder; G [95%] | (F) champion against founder alone | Whole-era newborn plateau, champion / founder |
+|---|---|---|---|
+| 1 | 6.73 / 5.78; +0.15 [+0.02, +0.29], fail | +0.19 (t 0.13), fail | 5.2 / 5.0 |
+| 2 | 7.01 / 6.10; +0.14 [+0.06, +0.25], fail | +1.88 (t 2.91), pass | 5.7 / 5.3 |
+| 3 | 7.30 / 6.72; +0.08 [−0.02, +0.20], fail | +1.59 (t 1.17), fail | 5.8 / 5.9 |
+
+- **Killed: (K) fails in every seed.** Even in a world where knowledge pays (half the food, twice the artifact pay),
+  1,000 epochs of evolution with teaching do not give genomes whose newborns know more than their random founders'.
+- **Why.** With the fixed learner and channel there is little for the genome to improve: random founders already reach
+  the plateau that the channel and the learner allow (AR8c-x 5, 8). Evolution's gains show in fitness (seed 2), not in
+  knowledge. The confound noted in the interim (a fitter champion crowds its artifacts more) works against (K).
+- **What follows, as the protocol stated.** The capacity for culture can only grow if what limits it is heritable: the
+  fidelity of teaching, the learner's rates and the precision of speech. That is the next step; nothing is started
+  before the deadline.
