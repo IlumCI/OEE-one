@@ -202,7 +202,9 @@ void run_worlds(std::vector<w::World>& ws,evo::Rows& rows,const std::vector<evo:
         int tkp=0;if(lc&&(*lc)[k].tkevo&&bi<ws[i].parents.size()){const w::LifeCfg& c=(*lc)[k];w::Agent& nb=ws[i].ag[(std::size_t)b];const w::Agent& pa=ws[i].ag[(std::size_t)ws[i].parents[bi]];
           const std::uint64_t h0=mixu(ws[i].p.seed^mixu(nb.id*0x9e3779b97f4a7c15ULL+(std::uint64_t)ws[i].t));  // AR10: the parent's alleles, each mutated +-1 w.p. tkmu/256
           auto mut=[&](int x,std::uint64_t h){x=x?x:c.tk0;if((int)(h&255)<c.tkmu)x+=((h>>8)&1)?1:-1;return std::clamp(x,1,c.tkmax);};
-          nb.tka=mut(pa.tka,h0);nb.tkb=mut(pa.tkb,mixu(h0^0xb0bULL));tkp=c.tkevo==1?nb.tka:c.tkeep;}
+          nb.tka=mut(pa.tka,h0);nb.tkb=mut(pa.tkb,mixu(h0^0xb0bULL));tkp=c.tkevo==1?nb.tka:c.tkeep;
+          if(c.tkevo==3){nb.tka=1+(int)((h0>>16)%(std::uint64_t)c.tkmax);tkp=nb.tka;  // AR10-x1 assay: fidelity drawn at birth, unlinked from the parent, and expressed
+            if(ws[i].track){auto& T=ws[i].tkst;if(T.empty())T.assign((std::size_t)K*32,0);++T[(std::size_t)k*32+nb.tka];if(pa.tka>0)++T[(std::size_t)k*32+16+pa.tka];}}}
         if(lf){const int rd=(k*nw+i)*S+s;lf->reset(rd);
           if(lrn&&(*lc)[k].teach&&bi<ws[i].parents.size()){const int K2=(*lc)[k].tk;int nm=0,rs[24],ag[24];
             if(K2>0){const w::Agent& nb0=ws[i].ag[(std::size_t)b];const int Lw=ws[i].p.L;  // SL2: the K2 oldest kin within two cells (nearest first on ties)
@@ -297,7 +299,7 @@ int main(int argc,char** argv){
   if((lcfg.seta>=0||lcfg.symh!=1)&&(!lcfg.sym||lcfg.seta>40||lcfg.symh<0||lcfg.symh>1)){std::fprintf(stderr,"-life_seta 0..40 and -life_symh 0|1 need -life_sym 1\n");return 2;}
   {const int din=(wp.signals||wp.matter)?(wp.farm_code?256:128):w::World::kDin;if(lcfg.in1!=lcfg.in0&&(!lcfg.on||lcfg.in0<0||lcfg.in1<=lcfg.in0||lcfg.in1>din)){std::fprintf(stderr,"-life_in A,B needs -life 1 and 0 <= A < B <= %d\n",din);return 2;}}
   if(!wp.give&&wp.nact>(wp.matter?10:7)){std::fprintf(stderr,"-nact above %d needs -give 1\n",wp.matter?10:7);return 2;}
-  if(lcfg.tkevo&&(lcfg.tkevo>2||lcfg.tkevo<0||!lcfg.on||!lcfg.teach||lcfg.tkmu<0||lcfg.tkmu>256||lcfg.tkmax<1||lcfg.tkmax>16||lcfg.tk0<1||lcfg.tk0>lcfg.tkmax)){std::fprintf(stderr,"-tk_evo 1|2 needs -life 1 -life_teach 1; -tk_mu 0..256; 1 <= -tk0 <= -tk_max <= 16\n");return 2;}
+  if(lcfg.tkevo&&(lcfg.tkevo>3||(lcfg.tkevo==3&&ta.empty())||lcfg.tkevo<0||!lcfg.on||!lcfg.teach||lcfg.tkmu<0||lcfg.tkmu>256||lcfg.tkmax<1||lcfg.tkmax>16||lcfg.tk0<1||lcfg.tk0>lcfg.tkmax)){std::fprintf(stderr,"-tk_evo 1|2 needs -life 1 -life_teach 1 (3: tournaments only); -tk_mu 0..256; 1 <= -tk0 <= -tk_max <= 16\n");return 2;}
   const bool w2=wp.season>0||wp.signals>0||wp.view!=2||wp.matter>0;
 
   if(!ta.empty()){  // tournament, mirrored: game 2k has A in slot 0, game 2k+1 has A in slot 1 (same arena seed)
@@ -366,7 +368,7 @@ int main(int argc,char** argv){
 
       const w::World& Z=one[0];const int a=sw,b=1-sw;  // lineage slots of A and B
       ba[gi]=Z.biomass(a);bb[gi]=Z.biomass(b);na[gi]=Z.count(a);nb[gi]=Z.count(b);
-      if(stats){gst[gi].assign(330,0);if(!Z.aph.empty())for(int j=0;j<96;++j){gst[gi][138+j]=Z.aph[(std::size_t)a*96+j];gst[gi][234+j]=Z.aph[(std::size_t)b*96+j];}if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
+      if(stats){gst[gi].assign(394,0);if(!Z.tkst.empty())for(int j=0;j<32;++j){gst[gi][330+j]=Z.tkst[(std::size_t)a*32+j];gst[gi][362+j]=Z.tkst[(std::size_t)b*32+j];}if(!Z.aph.empty())for(int j=0;j<96;++j){gst[gi][138+j]=Z.aph[(std::size_t)a*96+j];gst[gi][234+j]=Z.aph[(std::size_t)b*96+j];}if(!Z.kstat.empty())for(int j=0;j<3;++j){gst[gi][108+j]=Z.kstat[(std::size_t)a*3+j];gst[gi][111+j]=Z.kstat[(std::size_t)b*3+j];}
         if(!Z.kage.empty())for(int j=0;j<12;++j){gst[gi][114+j]=Z.kage[(std::size_t)a*12+j];gst[gi][126+j]=Z.kage[(std::size_t)b*12+j];}if(!Z.aage.empty())for(int j=0;j<18;++j){gst[gi][72+j]=Z.aage[(std::size_t)a*18+j];gst[gi][90+j]=Z.aage[(std::size_t)b*18+j];}for(int j=0;j<32;++j){gst[gi][j]=Z.stat[(std::size_t)a*32+j];gst[gi][32+j]=Z.stat[(std::size_t)b*32+j];}
         if(!Z.astat.empty())for(int j=0;j<4;++j){gst[gi][64+j]=Z.astat[(std::size_t)a*4+j];gst[gi][68+j]=Z.astat[(std::size_t)b*4+j];}}
       fs[gi]=ba[gi]+bb[gi]>0?(double)ba[gi]/(ba[gi]+bb[gi]):0.5;is[gi]=ig[a][0]+ig[b][0]>0?(double)ig[a][0]/(ig[a][0]+ig[b][0]):0.5;};
@@ -410,6 +412,8 @@ int main(int argc,char** argv){
           std::printf(" art_by_age(tokens/openings/resets)");for(int b=0;b<6;++b)std::printf(" %s:%ld/%ld/%ld",b<5?std::to_string(100*b).c_str():"old_era",ab[3*b],ab[3*b+1],ab[3*b+2]);
           if(art_ph!=0){long ph[96]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<96;++j)ph[j]+=gst[gi][138+96*g+j];  // AR8c: by tick in era x age 0-99/100-399/400+
             std::printf(" art_by_phase(tick:tokens/openings@age0-99,100-399,400+)");for(int b=0;b<16;++b){if(!(ph[6*b]+ph[6*b+2]+ph[6*b+4]))continue;std::printf(" %d:%ld/%ld,%ld/%ld,%ld/%ld",b*std::abs(art_ph),ph[6*b],ph[6*b+1],ph[6*b+2],ph[6*b+3],ph[6*b+4],ph[6*b+5]);}}}
+        if(lcfg.tkevo==3){long t[32]={0};for(int gi=0;gi<G;++gi)for(int j=0;j<32;++j)t[j]+=gst[gi][330+32*g+j];  // AR10-x1: newborns by drawn fidelity / births by the parent's fidelity
+          std::printf(" tk_assay(fid:born/kids)");for(int f=1;f<=lcfg.tkmax;++f)std::printf(" %d:%ld/%ld",f,t[f],t[16+f]);}
         std::printf("\n");}}
     if(curve>0){std::printf("curve");for(int c=0;c<nc;++c){double m=0;for(int gi=0;gi<G;++gi)m+=cv[gi][c];std::printf(" %d:%.3f",(c+1)*curve,m/G);}std::printf("\n");}
     std::printf("mean_shareA %.4f\n",sf/G);

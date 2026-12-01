@@ -165,6 +165,7 @@ struct World{
   // know more than one born early (knowledge carried across generations). art_ph < 0: bins of -art_ph ticks of game time
   // (across eras: what happens when the law changes)
   std::vector<long> aph;int art_ph=0;
+  std::vector<long> tkst;  // AR10-x1 assay (-tk_evo 3, track only, not saved): per lineage [1..16] newborns by drawn fidelity, [17..32] births by the parent's
   // AR1 per cell (with p.art; saved): artifact glyph (-1 none), lock progress, rest ticks left; astat (analysis, track):
   // per lineage tokens spoken to artifacts, openings, resets, energy gained
   std::vector<std::int8_t> aglyph;std::vector<std::uint8_t> aprog;std::vector<std::int16_t> arest;std::vector<long> astat;

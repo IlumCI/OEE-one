@@ -1912,3 +1912,43 @@ are kept.
 - **A sharper test needs:** larger populations, or many replicate populations, and selection where lineages also live
   apart (islands).
 - The runs continue toward epoch 2,000 for the record, descriptive only. Their state is on run-data.
+
+### AR10-x1: is receiver fidelity selected at all? (protocol fixed 2026-12-01 22:25 UTC, before the assay games)
+
+AR10 was killed, and the reading above leaves open whether selection on fidelity is merely weaker than drift or absent.
+CLAUDE.md asks for a diagnosis of what the world runs out of before any new mechanism (islands, heritable rates). This
+assay measures the selection gradient on fidelity directly, with lineage and drift taken out by randomisation.
+
+- **Assay (v43, `-tk_evo 3`, tournaments only).**
+  - Every newborn draws its fidelity allele a uniformly from 1..6, independent of its parent, and expresses it: it
+    keeps 1 − 2^−a of its teacher's plastic weights. Founders have none.
+  - Counted per game: newborns by a, and births by the parent's a.
+  - w(a) = births by parents with a / newborns with a, the mean number of offspring per individual of type a,
+    censored at the end of the game alike for all a.
+  - Since a is randomised at birth, any difference in w(a) is caused by a.
+  - With the assay off, v43 prints byte-identical output to v42 (checked on AR10 seed 1, arena 1000).
+- **Subjects.**
+  - AR10 champions, seeds 1–4, epoch 1,000 (runs8/w2b7_HF_sN/archive/egg_1000.bin).
+  - Self-play in their training world (tools/w/wflags.sh), 2,000 ticks, `-stats 1`.
+  - 64 held-out arenas (seed0 1000–1063, 2 mirrored games each). Both sides are the same champion and are pooled.
+  - Seeds 1–3 decide; seed 4 is reported.
+  - Smoke test: one arena (seed 1, arena 1000), to check the counters. It gave born/kids
+    1:148/124 2:144/143 3:161/134 4:150/127 5:143/171 6:155/87 and is one of the 64.
+- **Statistic.**
+  - s = w(5,6)/w(1,2) − 1, where each w is a ratio of sums over the 64 arenas.
+  - 95% bootstrap interval over arenas (10,000 resamples).
+  - Also reported: w(a) for each a, and the slope of w on a.
+- **Outcome per seed:**
+  - *selected*: s ≥ +0.05 and the interval lies above 0;
+  - *against*: s ≤ −0.05 and the interval lies below 0;
+  - *neutral*: otherwise.
+- **Verdict:** the outcome reached in 2 of seeds 1–3. If no outcome reaches 2 of 3, the verdict is *mixed*.
+- **Reading, fixed now.**
+  - *Neutral or against.* The world gives the receiver no reproductive return on received knowledge, so fidelity cannot
+    be selected. AR10 failed for this reason, not only through drift. The next step is on the world: make received
+    knowledge pay the receiver. New heritable parameters come after that.
+  - *Selected.* Selection exists in a fresh population, and AR10's failure lies in the persistent world: drift,
+    hitchhiking, or era timing. Next, measure the same gradient in the canonical world's state, and size populations so
+    that N·s ≫ 1.
+- **Reported, not deciding, if time allows.** The same assay on the AR8c LT3 champions (seeds 1–6, epoch 2,000), and
+  on AR10 seeds 1–3 with 6,000-tick games.
