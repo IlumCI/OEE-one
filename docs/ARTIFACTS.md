@@ -2223,7 +2223,7 @@ s values with 95% intervals; the repro-share ratio is high over low, and * marks
   stale: a newborn acts on its parent's contingencies, for example eating where the parent fed, and these misfire in its
   own situation.
 
-### AR10-x6: are copied habits stale? (protocol fixed 2026-12-01, before the runs; commit time below)
+### AR10-x6: are copied habits stale? (protocol fixed 2026-12-01 23:14 UTC in commit 3b18ccc, before the runs)
 
 - **Assay:** v46, which adds two counters by fidelity to v45. Futile actions are actions that would have no effect in
   the current state (World::futile). Futile eats are eats that would take nothing.
