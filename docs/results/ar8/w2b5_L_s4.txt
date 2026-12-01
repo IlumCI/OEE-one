@@ -1,1 +1,4 @@
 == runs8/w2b5_L_s4 (-S 64 -regrow 16 -nact 7 -season 300 -view 1 -signals 1 -art 96 -art_pay 150 -art_rest 20 -art_lock 10 -art_era 10000 -art_glyphs 8 -art_code 1 -art_kmax 3 -art_kfix 1 -life 1 -life_eta 12 -life_lam 230 -life_beta 7 -life_sym 1 -life_in 104,128 -life_xeta 3)
+freeze	2000	0.4564	0.0224	-1.95	5/16
+freeze_solo	2000	-0.0709	0.0231	-3.07	2/16
+knowledge	2000	 symbol 0.900 art_tokens/kt 42.8 art_openings/kt 2.11 art_energy/kt 316.1 tokens_per_opening 20.3 0:40597/1614/25408 100:27678/1348/16924 200:19652/1089/11719 300:13478/814/8110 400:9449/594/5578 old_era:0/0/0
