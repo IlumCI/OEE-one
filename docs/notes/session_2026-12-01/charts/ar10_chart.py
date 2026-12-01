@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Builds the report widget for AR10: per seed, mean fidelity allele A and mean neutral marker B by epoch (every 20th
+# Builds the report widget for AR10: per seed, mean fidelity allele A and mean neutral marker B by epoch (every 25th
 # epoch up to EMAX), from runs8/w2b7_HF_sN/log.txt columns 15 and 16. Prints the module source.  Usage: ar10_chart.py EMAX
 import sys
 E=int(sys.argv[1]) if len(sys.argv)>1 else 1000
@@ -31,4 +31,5 @@ code=("export default () => <claude.Visualize data-claude-component='ar10-allele
 "<g data-claude-anchor='legend'><line x1='0' x2='24' y1='62' y2='62' stroke='var(--cds-chart-categorical-1)' strokeWidth='2'/><text data-claude-text-id='legend-a' x='30' y='66' fill='var(--cds-text-secondary)'>fidelity allele</text>"
 "<line x1='130' x2='154' y1='62' y2='62' stroke='var(--cds-chart-muted)' strokeWidth='1.5'/><text data-claude-text-id='legend-b' x='160' y='66' fill='var(--cds-text-secondary)'>neutral marker</text></g>"
 "</svg>; }}</claude.Visualize>;")
-print(code)
+T='Heritable fidelity did not rise above a neutral marker: below it in all 3 deciding seeds over epochs 901-1,000'
+print(code.replace('TITLE',T))
