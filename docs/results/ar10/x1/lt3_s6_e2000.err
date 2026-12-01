@@ -1,0 +1,2 @@
+tools/w/ar10x1.sh: line 9: syntax error near unexpected token `i=3'
+tools/w/ar10x1.sh: line 9: `or(i=3;i<=NF;++i)if($i~/^tk_assay/){for(j=i+1;j<=NF;++j){split($j,z,"[:/]");print k,s,z[1],z[2],z[3]}}}';done'
