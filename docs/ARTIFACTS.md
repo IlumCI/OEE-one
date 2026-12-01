@@ -2165,3 +2165,30 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
     mechanism).
 - Montrey and Shultz (2020, arXiv:2010.02439) find that high-fidelity transmission evolves when copying is cheap and
   the copied trait is adaptive. Here, part of what is copied is maladaptive.
+
+### AR10-x5: does the habit cost come from the learner's reward? (protocol fixed 2026-12-01, before the runs; commit time below)
+
+AR10-x4 placed the cost of fidelity in the copied action synapses. The proposed cause is the learner's reward: the agent's
+own energy change, with reproduction not plastic and a birth's energy counted as lost. This is a test-time test of that
+cause.
+
+- **Condition:** `-life_repro 1` at test time. Reproduction becomes plastic, and a birth's reward counts the energy given
+  to the newborn as kept. The reward then no longer penalises reproducing by the newborn's share. Nothing else changes;
+  the champions are unchanged.
+- **Arms:**
+  - *B*: fidelity on habits only, `-tk_split 2`, as in AR10-x4.
+  - *F*: full fidelity, as in AR10-x1 and x2.
+- **Subjects and settings:** AR10 champions, seeds 1–4, epoch 1,000, art_pay 150 and 600. 64 held-out arenas,
+  2,000 ticks, side A, v45, tools/w/ar10x3.sh.
+- **Comparison:** the same seeds, payoffs and arenas without `-life_repro`. Arm B is compared with AR10-x4 arm B, arm F
+  with AR10-x3, which uses the same counters.
+- **Seeds 1–3 decide, at art_pay 600:**
+  - *Mechanism supported:* s_B rises by at least 0.05 over AR10-x4 arm B in 2 of 3, and arm B's repro-share ratio
+    (high over low) is closer to 1 than in AR10-x4 in 2 of 3.
+  - *Remedy:* s_F > 0 with the interval above 0 in 2 of 3. Fidelity is then selected under a reward that does not
+    count births as a loss.
+- **Reading, fixed now.**
+  - *Mechanism supported:* the misaligned reward is a cause of the habit cost.
+  - *Remedy:* the next evolution run (AR11) uses a learner that counts births and keeps a single heritable fidelity.
+  - *Mechanism not supported:* the cost is in the habits but not from this reward term. AR11 then separates the
+    fidelities instead.
