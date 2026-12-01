@@ -97,6 +97,8 @@ Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Res
   the habits' pull away from reproducing, but the cost of copied habits remains.
 - **x6 (stale habits supported, 4 of 4).** Copied habits raise the futile share of eats by 3–6% and of all actions by
   3–7%. A newborn acts on its parent's contingencies.
+- **x7 (unclear).** In the six AR8c culture champions the stale-habit signature is the same in 6 of 6, but at their
+  trained payoff its cost in offspring is small and inconsistent (s for habits −0.03 to +0.08).
 - **AR11 (running since 23:22 UTC on 12-01, runs8/w2b8_HF2_s1..4, v47, `-tk_evo 4`).** Separate heritable fidelities
   for habits (H, log column 15) and the law (K, column 19), with the marker B (column 16).
   - Verdict: `tools/w/ar11_verdict.sh 1000`, then 2000.
