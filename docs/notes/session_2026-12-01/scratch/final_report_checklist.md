@@ -1,21 +1,22 @@
 # Final report checklist (trigger 00:30 UTC, done by 02:30 UTC)
 
-Doc: https://claude.ai/artifact/4SXPqX34Zn7oy358S4m36H (body node 17703722-18ad, session prefix mys642r3c8j, rev 27 at 12:40)
+Doc: https://claude.ai/artifact/4SXPqX34Zn7oy358S4m36H (body node 17703722-18ad, tab file 41fa8da2-815a, session
+prefix mys642r3c8j, rev 41 at 19:55). Chart widgets: era 51576b65-c214, fidelity c0a0d923-8422.
 
-Done before the trigger:
-- Replication row in Established; (T)/(R)/gen rows carry seeds 4-6.
-- Correction bullet carries AR8c-x 9 (founders s4-6).
-- Era chart: LT3 lines over seeds 1-6 (widget 51576b65-c214, pub 3).
-- Next section + 3 new sources (Le 2026, Charterton et al. 2026, Winters & Charbonneau 2025).
-- Still running table at 12:25.
-- Fidelity chart (widget c0a0d923-8422) and fidelity/slow rows: seeds 1-6 (15:45). Doc rev 33.
+Already done before the trigger:
+- AR8c six seeds, replication confirmed; founders (AR8c-x 9); diagnostics x5-7 at six seeds; both charts at six seeds.
+- AR8 (b) extension verdict (LT fails; LT3 beats L alone 3 of 6); lead sentence corrected.
+- Next section with literature; AR10 started 18:27 (protocol 1e8cd74).
+- Reproduce section points to HANDOFF.md and run-data.
+- Everything archived to run-data (tip 5c11eaa) except the AR10 runs.
 
 At the trigger:
-1. Byline date chip -> 2026-12-02.
-2. Lead paragraph: six seeds; replication confirmed; LT extension verdict.
-3. AR8 (b) row: LT verdict (extension s4-6), L.
-4. (done) fidelity/slow rows at 6 seeds; change of law stays seeds 1-3 (no from-scratch control for 4-6).
-5. "Still running" -> final status table (rename heading to "Status at the deadline").
-6. Reproduce: run-data upload done? (archive_runs.sh KEEP=1 ANY=1, nice 19, BATCH 150 MB, after all sims end); commit hashes.
-7. Commit docs (ARTIFACTS.md, PLAN.md, results); push.
-8. Reply to owner: a few lines + link.
+1. AR10: tools/w/ar10_verdict.sh 1000 (and 2000 if reached); record verdict in docs/ARTIFACTS.md; add an AR10 section
+   to the doc (verdict + A vs B trajectories; a chart if time allows).
+2. Snapshot AR10 runs to run-data: copy runs8/w2b7_HF_sN to runs8/w2b7_HF_sN_eXXXX, archive with
+   KEEP=1 ANY=1 nice -n 10 tools/storage/archive_runs.sh <tmp> 200 <copies>; then delete the copies.
+3. Byline date chip -> 2026-12-02; status table -> final.
+4. Export the doc to docs/REPORT_2026-12-02.md (mcp__Claude_Docs__export, markdown); screenshot both chart widgets
+   and copy the PNGs from the tool-results folder to docs/report/; link them in the markdown.
+5. docs/HANDOFF.md: fill "State at the handoff" (AR10 epochs, Δ, snapshot path, what is still running).
+6. Commit and push; reply to the owner with a few lines and the link.
