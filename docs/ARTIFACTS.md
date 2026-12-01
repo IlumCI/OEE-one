@@ -2140,8 +2140,8 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
 - **Confirmed in 3 of 3 deciding seeds at art_pay 600:** s_B < 0 with its interval below 0, and s_K ≥ s_B + 0.05.
   Seed 4 agrees.
 - **Arm K: fidelity on knowledge only.**
-  - s is −0.007 to +0.068. Its interval includes 0 in 6 of 8 and lies above 0 in 2 (seed 4 at 150; seed 1 at 150 is
-    borderline).
+  - s is −0.007 to +0.068. Its interval lies above 0 in 2 of 8 and includes 0 in the other 6. The two are seed 4 at
+    150, clearly, and seed 1 at 150, at the edge (lower bound 0.000).
   - Repro share and eat share are unchanged (0.99–1.02), and openings are higher (1.01–1.14).
   - Copied knowledge is used and costs nothing. It pays little in offspring.
 - **Arm B: fidelity on habits only.**
