@@ -1873,3 +1873,16 @@ to branch run-data filled the disk again. The disk guard stopped it at 394 MB fr
   - w1k, w1l, w2a5–w2a9, w2ar, w2b1–w2b4 and w4l runs;
   - calibration folders.
   - Every runs8 folder is now on run-data (tip a70b874, checked by name), except the AR10 runs, which are running.
+
+**Everything archived (2026-12-01 19:52 UTC; run-data tip 5c11eaa).** On the owner's instruction, everything that
+existed only in the container is now on branch run-data, checked by name against every local folder. Local copies
+are kept.
+- runs3: the Geb L80 scale runs, paused and resumable.
+- runs6: the 60 folders not yet archived, including the paused L4 scale runs; older ones are on run-data-hist.
+- runs7, and the small runs, runs2, runs4 and runs5.
+- runs8: every folder, plus runs8/_bin (the binaries oee_w_v1–v42 and their .commit notes).
+- The session's scratch space, as runs_scratch/sp_01–07.
+- Old report folders from build/, as runs_extra/build_reports, and the launch-video project, as
+  runs_extra/brag-output.
+- **Not archived:** the CMake build trees, which can be rebuilt, and data/enwik8, a public dataset. The AR10 runs
+  follow as snapshots: at epoch 1,000, and finally at the end of the session.
