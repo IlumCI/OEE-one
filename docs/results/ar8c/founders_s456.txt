@@ -1,0 +1,25 @@
+# AR8c-x 9: founders (epoch 0) of LT3 seeds 4-6 + teaching 7/8; G = log(champion e2000 / founder), PASS = champion better
+== seed 4 founder (epoch 0) + teaching 7/8
+  intact  newborn early 11.48(477) late 6.99(1624) | age400+ early 10.41(27) late 7.05(226)
+  intact newborn slope log(late/early) -0.497 [-0.638, -0.383]
+  noteach newborn early 27.97(114) late 26.79(105) | age400+ early 10.06(33) late 17.25(20)
+  noteach newborn slope -0.043 [-0.377, 0.287]
+  (T) D -0.453 [-0.769, -0.164] PASS
+  (R) Q -0.904 [-1.510, -0.361] PASS (late taught newborns 6.99 vs late untaught 400+ 17.25)
+G s4 (champion e2000 vs founder e0): late newborn tokens/opening 8.94 vs 6.99, G 0.247 [0.138, 0.383] fail
+== seed 5 founder (epoch 0) + teaching 7/8
+  intact  newborn early 8.47(129) late 7.63(307) | age400+ early 10.91(11) late 8.28(57)
+  intact newborn slope log(late/early) -0.105 [-0.487, 0.332]
+  noteach newborn early 32.00(8) late nan(0) | age400+ early 9.20(10) late nan(0)
+  noteach newborn slope nan [nan, nan]
+  (T) D nan [nan, nan] n/a (no data)
+  (R) Q nan [nan, nan] n/a (no data) (late taught newborns 7.63 vs late untaught 400+ nan)
+G s5 (champion e2000 vs founder e0): late newborn tokens/opening 12.29 vs 7.63, G 0.477 [-0.070, 0.729] fail
+== seed 6 founder (epoch 0) + teaching 7/8
+  intact  newborn early 13.09(287) late 7.79(990) | age400+ early 17.79(14) late 9.20(110)
+  intact newborn slope log(late/early) -0.519 [-0.768, -0.356]
+  noteach newborn early 32.30(83) late 41.47(57) | age400+ early 11.48(29) late 18.76(17)
+  noteach newborn slope 0.250 [-0.206, 0.566]
+  (T) D -0.769 [-1.107, -0.320] PASS
+  (R) Q -0.879 [-1.691, -0.165] PASS (late taught newborns 7.79 vs late untaught 400+ 18.76)
+G s6 (champion e2000 vs founder e0): late newborn tokens/opening 15.71 vs 7.79, G 0.701 [0.416, 1.072] fail

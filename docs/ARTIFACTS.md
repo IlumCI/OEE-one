@@ -1666,3 +1666,23 @@ fall from 41.9 to 9–10 tokens per opening; untaught newborns stay at 41–51.
 - **Replication, final:** confirmed. Both criteria hold in seeds 4 and 5; seed 6 passes (T) only.
 - **AR8c over all six seeds,** training-world arenas: (T) holds in 6 of 6 and (R) in 5 of 6. Generated arenas: both
   hold in 6 of 6.
+
+**AR8c-x 9 (2026-12-01 12:20 UTC; docs/results/ar8c/founders_s456.txt): the correction holds on seeds 4–6.**
+
+| Seed | Founder late newborns, taught / untaught 400+ | Founder (T) D [95%] | Founder (R) Q [95%] | Champion late newborns | G = log(champion / founder) [95%] |
+|---|---|---|---|---|---|
+| 4 | 6.99 / 17.25 | −0.45 [−0.77, −0.16], pass | −0.90 [−1.51, −0.36], pass | 8.94 | +0.25 [+0.14, +0.38] |
+| 5 | 7.63 / no data | n/a | n/a | 12.29 | +0.48 [−0.07, +0.73] |
+| 6 | 7.79 / 18.76 | −0.77 [−1.11, −0.32], pass | −0.88 [−1.69, −0.17], pass | 15.71 | +0.70 [+0.42, +1.07] |
+
+- **The reading as fixed.**
+  - In seeds 4 and 6, the founder accumulates and the champion is not better: 2 of 3, so the correction holds.
+  - In both of those seeds, the champion is significantly worse than its own founder.
+  - Seed 5 cannot be scored for (R). Its untaught founders stop opening artifacts as the game goes on: 16 arenas at
+    tick 0, 9 at tick 500, 2 at tick 750, none from tick 1,000. With teaching, the same random genome keeps going.
+- **Over six seeds:**
+  - random founders with teaching at 7/8 end at 7.0–9.1 tokens per opening late in a game;
+  - the evolved LT3 champions end at 8.9–15.7;
+  - so evolution with teaching kept the capacity to accumulate, but lowered it.
+  - The founders' faster breeding (more generations per tick; AR8c-x 8) is one likely reason; it was not separated
+    here.
