@@ -1509,3 +1509,24 @@ w2b5_LT3_s2_change.txt, s2_x4.txt; summary: tools/w/ar8c_summary.py). Every seed
     verdict then stays provisional.
 - **Note:** LT fails AR8c, so its knowledge does not accumulate, yet its lineages live better alone than L's.
   Half-fidelity teaching gives newborns a head start (one step), and that alone pays.
+
+### AR8c verdict (2026-12-01 03:15 UTC; docs/results/ar8c/w2b5_{LT,LT3}_s{1,2,3}.txt; tools/w/ar8c_verdict.sh)
+
+| Seed | LT3: late newborns, taught / nobody teaches | LT3 (T) D [95%] | LT3 (R) Q [95%] | LT3 in generated arenas | LT: (T), (R) |
+|---|---|---|---|---|---|
+| 1 | 10.2 / 42.4 | −0.59 [−0.97, −0.23] | −0.90 [−1.19, −0.54] | pass, pass | fail, pass |
+| 2 | 11.4 / 35.3 | −0.47 [−0.70, −0.25] | −0.73 [−1.09, −0.41] | pass, pass | fail, fail |
+| 3 | 12.2 / 42.1 | −0.68 [−0.85, −0.51] | −0.61 [−0.87, −0.38] | pass, pass | fail, fail |
+
+- **LT3 (teaching keeps 7/8) passes in 3 of 3 seeds,** in training arenas and in held-out generated arenas.
+  - Taught newborns get better over a game; untaught newborns of the same genome do not.
+  - Late in a game, a taught newborn under 100 ticks old uses 1.8–2.5 times fewer tokens per opening than agents
+    that learned alone for 400–499 ticks.
+- **LT (teaching keeps 1/2) fails in 3 of 3.** The kill is not met.
+- **What it means (with AR8c-x 5 and 8):**
+  - High-fidelity teaching of learned synapses lets knowledge of a law no genome can know build across about 20
+    generations, beyond one lifetime.
+  - Low fidelity does not.
+  - The capacity belongs to the learner and the channel: random founders show it too. Evolution with teaching kept
+    it, and evolution without teaching eroded it.
+- **The replication on seeds 4–6 is running** (LT3 seed 4 started at 03:10 UTC).
