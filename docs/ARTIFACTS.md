@@ -2109,3 +2109,14 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
     behaviour away from reproduction.
   - *Refuted.* The cost is not in the copied action synapses. Look next at the copied baseline and at what the symbol
     head does besides naming the law.
+
+**Two process notes on AR10-x1 and x2 (2026-12-01 22:40 UTC).**
+- **Header times.** The protocol headers of AR10-x1 and x2 first carried estimated times, 22:25 and 22:16 UTC. Both
+  were later than the real commits (435eb4d at 22:08:08, ca6b81d at 22:13:23). They were corrected to the commit
+  times. In both cases every assay game started after its commit; git history shows the order.
+- **Script edit while running.** tools/w/ar10x1.sh was edited (the `X=` option) while the LT3 and 6,000-tick
+  extension jobs were running it.
+  - Bash had already parsed the whole `for` loop, so every arena ran the unedited loop.
+  - At the end of the file, bash read the edited bytes and printed a syntax error. That is the content of
+    docs/results/ar10/x1/lt3_*.err and *_t6000.err.
+  - Every output file is complete (64 arenas × 12 lines), and the statistics read all 64 arenas.
