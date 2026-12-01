@@ -147,4 +147,13 @@ Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Res
 
 ## State at the handoff
 
-(Filled in at the end of the session; see below.)
+- **AR10** (runs8/w2b7_HF_s1..4) was killed at epoch 1,000 and run on descriptively.
+  - It was stopped at checkpoints at 23:22 UTC, at epochs 1,550, 1,430, 1,770 and 1,370, to free the cores for AR11.
+  - Each run folder holds a PAUSED file. Delete it to resume.
+  - The final state is on run-data (data/runs8/w2b7_HF_s1..4, tip 45d6155, checked by name).
+  - The epoch-1,000 snapshots are there as well (data/runs8/w2b7_HF_s*_snap1).
+- **Binaries v1–v47** are on run-data (data/runs8/_bin), each with its .commit file.
+  - v43–v46 are the assay builds and v47 the AR11 build.
+  - Each prints the same as v42 for every existing mode (checked).
+- **AR10-x1 to x7** are done. The results are in docs/results/ar10/x1/ and the verdicts in docs/ARTIFACTS.md.
+- **AR11** (runs8/w2b8_HF2_s1..4): AR11_STATE
