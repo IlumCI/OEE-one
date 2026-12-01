@@ -84,9 +84,20 @@ Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Res
     artifact tokens and openings by age.
 - **x1 (mixed).** The gradient on fidelity is small (|s| ≤ 0.1), and its sign depends on the champion.
 - **x2 (no lever).** Raising the energy per opening turns the gradient against fidelity in every champion.
-- **x3 (descriptive).** Where the cost falls; see docs/ARTIFACTS.md.
-- **Binaries:** runs8/oee_w_v43 (assay) and v44 (assay with probe counters). Both print the same as v42 for every
-  existing mode (checked byte for byte). They are archived with the runs8 binaries.
+- **x3 (descriptive).** High-fidelity newborns know more, but reproduce 3–10% less often and eat 5–9% more, in 8 of 8
+  seed × payoff conditions. The cost is in births per tick, not lifespan.
+- **x4 (split confirmed, 3 of 3).** `-tk_split 1` puts the drawn fidelity on the symbol head only (knowledge of the
+  law); `-tk_split 2` puts it on the action synapses only (learned habits).
+  - Copying more knowledge costs nothing: s is −0.01 to +0.07.
+  - Copying more of the habits costs offspring (s down to −0.13) and carries the whole shift from reproducing to
+    eating.
+  - Cause, as far as tested: the learner's reward is its own energy, and reproduction is not plastic and spends
+    energy.
+- **x5.** Does a learner whose reward counts a birth's energy as kept (`-life_repro 1`, test time) remove the habit
+  cost? The verdict is in docs/ARTIFACTS.md.
+- **Binaries:** runs8/oee_w_v43 (assay), v44 (probe counters) and v45 (`-tk_split`). Each prints the same as its
+  predecessor for every existing mode (checked byte for byte). They are in runs8/_bin with their .commit files, uploaded
+  at the end of the session.
 
 ## Paused work that can be resumed
 
