@@ -2030,7 +2030,7 @@ This is a test-time screen. It changes no training.
     situation.
 - AR10-x3 measures where the cost falls.
 
-### AR10-x3: where does the cost of fidelity fall? (protocol fixed 2026-12-01, before the runs; time in the commit)
+### AR10-x3: where does the cost of fidelity fall? (protocol fixed 2026-12-01 22:26 UTC in commit 2f7d7c5, before the runs)
 
 This is a descriptive probe of the AR10-x2 reversal.
 
@@ -2051,3 +2051,5 @@ This is a descriptive probe of the AR10-x2 reversal.
   - *Neither:* the cost sits in b, with no difference in actions or deaths.
 - **Reading:** a candidate is supported if its predicted differences hold, with the interval excluding 1, in 3 of 4
   seeds at art_pay 600. Descriptive, not a verdict.
+- **Seen before the commit:** the equivalence games (seed 1, arena 1005) and one driver check (seed 1, arena 1000,
+  art_pay 150). Both arenas are among the 64.
