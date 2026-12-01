@@ -1709,3 +1709,18 @@ fall from 41.9 to 9–10 tokens per opening; untaught newborns stay at 41–51.
   - Vary the era length.
   - Let the law grow.
   - Kill criterion to be fixed before any run.
+
+**AR8 (b) extension, scorer fix (2026-12-01 13:50 UTC, before any LT verdict on seeds 4–6).** runs8/ar8_score_ext.sh
+scored LT and LT3 for seeds 4–6 but not L. The LT and LT3 criterion "newborns below L's of the same seed" needs L's
+knowledge line, so without L files that criterion could not count for seeds 4–6.
+- L seeds 4–6 are now scored with the same script as L seeds 1–3 (tools/w/ar5_eval.sh), without E because there are
+  no E runs for these seeds.
+- Scorer: runs8/ar8_score_extL.sh, with a copy in tools/w/scorers/. Output: docs/results/ar8/w2b5_L_s{4,5,6}.txt.
+- The criteria are unchanged.
+- L's own verdict stays the one from seeds 1–3 (fail), as L was not extended.
+
+**AR8 (b) extension, LT seed 4 (2026-12-01 13:45 UTC; docs/results/ar8/w2b5_LT_s4.txt).**
+- Teaching is used: noteach alone −0.14 (t −5.31).
+- It does not beat L alone: −0.10 (t −3.54). L lives better alone in this seed.
+- Head to head it beats L, 0.97 (t 62.1).
+- Newborns: 24.1 tokens per opening (ages 0–99). L's comparison follows when L seed 4 is scored.
