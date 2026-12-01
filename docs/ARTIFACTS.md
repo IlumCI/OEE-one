@@ -2243,7 +2243,7 @@ s values with 95% intervals; the repro-share ratio is high over low, and * marks
     channel should carry knowledge, not habits. AR11 separates them, and a habit fidelity is expected to fall.
   - *Not supported:* the energy cost of copied habits is not from futile eating; it is unexplained here.
 
-## AR11: separate heritable fidelities for the law and for habits (protocol fixed 2026-12-01, before any run; commit time below)
+## AR11: separate heritable fidelities for the law and for habits (protocol fixed 2026-12-01 23:20 UTC in commit 8bc420f, before any run)
 
 AR10-x4 found that one fidelity carries two things: the law, which is free to copy, and habits, which cost offspring. A
 single heritable allele sees their sum and did not rise in AR10. AR11 gives each part its own heritable fidelity.
