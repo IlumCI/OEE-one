@@ -1913,7 +1913,7 @@ are kept.
   apart (islands).
 - The runs continue toward epoch 2,000 for the record, descriptive only. Their state is on run-data.
 
-### AR10-x1: is receiver fidelity selected at all? (protocol fixed 2026-12-01 22:25 UTC, before the assay games)
+### AR10-x1: is receiver fidelity selected at all? (protocol fixed 2026-12-01 22:08 UTC in commit 435eb4d, before the assay games)
 
 AR10 was killed, and the reading above leaves open whether selection on fidelity is merely weaker than drift or absent.
 CLAUDE.md asks for a diagnosis of what the world runs out of before any new mechanism (islands, heritable rates). This
