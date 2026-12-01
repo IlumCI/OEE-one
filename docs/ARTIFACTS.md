@@ -2242,3 +2242,39 @@ s values with 95% intervals; the repro-share ratio is high over low, and * marks
   - *Supported:* copied action synapses carry the parent's contingencies, which misfire in a newborn's situation. The
     channel should carry knowledge, not habits. AR11 separates them, and a habit fidelity is expected to fall.
   - *Not supported:* the energy cost of copied habits is not from futile eating; it is unexplained here.
+
+## AR11: separate heritable fidelities for the law and for habits (protocol fixed 2026-12-01, before any run; commit time below)
+
+AR10-x4 found that one fidelity carries two things: the law, which is free to copy, and habits, which cost offspring. A
+single heritable allele sees their sum and did not rise in AR10. AR11 gives each part its own heritable fidelity.
+
+- **Mechanism (v47, `-tk_evo 4`).**
+  - Every agent carries three alleles:
+    - H, the fidelity of the action synapses (habits);
+    - K, the fidelity of the symbol head (the law);
+    - the neutral marker B.
+  - All three are inherited from the parent and mutated alike: ±1 with probability 8/256 per birth, within 1..6.
+    Founders read as 1, keep 1/2.
+  - A newborn keeps 1 − 2^−H of its parent's action synapses and 1 − 2^−K of its symbol head (Life::inherit2).
+  - Checks:
+    - In AR10's mode (`-tk_evo 1`), v47 is byte-identical to v42: same log apart from wall time, same checkpoint
+      after 4 epochs.
+    - In AR11's mode, 2 epochs plus a resume equals 4 straight epochs: same log and checkpoint.
+- **Runs:** runs8/w2b8_HF2_s1..4. AR10's world and flags, with `-tk_evo 4` in place of `-tk_evo 1`, for 2,000 epochs.
+  - Seeds 1–3 decide; seed 4 is reported.
+  - Log columns 15–18 are as in AR10, with A now H. Column 19 is mean K and column 20 the counts of K.
+- **Measures, over epochs 901–1,000:** ΔK = mean K − mean B and ΔH = mean H − mean B (tools/w/ar11_verdict.sh).
+- **Primary, the law's fidelity:**
+  - *Pass:* ΔK ≥ +0.5 in 2 of 3.
+  - *Kill:* ΔK ≤ 0 in 2 of 3.
+  - *Otherwise:* the same rule at epoch 2,000.
+- **Secondary, habits (predicted by AR10-x4):** ΔH ≤ −0.5 in 2 of 3. Reported with the verdict.
+- **Expectations, stated now.**
+  - AR10-x4 measured s_K between −0.01 and +0.07 in fresh populations. In populations of 57–110 nearly clonal agents a
+    kill is plausible. The next step would then be more, larger or island populations, not new mechanisms.
+  - s_H was −0.05 to −0.13, so H should fall below B.
+- **Session note.**
+  - AR10's runs were stopped at checkpoints to free the cores. AR10 was killed at epoch 1,000, and its run to 2,000
+    was descriptive only. Its runs stay resumable from run-data.
+  - This session stops the AR11 runs at about 02:10 UTC and uploads them to run-data.
+  - The next session restores them, resumes them bit-exactly, and runs `tools/w/ar11_verdict.sh 1000`, then 2000.

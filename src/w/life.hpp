@@ -25,6 +25,8 @@ struct LifeCfg{
   int tkmu=8;    // AR10: mutation chance per birth and allele, in 1/256 (step +-1, kept in 1..tkmax)
   int tk0=1;     // AR10: the founders' allele
   int tkmax=6;   // AR10: the largest allele (6: keep 63/64)
+  // tkevo 4 (AR11): two heritable fidelities, tka for the action synapses (habits) and tkc for the symbol head (the law),
+  // and the neutral marker tkb; all three inherited and mutated alike
   int tksplit=0; // AR10-x4 (with tkevo 3): 1: the drawn fidelity applies to the symbol head only, 2: to the action synapses only (the other part keeps tkeep)
   int tk=0;      // SL2: the newborn is taught by the mean of tk kin within two cells (0: its parent only)
   int tksel=0;   // SL2 models: 0 the oldest kin, 1 the kin with the most energy (nearest first on ties)

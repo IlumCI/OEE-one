@@ -199,10 +199,11 @@ void run_worlds(std::vector<w::World>& ws,evo::Rows& rows,const std::vector<evo:
           for(auto [dx,dy]:nb){const int c=((ag.y+dy+Lw)%Lw)*Lw+(ag.x+dx+Lw)%Lw,o=ws[i].occ[c];if(o<0||o/S!=k)continue;const int rn=(k*nw+i)*S+o%S;if(!lok[rn])continue;
             lf->learn_obs((*lc)[k],lmask[k],row,rows.state.data()+(std::size_t)row*L+L-Dh,nx?lx.data()+(std::size_t)row*nx:nullptr,lgt.data()+(std::size_t)row*V,lact[rn],ldl[rn]);break;}}}
       for(std::size_t bi=0;bi<born.size();++bi){const int b=born[bi],k=b/S,s=b%S;auto dst=rows.state.begin()+((std::size_t)(k*nw+i)*S+s)*L;
-        int tkp=0;if(lc&&(*lc)[k].tkevo&&bi<ws[i].parents.size()){const w::LifeCfg& c=(*lc)[k];w::Agent& nb=ws[i].ag[(std::size_t)b];const w::Agent& pa=ws[i].ag[(std::size_t)ws[i].parents[bi]];
+        int tkp=0,tkc_=0;if(lc&&(*lc)[k].tkevo&&bi<ws[i].parents.size()){const w::LifeCfg& c=(*lc)[k];w::Agent& nb=ws[i].ag[(std::size_t)b];const w::Agent& pa=ws[i].ag[(std::size_t)ws[i].parents[bi]];
           const std::uint64_t h0=mixu(ws[i].p.seed^mixu(nb.id*0x9e3779b97f4a7c15ULL+(std::uint64_t)ws[i].t));  // AR10: the parent's alleles, each mutated +-1 w.p. tkmu/256
           auto mut=[&](int x,std::uint64_t h){x=x?x:c.tk0;if((int)(h&255)<c.tkmu)x+=((h>>8)&1)?1:-1;return std::clamp(x,1,c.tkmax);};
           nb.tka=mut(pa.tka,h0);nb.tkb=mut(pa.tkb,mixu(h0^0xb0bULL));tkp=c.tkevo==1?nb.tka:c.tkeep;
+          if(c.tkevo==4){nb.tkc=mut(pa.tkc,mixu(h0^0xc0cULL));tkp=nb.tka;tkc_=nb.tkc;}  // AR11
           if(c.tkevo==3){nb.tka=1+(int)((h0>>16)%(std::uint64_t)c.tkmax);tkp=nb.tka;  // AR10-x1 assay: fidelity drawn at birth, unlinked from the parent, and expressed
             if(ws[i].track){auto& T=ws[i].tkst;if(T.empty()){T.assign((std::size_t)K*32,0);ws[i].tkx.assign((std::size_t)K*16*24,0);}++T[(std::size_t)k*32+nb.tka];if(pa.tka>0)++T[(std::size_t)k*32+16+pa.tka];}}}
         if(lf){const int rd=(k*nw+i)*S+s;lf->reset(rd);
@@ -212,6 +213,7 @@ void run_worlds(std::vector<w::World>& ws,evo::Rows& rows,const std::vector<evo:
                 int j=nm<K2?nm++:K2;if(j==K2){if(a<=ag[K2-1])continue;j=K2-1;}
                 while(j>0&&ag[j-1]<a){ag[j]=ag[j-1];rs[j]=rs[j-1];--j;}ag[j]=a;rs[j]=(k*nw+i)*S+o%S;}}
             if(nm>0)lf->inherit_mean(rd,rs,nm,tkp?tkp:(*lc)[k].tkeep);else if(tkp&&(*lc)[k].tksplit){const int q=(k*nw+i)*S+ws[i].parents[bi]%S,t0=(*lc)[k].tkeep;if((*lc)[k].tksplit==1)lf->inherit2(rd,q,t0,tkp);else lf->inherit2(rd,q,tkp,t0);}  // AR10-x4
+            else if(tkc_)lf->inherit2(rd,(k*nw+i)*S+ws[i].parents[bi]%S,tkp,tkc_);  // AR11: habits keep 1-2^-tka, the law 1-2^-tkc
             else lf->inherit(rd,(k*nw+i)*S+ws[i].parents[bi]%S,tkp?tkp:(*lc)[k].tkeep);}}  // SL1 V: taught at birth (SL2: by several kin)
         if(ws[i].p.lamarck&&bi<ws[i].parents.size()){const int q=ws[i].parents[bi];std::copy(rows.state.begin()+((std::size_t)(k*nw+i)*S+q%S)*L,rows.state.begin()+((std::size_t)(k*nw+i)*S+q%S+1)*L,dst);}
         else std::fill(dst,dst+L,0);}
@@ -301,7 +303,7 @@ int main(int argc,char** argv){
   {const int din=(wp.signals||wp.matter)?(wp.farm_code?256:128):w::World::kDin;if(lcfg.in1!=lcfg.in0&&(!lcfg.on||lcfg.in0<0||lcfg.in1<=lcfg.in0||lcfg.in1>din)){std::fprintf(stderr,"-life_in A,B needs -life 1 and 0 <= A < B <= %d\n",din);return 2;}}
   if(!wp.give&&wp.nact>(wp.matter?10:7)){std::fprintf(stderr,"-nact above %d needs -give 1\n",wp.matter?10:7);return 2;}
   if(lcfg.tksplit&&lcfg.tkevo!=3){std::fprintf(stderr,"-tk_split needs -tk_evo 3\n");return 2;}
-  if(lcfg.tkevo&&(lcfg.tkevo>3||(lcfg.tkevo==3&&ta.empty())||(lcfg.tksplit&&(lcfg.tkevo!=3||lcfg.tk>0||!lcfg.sym||lcfg.tksplit>2))||lcfg.tkevo<0||!lcfg.on||!lcfg.teach||lcfg.tkmu<0||lcfg.tkmu>256||lcfg.tkmax<1||lcfg.tkmax>16||lcfg.tk0<1||lcfg.tk0>lcfg.tkmax)){std::fprintf(stderr,"-tk_evo 1|2 needs -life 1 -life_teach 1 (3: tournaments only); -tk_mu 0..256; 1 <= -tk0 <= -tk_max <= 16\n");return 2;}
+  if(lcfg.tkevo&&(lcfg.tkevo>4||(lcfg.tkevo==3&&ta.empty())||(lcfg.tkevo==4&&(!lcfg.sym||lcfg.tk>0||lcfg.tksplit))||(lcfg.tksplit&&(lcfg.tkevo!=3||lcfg.tk>0||!lcfg.sym||lcfg.tksplit>2))||lcfg.tkevo<0||!lcfg.on||!lcfg.teach||lcfg.tkmu<0||lcfg.tkmu>256||lcfg.tkmax<1||lcfg.tkmax>16||lcfg.tk0<1||lcfg.tk0>lcfg.tkmax)){std::fprintf(stderr,"-tk_evo 1|2 needs -life 1 -life_teach 1 (3: tournaments only); -tk_mu 0..256; 1 <= -tk0 <= -tk_max <= 16\n");return 2;}
   const bool w2=wp.season>0||wp.signals>0||wp.view!=2||wp.matter>0;
 
   if(!ta.empty()){  // tournament, mirrored: game 2k has A in slot 0, game 2k+1 has A in slot 1 (same arena seed)
@@ -495,6 +497,7 @@ int main(int argc,char** argv){
     if(obs_norm){w((std::int64_t)nacc.size());for(auto x:nacc)w(x);}
     if(lcfg.on)lfC.save(f);
     if(lcfg.tkevo)for(auto& a:canon.ag){w(a.tka);w(a.tkb);}  // AR10: the alleles
+    if(lcfg.tkevo==4)for(auto& a:canon.ag)w(a.tkc);  // AR11
     const bool ok=std::fflush(f)==0&&!std::ferror(f);std::fclose(f);return ok&&std::rename(tmp.c_str(),ckf.c_str())==0;};
   auto load_ck=[&](std::FILE* f)->int{  // epochs done, or -1
     auto r=[&](std::int64_t& x){return std::fread(&x,8,1,f)==1;};std::int64_t x=0,n=0;
@@ -511,6 +514,7 @@ int main(int argc,char** argv){
     if(obs_norm){if(!r(n)||n!=(std::int64_t)nacc.size())return -1;for(auto& x:nacc)if(!r(x))return -1;cur.from(nacc,Din);}
     if(lcfg.on&&!lfC.load(f))return -1;
     if(lcfg.tkevo)for(auto& a:canon.ag){if(!r(x))return -1;a.tka=(int)x;if(!r(x))return -1;a.tkb=(int)x;}
+    if(lcfg.tkevo==4)for(auto& a:canon.ag){if(!r(x))return -1;a.tkc=(int)x;}  // AR11
     return (int)e;};
   if(!ckf.empty())if(std::FILE* f=std::fopen(ckf.c_str(),"rb")){int e=-1;try{e=load_ck(f);}catch(const std::exception&){e=-1;}std::fclose(f);
     if(e<0){std::fprintf(stderr,"cannot resume from %s\n",ckf.c_str());return 2;}e0=e;}
@@ -623,7 +627,9 @@ int main(int argc,char** argv){
       std::string tks;if(lcfg.tkevo){std::vector<long> ca(lcfg.tkmax+1,0),cb2(lcfg.tkmax+1,0);long n=0;double sa=0,sb=0;  // AR10: mean fidelity allele, mean marker, counts
         for(auto& a:canon.ag){if(!a.alive)continue;const int x=a.tka?a.tka:lcfg.tk0,y=a.tkb?a.tkb:lcfg.tk0;++ca[x];++cb2[y];sa+=x;sb+=y;++n;}
         char bf[64];std::snprintf(bf,sizeof bf,"\t%.3f\t%.3f\t",n?sa/n:0.0,n?sb/n:0.0);tks=bf;
-        for(int x=1;x<=lcfg.tkmax;++x)tks+=(x>1?",":"")+std::to_string(ca[x]);tks+="\t";for(int x=1;x<=lcfg.tkmax;++x)tks+=(x>1?",":"")+std::to_string(cb2[x]);}
+        for(int x=1;x<=lcfg.tkmax;++x)tks+=(x>1?",":"")+std::to_string(ca[x]);tks+="\t";for(int x=1;x<=lcfg.tkmax;++x)tks+=(x>1?",":"")+std::to_string(cb2[x]);
+        if(lcfg.tkevo==4){std::vector<long> cc(lcfg.tkmax+1,0);long n2=0;double sc=0;for(auto& a:canon.ag){if(!a.alive)continue;const int z=a.tkc?a.tkc:lcfg.tk0;++cc[z];sc+=z;++n2;}  // AR11: mean and counts of the law's fidelity (columns 19, 20)
+          char b2[32];std::snprintf(b2,sizeof b2,"\t%.3f\t",n2?sc/n2:0.0);tks+=b2;for(int x=1;x<=lcfg.tkmax;++x)tks+=(x>1?",":"")+std::to_string(cc[x]);}}
       if(!wp.matter)std::fprintf(lg,"%d\t%d\t%ld\t%.1f\t%.1f\t%ld\t%.4f\t%.2f\t%d\t%ld\t%d\t%d\t%d\t%s%s\n",e+1,cp,cb,m,sd,ch,alpha,sec,reseeds,canon.resources(),na,splits,extinct,cs.c_str(),tks.c_str());
       else{int nm,nwl,nt,nc;canon.census(100,nm,nwl,nt,nc);  // W3: machines, walls, distinct tapes and effect classes (machines >= 100 ticks old)
         std::fprintf(lg,"%d\t%d\t%ld\t%.1f\t%.1f\t%ld\t%.4f\t%.2f\t%d\t%ld\t%d\t%d\t%d\t%s\t%d\t%d\t%d\t%d\n",e+1,cp,cb,m,sd,ch,alpha,sec,reseeds,canon.resources(),na,splits,extinct,cs.c_str(),nm,nwl,nt,nc);}}

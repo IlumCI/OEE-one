@@ -102,7 +102,7 @@ struct WParams{
 };
 
 struct Agent{int x=0,y=0,dir=0,energy=0,age=0,lineage=0;bool alive=false;std::uint64_t id=0;int sig=0,wpos=0;
-  int tka=0,tkb=0;};  // AR10: heritable fidelity allele and a neutral marker allele (0: a founder, read as LifeCfg::tk0)
+  int tka=0,tkb=0,tkc=0;};  // AR11 (tkevo 4): tka is the fidelity of the action synapses, tkc of the symbol head  // AR10: heritable fidelity allele and a neutral marker allele (0: a founder, read as LifeCfg::tk0)
 
 // W3 machine instruction bytes (BFF core plus world operations); every other byte does nothing
 extern const std::uint8_t kCode[16];
