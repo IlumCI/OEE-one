@@ -1,0 +1,7 @@
+./grid1.txt
+./grid2.txt
+./jobs1.txt
+./jobs2.txt
+./jobs23.txt
+./jobs3.txt
+./rule_grid.sh

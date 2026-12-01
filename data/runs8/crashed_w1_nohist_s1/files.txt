@@ -1,0 +1,6 @@
+./archive/egg_0.bin
+./archive/extinct_L0_e11.bin
+./archive/extinct_L3_e4.bin
+./cmd.txt
+./log.txt
+./stderr.txt

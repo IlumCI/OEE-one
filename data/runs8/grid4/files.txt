@@ -1,0 +1,3 @@
+./g4.sh
+./g4.txt
+./jobs.txt
