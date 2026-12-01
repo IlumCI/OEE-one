@@ -2166,7 +2166,7 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
 - Montrey and Shultz (2020, arXiv:2010.02439) find that high-fidelity transmission evolves when copying is cheap and
   the copied trait is adaptive. Here, part of what is copied is maladaptive.
 
-### AR10-x5: does the habit cost come from the learner's reward? (protocol fixed 2026-12-01, before the runs; commit time below)
+### AR10-x5: does the habit cost come from the learner's reward? (protocol fixed 2026-12-01 22:55 UTC in commit 13ebb77, before the runs)
 
 AR10-x4 placed the cost of fidelity in the copied action synapses. The proposed cause is the learner's reward: the agent's
 own energy change, with reproduction not plastic and a birth's energy counted as lost. This is a test-time test of that
