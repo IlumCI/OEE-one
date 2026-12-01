@@ -1549,3 +1549,27 @@ repeats every pattern:
 - **Inherited knowledge costs 15–25% in the first 1,000 ticks after a change of law, in 3 of 3 seeds.**
 - **G passes in 3 of 3 seeds, with its reading corrected** (AR8c-x 8): it measures how far evolution without teaching
   eroded compatibility with the channel.
+
+### AR8 (b) verdict: LT3 passes the AR6 culture criteria (2026-12-01 03:40 UTC; docs/results/ar8/; PFX=w2b5 tools/w/ar6_verdict.sh docs/results/ar8)
+
+| LT3 seed | noteach alone (t) | vs L alone (t) | vs E alone (t) | keephalf alone (t) | Newborns, LT3 / L | Head to head vs E / L |
+|---|---|---|---|---|---|---|
+| 1 | −0.96 (−3.56) | +0.16 (1.66) | +0.17 (1.72) | −0.49 (−2.18) | 14.8 / 58.0 | 0.96 / 0.73 |
+| 2 | −0.88 (−4.76) | +0.31 (3.85) | +0.36 (3.52) | −0.42 (−4.26) | 17.1 / 40.2 | 0.40 / 0.41 |
+| 3 | −0.58 (−3.77) | +0.27 (5.20) | +0.26 (3.82) | −0.20 (−5.60) | 17.7 / 40.5 | 0.95 / 0.85 |
+
+- **LT3 passes:**
+  - noteach alone below −3 in 3 of 3 seeds;
+  - beats L alone (t > 2) in 2 of 3;
+  - newborns below L's in 3 of 3.
+  - No value lies in the grey zone, so no extension is needed.
+- **This is the first culture test in the project to pass.** AR5, SL1 V, SL2 and the slow-learner AR6 all failed.
+- **The kill is not met:** noteach alone costs fitness in 5 of 6 scored seeds of LT and LT3.
+- **L fails:** freeze alone 1 of 3, beats E alone 0 of 3.
+- **LT is a provisional pass.** Its seed 1 vs L value (t 2.46) is in the grey zone and decides the verdict, so seeds
+  4–6 are running.
+- **What it means, read with AR8c:**
+  - Lineages that teach at 7/8 accumulate knowledge across generations.
+  - They live better alone than learning-only and evolution-only lineages, and lose that when teaching is switched
+    off.
+  - Head to head, fights still decide in some seeds (seed 2 loses 0.40); seeds 1 and 3 win 0.73–0.96.
