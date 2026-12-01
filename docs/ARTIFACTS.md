@@ -1620,3 +1620,8 @@ repeats every pattern:
 - **What follows, as the protocol stated.** The capacity for culture can only grow if what limits it is heritable: the
   fidelity of teaching, the learner's rates and the precision of speech. That is the next step; nothing is started
   before the deadline.
+
+**Incident, 2026-12-01 07:15 UTC (no effect on runs).** A second, small attempt to put the champion genomes (6.8 MB)
+on branch run-data used a blob-less clone. Its commit fetched archived blobs on demand and filled the disk for a
+few seconds. The clone was deleted at once; no run was writing, and none was affected (checked: logs, stderr,
+zero-size files, temporary checkpoints). Run data is not uploaded from this container while runs need the disk.
