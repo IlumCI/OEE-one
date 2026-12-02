@@ -2367,3 +2367,28 @@ CLAUDE.md: never search history or contents across all refs in the main clone.
 - At 01:37 tools/w/queue.sh resumed AR11 from the checkpoints at epochs 940, 800, 800 and 690, bit-exactly.
 - Each log was cut back to its checkpoint epoch, so no epoch is counted twice in the verdict window.
 - The monitor was re-armed at 01:38.
+
+### AR11 verdict: PASS (2026-12-02 02:18 UTC; tools/w/ar11_verdict.sh 1000; docs/results/ar11/verdict_e1000.txt)
+
+| Seed | Mean H (habits), epochs 901–1,000 | Mean B (marker) | Mean K (the law) | ΔK = K − B | ΔH = H − B |
+|---|---|---|---|---|---|
+| 1 | 1.49 | 2.27 | 4.11 | +1.85 | −0.77 |
+| 2 | 2.55 | 4.62 | 1.55 | −3.07 | −2.08 |
+| 3 | 1.49 | 3.48 | 5.09 | +1.61 | −1.99 |
+| 4 (reported) | window incomplete: stopped at epoch 840 | | | | |
+
+- **Pass: ΔK ≥ +0.5 in 2 of 3 deciding seeds.**
+  - Given its own heritable allele, the fidelity of the channel that carries the law rose above a neutral marker
+    sharing its genealogy. In seeds 1 and 3 it sits 1.6–1.9 steps above the marker: keep 15/16–31/32 against 3/4–7/8.
+  - In seed 2 the marker drifted up to 4.6 and the law's fidelity stayed low.
+- **Secondary, as predicted by AR10-x4: ΔH ≤ −0.5 in 3 of 3.** The habit fidelity fell below the marker in every
+  deciding seed, to a mean of 1.5–2.5, near "keep 1/2".
+- **Reading.**
+  - With one channel (AR10), fidelity did not rise. Separated (AR11), selection kept the law and dropped the habits.
+  - This is the first heritable capacity for culture that selection raised in this project. It was predicted by an
+    assay before the run, and it was tested against a neutral control.
+- **Caveats.**
+  - Two of three seeds is the minimum pass.
+  - Seed 2 shows that drift in these small, nearly clonal populations can still win.
+  - The runs are stopped at epochs 1,150, 1,010, 1,010 and 840, and are on run-data.
+  - The same rule at epoch 2,000 is a natural replication, and so are more seeds.

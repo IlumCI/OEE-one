@@ -1,0 +1,5 @@
+seed 1: epochs 901-1000 mean H 1.493, B 2.267, K 4.114; dK 1.847, dH -0.774
+seed 2: epochs 901-1000 mean H 2.545, B 4.619, K 1.547; dK -3.072, dH -2.075
+seed 3: epochs 901-1000 mean H 1.488, B 3.480, K 5.094; dK 1.614, dH -1.992
+seed 4: at epoch 840, window 901-1000 not complete
+verdict at 1000: PASS (2 of 3 dK >= 0.5); habits dH <= -0.5 in 3 of 3 (predicted 2+)
