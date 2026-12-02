@@ -156,4 +156,12 @@ Protocols, verdicts and readings are in docs/ARTIFACTS.md (AR10-x1, x2, x3). Res
   - v43–v46 are the assay builds and v47 the AR11 build.
   - Each prints the same as v42 for every existing mode (checked).
 - **AR10-x1 to x7** are done. The results are in docs/results/ar10/x1/ and the verdicts in docs/ARTIFACTS.md.
-- **AR11** (runs8/w2b8_HF2_s1..4): AR11_STATE
+- **AR11** (runs8/w2b8_HF2_s1..4) passed at epoch 1,000 (02:18 UTC on 12-02).
+  - The law's fidelity minus the marker (ΔK) was +1.85, −3.07 and +1.61; 2 of 3 is a pass.
+  - Habit fidelity fell below the marker in 3 of 3 (ΔH −0.77, −2.08, −1.99).
+  - A container restart at 01:36 cost nothing: the runs resumed bit-exactly at 01:37.
+  - The runs were stopped at checkpoints at epochs 1,150, 1,010, 1,010 and 840. There is no PAUSED file, so the
+    queue resumes them.
+  - All four are on run-data (data/runs8/w2b8_HF2_s1..4).
+  - Next: restore them and resume to epoch 2,000 (`tools/w/ar11_verdict.sh 2000`, the same rule) as the
+    replication, then run more seeds.
