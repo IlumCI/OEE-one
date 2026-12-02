@@ -2360,3 +2360,10 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
 branch, with a promisor remote. It wrote about 1.5 GB of packs in under two minutes before it was stopped. The new
 promisor packs were deleted, and free disk went back from 11.2 GB to 12.6 GB. AR11 kept running. Rule added to
 CLAUDE.md: never search history or contents across all refs in the main clone.
+
+**Incident, 2026-12-02 01:36 UTC (no data lost).** The container restarted with AR11 at epochs 940, 809, 805 and 699.
+- Every background task stopped.
+- ensure_supervisors.sh restarted the runs6 supervisor; the runs6 runs stay paused.
+- At 01:37 tools/w/queue.sh resumed AR11 from the checkpoints at epochs 940, 800, 800 and 690, bit-exactly.
+- Each log was cut back to its checkpoint epoch, so no epoch is counted twice in the verdict window.
+- The monitor was re-armed at 01:38.
