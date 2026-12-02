@@ -2354,3 +2354,9 @@ Ratios are high (a = 5, 6) over low (a = 1, 2); * marks a 95% interval that excl
   - Whether staleness costs offspring depends on the stakes and on the champion: it costs at art_pay 600 in 4 of 4
     AR10 champions, and in 3 of 4 at their trained payoff.
   - The law is always free to copy, with a small gain at best.
+
+**Incident, 2026-12-02 00:07 UTC (no effect on runs).** A content search across all refs of the main clone
+(`git log --all -S`) began downloading archived run blobs through origin/run-data. The main clone is blob-less for that
+branch, with a promisor remote. It wrote about 1.5 GB of packs in under two minutes before it was stopped. The new
+promisor packs were deleted, and free disk went back from 11.2 GB to 12.6 GB. AR11 kept running. Rule added to
+CLAUDE.md: never search history or contents across all refs in the main clone.

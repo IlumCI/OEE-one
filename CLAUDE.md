@@ -65,5 +65,8 @@
 - In a blob-less clone of run-data read names and trees only (ls-tree without -l, rev-parse); anything that reads a blob
   (ls-tree -l, show, diff, porcelain commit) downloads the archive and fills the disk. archive_runs.sh commits with
   write-tree --missing-ok and no promisor remote for this reason.
+- The main clone is blob-less for origin/run-data too (remote.origin.promisor): never search history or contents across all
+  refs there (git log --all -S/-G, git grep on refs, rev-list --objects --all); it downloads the archive (2026-12-02 00:07).
+  Search main only (git log -S X main, git grep in the working tree).
 - presence of finished runs may be packed (presence.xz, tools/storage/pack_runs.sh); analysis reads both,
   unpack before resuming.

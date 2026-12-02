@@ -19,6 +19,7 @@ def rep(m):
     if key in c:return '![%s](report/%s)\n\n*%s*'%(alt,png,cap)
   return m.group(0)
 md2,n=re.subn(r'&#91;embedded content: (.*?)\\\]',rep,md)
+md2=re.sub(r' \u00b7 @[^\n]+','',md2)  # no personal names in the repository copy (the byline's mention chip)
 hd=('> Exported from the live report (https://claude.ai/artifact/4SXPqX34Zn7oy358S4m36H) at the end of the session. The charts '
     'are screenshots of the live widgets (docs/report/*.png); their data and generators are in docs/results/ and '
     'docs/notes/session_2026-12-01/charts/.\n\n')
